@@ -260,7 +260,7 @@ h1 .serif{font-size:1.08em;letter-spacing:-.035em;color:var(--ord)}
 .plate .bwin{position:absolute;left:50%;transform:translateX(-50%);top:60px;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 97%);mask-image:linear-gradient(to bottom,#000 72%,transparent 97%)}
 .plate .p1{position:absolute;left:40px;top:170px}
 .plate .p2{position:absolute;right:40px;top:120px}
-.cap{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--mut);margin-top:14px;letter-spacing:.02em}
+.cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--mut);margin-top:14px;letter-spacing:.02em}
 .strip{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line);margin-top:72px}
 .strip>div{padding:30px 32px 32px;border-left:1px solid var(--line)}
 .strip>div:first-child{border-left:0;padding-left:0}
@@ -704,9 +704,13 @@ footer .ft-note{width:100%;max-width:none;margin:0;text-align:right}
 @media (min-width:1100px) and (max-width:1180px){
   .build{grid-template-columns:minmax(300px,1fr) 688px;gap:32px}
   .build>div:first-child{padding-bottom:0;min-width:0}
-  .build .walk{flex-wrap:wrap;max-width:100%;min-width:0}
-  .build .walk .tabs{flex-wrap:wrap;min-width:0}
-  .build .walk .nx{margin-left:auto}
+  .build .walk{flex-wrap:nowrap;max-width:100%;min-width:0}
+  .build .walk .wl{display:none}
+  .build .walk .nx{margin-left:auto;flex:none}
+  .build .ann li[data-k="B"]{grid-template-columns:36px minmax(0,1fr);column-gap:8px;padding-left:0 !important}
+  .build .ann li[data-k="B"]>div{display:contents}
+  .build .ann li[data-k="B"] b{grid-column:2}
+  .build .ann li[data-k="B"]>div>span{grid-column:1 / -1}
 }
 @media (max-width:959px){
   .sticky.on{left:50%;right:auto;bottom:12px;width:min(560px,calc(100% - 24px));transform:translateX(-50%)}
@@ -724,6 +728,7 @@ footer .ft-note{text-wrap:balance}
   .plate .p1>div,.plate .p2>div{zoom:.46 !important}
 }
 @media (min-width:601px) and (max-width:900px){
+  .cap{flex-direction:column;align-items:flex-start;gap:8px}
   .cap span:last-child{white-space:nowrap;flex:none}
 }
 @media (min-width:1181px) and (max-width:1365px){
@@ -738,13 +743,13 @@ footer .ft-note{text-wrap:balance}
   .build .ann li{padding-top:18px;padding-bottom:18px;min-width:0}
   .build .ann b{white-space:nowrap}
   .build .ann li:before{top:18px;bottom:18px}
-  .build .bplate{grid-column:1 / -1;order:4;height:min(760px,calc(100cqw * 760 / 900))}
+  .build .bplate{grid-column:1 / -1;order:4;height:960px}
   .build .bcap{grid-column:1;order:3;margin:0;min-height:120px;align-self:stretch}
   .build .walk{grid-column:2;order:3;margin-top:0;align-self:end;min-width:0;max-width:100%}
 }
 
 
-@media (min-width:901px) and (max-width:1141px){
+@media (min-width:901px) and (max-width:1160px){
   .plate{container-type:inline-size}
   .plate .bwin{left:max(180px,calc((100cqw - 742px) / 2));transform:none}
 }
@@ -1010,6 +1015,10 @@ function stickyCovered(){
     var el=nodes[i];
     if(el.closest('#sticky')) continue;
     if(el.dataset.lpCover==='1') return true;
+    var cs=getComputedStyle(el);
+    if(cs.display==='none'||cs.visibility==='hidden') continue;
+    var r=el.getBoundingClientRect();
+    if(r.width>1 && r.bottom>0 && r.top<window.innerHeight) return true;
   }
   var walk=document.querySelector('.walk');
   if(walk){
@@ -1034,7 +1043,14 @@ function updateSticky(){
   var footNear=foot && foot.getBoundingClientRect().top<window.innerHeight;
   var faqLast=document.querySelector('#faq .qa:last-child');
   var faqThroughEnd=faqLast && faqLast.getBoundingClientRect().top<window.innerHeight;
-  sticky.classList.toggle('on', heroGone && !stickyCovered() && !finalNear && !footNear && !faqThroughEnd);
+  var priceCta=document.querySelector('#pricing a.btn.or');
+  var priceThroughEnd=priceCta && priceCta.getBoundingClientRect().top<window.innerHeight;
+  var stripCta=document.querySelector('.strip a.btn.or');
+  var betweenHeroAndStrip=false;
+  if(stripCta && getComputedStyle(stripCta).display!=='none'){
+    betweenHeroAndStrip=heroGone && stripCta.getBoundingClientRect().top>=window.innerHeight;
+  }
+  sticky.classList.toggle('on', heroGone && !stickyCovered() && !finalNear && !footNear && !faqThroughEnd && !priceThroughEnd && !betweenHeroAndStrip);
 }
 var lpIO;
 function watchCover(){

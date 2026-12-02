@@ -146,10 +146,10 @@
     gtag('config', 'G-Z5ZERMY21K');
   </script>
 <style>
-.st{--s-ann:#134e4a;--s-bg:#fff;--s-ink:#0f172a;--s-mut:#64748b;--s-line:#e5e7eb;--s-soft:#f4f6f8;--s-acc:#0f766e;--s-acc2:#ccfbf1;--s-chip:#f0fdfa;
+.st{--s-ann:#134e4a;--s-bg:#fff;--s-ink:#0f172a;--s-mut:#475569;--s-line:#e5e7eb;--s-soft:#f4f6f8;--s-acc:#0f766e;--s-acc2:#ccfbf1;--s-chip:#f0fdfa;
  font-family:'Inter Tight','Geist',system-ui,sans-serif;color:var(--s-ink);background:var(--s-bg);-webkit-font-smoothing:antialiased;line-height:1.4}
 .st *{box-sizing:border-box}
-.st.skin-ink{--s-ann:#3f6212;--s-bg:#fbfaf7;--s-ink:#1c1917;--s-mut:#78716c;--s-line:#e7e5e4;--s-soft:#f2efe9;--s-acc:#3f6212;--s-acc2:#e7f0d6;--s-chip:#f3f7ea}
+.st.skin-ink{--s-ann:#3f6212;--s-bg:#fbfaf7;--s-ink:#1c1917;--s-mut:#57534e;--s-line:#e7e5e4;--s-soft:#f2efe9;--s-acc:#3f6212;--s-acc2:#e7f0d6;--s-chip:#f3f7ea}
 .st.skin-violet{--s-ann:#2e2477;--s-acc:#5b4bd6;--s-acc2:#e4e0ff;--s-chip:#f2f0ff;--s-soft:#f5f5fa}
 .st-ann{background:var(--s-ann,var(--s-ink));color:#fff;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:9px 16px;font-weight:500}
 .st-hd{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid var(--s-line)}
@@ -417,7 +417,7 @@ blockquote{text-wrap:balance}p,.ruo li span,.ruo li em{text-wrap:pretty}h3,.bcap
 .side .rr{border-top:1px solid var(--line)}
 .side .rr div{padding:16px 0;border-bottom:1px solid var(--line);font-size:16.5px;display:grid;grid-template-columns:18px 1fr;gap:10px}
 .side .rr svg{color:var(--ord);margin-top:3px}
-.side .btn{margin-top:auto}.oncall{margin:28px 0 24px;font-size:16px;color:var(--mut);line-height:1.55}.oncall b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px;font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.side .btn{margin-top:auto}.oncall{margin:28px 0 24px;font-size:16px;color:var(--ink2);line-height:1.55}.oncall b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px;font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
 /* faq */
 .faqg{display:grid;grid-template-columns:3fr 9fr;gap:40px}
 .qa{border-top:1px solid var(--line);padding:26px 0}
@@ -817,8 +817,8 @@ footer .ft-note{text-wrap:balance}.ft-hyphen{white-space:nowrap}
 /* Motion: the hero enters once on load; every control answers hover and press; nothing else moves. */
 :root{--ease:cubic-bezier(.2,.8,.2,1);--ease-enter:cubic-bezier(.22,1,.36,1)}
 @keyframes lp-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.herorow h1,.hr .lead,.hr .ctas,.hr .priceline,.plate,.strip{animation:lp-rise .7s var(--ease-enter) both}
-.hr .lead{animation-delay:.12s}.hr .ctas{animation-delay:.2s}.hr .priceline{animation-delay:.26s}.plate{animation-delay:.3s}.strip{animation-delay:.45s}
+.herorow h1,.hr .lead,.hr .ctas,.hr .priceline,.plate{animation:lp-rise .7s var(--ease-enter) both}
+.hr .lead{animation-delay:.12s}.hr .ctas{animation-delay:.2s}.hr .priceline{animation-delay:.26s}.plate{animation-delay:.3s}
 .btn{transition:transform 150ms var(--ease),box-shadow 150ms var(--ease),background-color 150ms var(--ease),color 150ms var(--ease)}
 .btn:active{transform:translateY(0) scale(.98);transition-duration:90ms}
 .proof figure .bf{transition:transform 150ms var(--ease),box-shadow 150ms var(--ease)}
@@ -833,7 +833,7 @@ footer .ft-note{text-wrap:balance}.ft-hyphen{white-space:nowrap}
   .links a{position:relative}.links a:after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 240ms var(--ease)}.links a:hover:after{transform:scaleX(1)}
 }
 @media (prefers-reduced-motion:reduce){
-  .herorow h1,.hr .lead,.hr .ctas,.hr .priceline,.plate,.strip{animation:none}
+  .herorow h1,.hr .lead,.hr .ctas,.hr .priceline,.plate{animation:none}
   .btn,.proof figure .bf,.walk .pill,.menu,.links a:after{transition:none}
 }
 ::selection{background:var(--or);color:#1a0800}

@@ -342,10 +342,10 @@ class SellTruHeader extends HTMLElement {
   <div class="email-bar-inner">
     <div class="email-bar-copy">
       <span class="email-bar-label">Free Download</span>
-      <span class="email-bar-text">Get the Amazon Audit Checklist we use on every account we take over.</span>
+      <label class="email-bar-text" for="email-bar-input">Get the Amazon Audit Checklist we use on every account we take over.</label>
     </div>
     <form class="email-bar-form" id="email-bar-form" novalidate>
-      <input type="email" name="email" class="email-bar-input" placeholder="Your work email" aria-label="Your work email" required autocomplete="email">
+      <input type="email" name="email" id="email-bar-input" class="email-bar-input" placeholder="Your work email" required autocomplete="email">
       <button type="submit" class="email-bar-btn">Send It</button>
     </form>
     <button class="email-bar-dismiss" id="email-bar-dismiss" aria-label="Dismiss">&times;</button>
@@ -459,7 +459,7 @@ class SellTruFooter extends HTMLElement {
     if (document.getElementById('blog-sticky-bar')) return; // don't compete with blog bar
     let shown = false;
     window.addEventListener('scroll', () => {
-      if (!shown && window.scrollY > 300) {
+      if (!shown && window.scrollY > window.innerHeight) {
         strip.classList.add('visible');
         shown = true;
       }

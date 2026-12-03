@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 210" width="460" height="210">
+<defs>
+ <linearGradient id="am" x1="0" x2="1"><stop offset="0" stop-color="#8d8f92"/><stop offset=".22" stop-color="#e6e7e8"/><stop offset=".36" stop-color="#ffffff"/><stop offset=".6" stop-color="#c4c6c9"/><stop offset="1" stop-color="#7d7f82"/></linearGradient>
+ <linearGradient id="an" x1="0" x2="1"><stop offset="0" stop-color="#7a7c80"/><stop offset=".3" stop-color="#d4d6d8"/><stop offset=".5" stop-color="#eeeff0"/><stop offset="1" stop-color="#6e7074"/></linearGradient>
+</defs>
+<rect x="24" y="92" width="412" height="116" rx="14" fill="url(#an)"/>
+<rect x="6" y="6" width="448" height="96" rx="16" fill="url(#am)"/>
+<rect x="6" y="92" width="448" height="10" fill="#000" opacity=".12"/>
+<g font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" text-anchor="middle" fill="#1c1917">
+ <text x="230" y="46" font-size="17" letter-spacing="3.5">YOUR BRAND</text>
+ <text x="230" y="80" font-size="22" font-weight="600" letter-spacing="1.5">CBD BALM · 500 mg</text>
+</g></svg>

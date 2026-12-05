@@ -12,7 +12,7 @@
   </script>
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Amazon & Walmart Marketplace Growth | SellTru</title>
   <meta name="description" content="Marketplace agency for Amazon and Walmart brands doing $1M to $20M. We fix ACOS bleed, listings that don't convert, and slow Walmart growth. Free audit.">
   <meta name="keywords" content="Marketplace agency, marketplace marketing agency, walmart marketplace agency, Amazon PPC management, amazon account management, walmart connect ads, ecommerce marketplace agency, marketplace agency florida">
@@ -166,13 +166,36 @@
   }
   </script>
   <style>
-    .reveal { opacity:0; transform:translateY(28px); transition:opacity .6s ease, transform .6s ease; }
-    .reveal.revealed { opacity:1; transform:none; }
+    /* Content is shown at rest: no fade or rise on scroll (consistency audit) */
+    .reveal, .reveal.revealed { opacity:1; transform:none; transition:none; }
     .reveal-delay-1 { transition-delay:.1s; }
     .reveal-delay-2 { transition-delay:.2s; }
     .reveal-delay-3 { transition-delay:.3s; }
     .reveal-delay-4 { transition-delay:.4s; }
     .hero-v2 { overflow: hidden; }
+
+    /* === Consistency-audit fixes (homepage only) === */
+    /* Decorative orbs become section backgrounds: nothing drifts, no stray boxes */
+    .hero-v2 .orb, .results-section .orb, .value-stack-section .orb { display:none; }
+    .hero-v2 { background-color:var(--navy); background-image:radial-gradient(circle at 95% 5%, rgba(26,86,219,.32) 0, transparent 34%), radial-gradient(circle at 2% 100%, rgba(255,107,53,.2) 0, transparent 26%), radial-gradient(circle at 34% 58%, rgba(99,102,241,.22) 0, transparent 18%); }
+    .results-section { background-image:radial-gradient(circle at 0% 0%, rgba(26,86,219,.28) 0, transparent 30%), radial-gradient(circle at 100% 100%, rgba(255,107,53,.14) 0, transparent 24%), linear-gradient(145deg,#0a1628 0,#0d1b2a 40%,#112440 70%,#0f3460 100%); }
+    /* Loops settle within 5 s */
+    .hero-eyebrow-dot { animation-iteration-count:2; }
+    .float-a, .float-b, .float-c, .float-d { animation:none; }
+    /* Trust line: a static, wrapped row instead of a running marquee */
+    .marquee-bar { padding:16px 0; }
+    .marquee-inner { overflow:visible; }
+    .marquee-track { animation:none; width:auto; flex-wrap:wrap; justify-content:center; row-gap:10px; }
+    .m-item { padding:0 16px; white-space:normal; }
+    /* FAQ: every answer open, no accordion */
+    .faq-q { cursor:default; padding:22px 0 8px; }
+    .faq-q:hover h3 { color:var(--navy); }
+    .faq-arrow { display:none; }
+    .faq-a, .faq-item.open .faq-a { max-height:none; overflow:visible; }
+    /* Labels that read under 4.5:1 */
+    #pain .section-tag.orange { color:#C2410C; }
+    /* Case-study cards: one column below 900px so no row is half empty */
+    @media (max-width:900px) { .cs-grid { grid-template-columns:1fr; } }
     .sc-arrow { display:inline-flex; align-items:center; gap:8px; transition:gap .2s ease; }
     .sc-arrow:hover { gap:14px; }
 
@@ -186,7 +209,7 @@
     .hero-stat-strip { display:flex; align-items:center; margin:22px 0 0; }
     .hss-item { text-align:center; flex:1; }
     .hss-num { display:block; font-size:22px; font-weight:800; color:#fff; font-family:var(--font-head); line-height:1.1; }
-    .hss-label { display:block; font-size:11px; color:rgba(255,255,255,0.45); letter-spacing:0.05em; margin-top:3px; }
+    .hss-label { display:block; font-size:11px; color:rgba(255,255,255,0.62); letter-spacing:0.05em; margin-top:3px; }
     .hss-divider { width:1px; height:38px; background:rgba(255,255,255,0.12); flex-shrink:0; }
 
     @media (max-width:640px) {
@@ -397,10 +420,10 @@
   <div class="email-bar-inner">
     <div class="email-bar-copy">
       <span class="email-bar-label">Free Download</span>
-      <span class="email-bar-text">Get the Amazon Audit Checklist we use on every account we take over.</span>
+      <label class="email-bar-text" for="email-bar-input">Get the Amazon Audit Checklist we use on every account we take over.</label>
     </div>
     <form class="email-bar-form" id="email-bar-form" novalidate>
-      <input type="email" name="email" class="email-bar-input" placeholder="Your work email" aria-label="Your work email" required autocomplete="email">
+      <input type="email" name="email" id="email-bar-input" class="email-bar-input" placeholder="Your work email" required autocomplete="email">
       <button type="submit" class="email-bar-btn">Send It</button>
     </form>
     <button class="email-bar-dismiss" id="email-bar-dismiss" aria-label="Dismiss">&times;</button>
@@ -570,18 +593,8 @@
 
     <!-- ===== MARQUEE ===== -->
     <div class="marquee-bar" aria-hidden="true">
-      <div class="marquee-inner">
+      <div class="marquee-inner container">
         <div class="marquee-track">
-          <span class="m-item"><span class="m-dot"></span> Amazon Ads Partner Network Member</span>
-          <span class="m-item"><span class="m-dot"></span> $150M+ in Marketplace Sales Managed</span>
-          <span class="m-item"><span class="m-dot"></span> Walmart Connect Ads Specialists</span>
-          <span class="m-item"><span class="m-dot"></span> Amazon Listing &amp; PPC Management</span>
-          <span class="m-item"><span class="m-dot"></span> 200+ Brand Partners Served</span>
-          <span class="m-item"><span class="m-dot"></span> Amazon Listing Optimization Experts</span>
-          <span class="m-item"><span class="m-dot"></span> WFS &amp; FBA Management</span>
-          <span class="m-item"><span class="m-dot"></span> 90% Client Retention Rate</span>
-          <span class="m-item"><span class="m-dot"></span> Fort Lauderdale · Brands Nationwide</span>
-          <span class="m-item"><span class="m-dot"></span> A+ Content &amp; Brand Store Design</span>
           <span class="m-item"><span class="m-dot"></span> Amazon Ads Partner Network Member</span>
           <span class="m-item"><span class="m-dot"></span> $150M+ in Marketplace Sales Managed</span>
           <span class="m-item"><span class="m-dot"></span> Walmart Connect Ads Specialists</span>
@@ -636,7 +649,7 @@
             <div class="cert-logo-item">
               <div style="text-align:center;">
                 <div style="font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-1px;line-height:1;">$150M+</div>
-                <div style="font-size:11px;color:var(--gray-400);font-weight:600;margin-top:3px;">Marketplace Sales</div>
+                <div style="font-size:11px;color:var(--gray-600);font-weight:600;margin-top:3px;">Marketplace Sales</div>
               </div>
               <span class="cert-logo-caption">Track Record</span>
             </div>
@@ -937,7 +950,7 @@
               <div class="story-stat"><span class="ss-val">+47%</span><span class="ss-lbl">YoY Growth</span></div>
               <div class="story-stat"><span class="ss-val">$480K+</span><span class="ss-lbl">Monthly Revenue</span></div>
             </div>
-            <p class="story-copy">This brand came in at $250K/month with an efficiency problem, not a revenue problem. Overlapping campaigns, duplicate keywords, and zero separation between testing and scaling were burning budget. We rebuilt the entire structure, focused on high-intent keywords, and fixed listing conversion to get more from the traffic already being paid for. Result: $4.76M in annual sales at a <a href="blog/amazon-tacos-advertising" style="color:var(--blue);">7% TACoS</a>.</p>
+            <p class="story-copy">This brand came in at $250K/month with an efficiency problem, not a revenue problem. Overlapping campaigns, duplicate keywords, and zero separation between testing and scaling were burning budget. We rebuilt the entire structure, focused on high-intent keywords, and fixed listing conversion to get more from the traffic already being paid for. Result: $4.76M in annual sales at a <a href="blog/amazon-tacos-advertising" style="color:#8ab4ff;">7% TACoS</a>.</p>
             <div class="story-profile">
               <span class="sp-chip">Amazon USA</span>
               <span class="sp-chip">32 SKUs</span>
@@ -1168,7 +1181,7 @@
               <span class="founder-cred">7+ Years in Marketplace</span>
             </div>
 
-            <a href="" class="btn btn-primary founder-cta">Read the Full Story</a>
+            <a href="/about" class="btn btn-primary founder-cta">Read the Full Story</a>
           </div>
 
         </div>
@@ -1213,13 +1226,13 @@
             <p class="section-tag">Common Questions</p>
             <h2 class="section-title">Real Questions.<br>Honest Answers.</h2>
             <p>These are the questions we actually get. If yours isn't here, just ask. We don't do sales scripts.</p>
-            <a class="btn btn-blue" href="/about#contact-form" data-modal-trigger="audit">Talk to Our Team →</a>
+            <a class="btn btn-primary" href="/about#contact-form" data-modal-trigger="audit">Talk to Our Team →</a>
           </div>
 
           <div class="faq-list reveal reveal-delay-1">
 
             <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
+              <div class="faq-q">
                 <h3>How long until we see actual results?</h3>
                 <span class="faq-arrow">+</span>
               </div>
@@ -1231,7 +1244,7 @@
             </div>
 
             <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
+              <div class="faq-q">
                 <h3>What size brands do you work with?</h3>
                 <span class="faq-arrow">+</span>
               </div>
@@ -1243,7 +1256,7 @@
             </div>
 
             <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
+              <div class="faq-q">
                 <h3>Do you manage Amazon and Walmart at the same time?</h3>
                 <span class="faq-arrow">+</span>
               </div>
@@ -1255,7 +1268,7 @@
             </div>
 
             <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
+              <div class="faq-q">
                 <h3>What if we already have an in-house team?</h3>
                 <span class="faq-arrow">+</span>
               </div>
@@ -1267,7 +1280,7 @@
             </div>
 
             <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
+              <div class="faq-q">
                 <h3>Is there a long-term contract?</h3>
                 <span class="faq-arrow">+</span>
               </div>
@@ -1279,7 +1292,7 @@
             </div>
 
             <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
+              <div class="faq-q">
                 <h3>What makes SellTru different from other agencies?</h3>
                 <span class="faq-arrow">+</span>
               </div>
@@ -1450,7 +1463,7 @@
     .modal-field input,.modal-field select{width:100%;padding:10px 14px;border:1.5px solid #E2E8F0;border-radius:10px;font-size:14px;color:#1E293B;font-family:"Inter",-apple-system,sans-serif;background:#fff;transition:border-color .15s;}
     .modal-field input:focus,.modal-field select:focus{outline:none;border-color:#1A56DB;}
     .modal-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
-    .modal-submit{width:100%;margin-top:8px;padding:14px;background:#FF6B35;color:#fff;font-family:"Plus Jakarta Sans",-apple-system,sans-serif;font-size:16px;font-weight:700;border:none;border-radius:12px;cursor:pointer;transition:background .2s;}
+    .modal-submit{width:100%;margin-top:8px;padding:14px;background:#FF6B35;color:#0D1B2A;font-family:"Plus Jakarta Sans",-apple-system,sans-serif;font-size:16px;font-weight:700;border:none;border-radius:12px;cursor:pointer;transition:background .2s;}
     .modal-submit:hover{background:#E55A28;} .modal-submit:disabled{opacity:.6;cursor:not-allowed;}
     @media(max-width:520px){.modal-row{grid-template-columns:1fr;}}
   </style>

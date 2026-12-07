@@ -134,6 +134,14 @@
         "@type": "Answer",
         "text": "Your logo and brand colors, your product list with prices and photos, any lab documents, a domain, and an approved payment account."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you set up payments or run ads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, both are optional add-ons. We'll go over them on the call."
+      }
     }
   ]
 }
@@ -816,8 +824,8 @@ footer .ft-note{text-wrap:balance}.ft-hyphen{white-space:nowrap}
 /* Motion: the hero enters once on load; every control answers hover and press; nothing else moves. */
 :root{--ease:cubic-bezier(.2,.8,.2,1);--ease-enter:cubic-bezier(.22,1,.36,1)}
 @keyframes lp-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.herorow h1,.hr .lead,.hr .ctas,.hr .priceline,.plate{animation:lp-rise .7s var(--ease-enter) both}
-.hr .lead{animation-delay:.12s}.hr .ctas{animation-delay:.2s}.hr .priceline{animation-delay:.26s}.plate{animation-delay:.3s}
+.herorow h1,.hr .lead,.hr .livekicker,.hr .ctas,.hr .priceline,.plate{animation:lp-rise .7s var(--ease-enter) both}
+.hr .lead{animation-delay:.12s}.hr .livekicker{animation-delay:.16s}.hr .ctas{animation-delay:.2s}.hr .priceline{animation-delay:.26s}.plate{animation-delay:.3s}
 .btn{transition:transform 150ms var(--ease),box-shadow 150ms var(--ease),background-color 150ms var(--ease),color 150ms var(--ease)}
 .btn:active{transform:translateY(0) scale(.98);transition-duration:90ms}
 .proof figure .bf{transition:transform 150ms var(--ease),box-shadow 150ms var(--ease)}
@@ -832,7 +840,7 @@ footer .ft-note{text-wrap:balance}.ft-hyphen{white-space:nowrap}
   .links a{position:relative}.links a:after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 240ms var(--ease)}.links a:hover:after{transform:scaleX(1)}
 }
 @media (prefers-reduced-motion:reduce){
-  .herorow h1,.hr .lead,.hr .ctas,.hr .priceline,.plate{animation:none}
+  .herorow h1,.hr .lead,.hr .livekicker,.hr .ctas,.hr .priceline,.plate{animation:none}
   .btn,.proof figure .bf,.walk .pill,.menu,.links a:after{transition:none}
 }
 ::selection{background:var(--or);color:#1a0800}
@@ -857,6 +865,26 @@ footer a,.qa a{text-decoration:underline;text-decoration-thickness:1px;text-unde
   .build .walk{top:12px}
   .build .walk .wl{display:none}
 }
+
+/* Launch timing, supplier setup, and optional add-ons. */
+.livekicker{display:flex;align-items:center;gap:10px;margin:0 0 18px;max-width:100%;font-family:'Inter Tight',system-ui,sans-serif;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:var(--ink);white-space:nowrap}
+.livekicker i{width:9px;height:9px;border-radius:9px;background:var(--or);box-shadow:0 0 0 5px rgba(255,107,53,.22);flex:none}
+.hr .lead:has(+ .livekicker){margin-bottom:14px}
+.liveline{display:flex;align-items:center;gap:10px;margin:0 0 26px;padding:0 0 22px;border-bottom:1px solid var(--line);max-width:100%;font-family:'Inter Tight',system-ui,sans-serif;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1;color:var(--ink);white-space:nowrap}
+.liveline i{width:10px;height:10px;border-radius:9px;background:var(--or);box-shadow:0 0 0 5px rgba(255,107,53,.22);flex:none}
+.step h3 .when{display:block;margin-top:8px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--ord);white-space:nowrap}
+.addons{margin:22px 0 4px;max-width:40rem;font-size:16.5px;line-height:1.55;color:var(--ink2)}
+@media (max-width:600px){
+  .livekicker{font-size:18px;margin-bottom:16px}
+  .liveline{font-size:24px;margin-bottom:18px;padding-bottom:16px}
+  .addons{margin:16px 0 12px;font-size:15.5px}
+}
+@media (max-width:360px){
+  .livekicker{font-size:16px;gap:8px}
+  .livekicker i{box-shadow:0 0 0 4px rgba(255,107,53,.22)}
+  .liveline{font-size:22px;gap:8px}
+  .liveline i{width:9px;height:9px;box-shadow:0 0 0 4px rgba(255,107,53,.22)}
+}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap"><a class="lg" href="/" aria-label="SellTru home"><img src="/img/selltru-mark-black.png" alt="" width="51" height="30" decoding="async"><em>SELL<span>TRU</span></em></a>
@@ -875,6 +903,7 @@ footer a,.qa a{text-decoration:underline;text-decoration-thickness:1px;text-unde
 <div class="wrap">
 <div class="herorow"><h1>Your brand.<br>Our <span class="serif">turnkey</span><br>peptide store.</h1>
 <div class="hr"><p class="lead">We take our peptide store build and rebrand it as yours. <b>Catalog, checkout, payments, emails, domain and launch,</b> all done for you, then looked after every month.</p>
+<p class="livekicker"><i aria-hidden="true"></i>Live in 7 days</p>
 <div class="ctas"><a class="btn or" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=peptide-brand-websites" target="_blank" rel="noopener">Book a call <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ln" href="#pricing">See pricing</a></div><div class="priceline"><span>$2,999 setup</span><i></i><span>$299 a month</span><i></i><span>Research use labeling built in</span></div></div></div>
 <div class="plate" data-clip aria-hidden="true">
 <div class="bwin"><div class="bf" style="width:742px"><div class="bar"><i></i><i></i><i></i><div class="url">yourbrand.com</div></div>
@@ -1004,7 +1033,7 @@ footer a,.qa a{text-decoration:underline;text-decoration-thickness:1px;text-unde
 <div class="step"><div class="num">1</div><h3>Book a call</h3><p>We go over your catalog, your brand and what you need, and give you a timeline.</p></div>
 <div class="step"><div class="num">2</div><h3>Send your brand kit</h3><p>Logo, colors, product list, photos and lab documents. We'll tell you exactly what to send.</p></div>
 <div class="step"><div class="num">3</div><h3>We build and brand it</h3><p>Catalog, checkout, payments and emails on our store system. You review it before it goes live.</p></div>
-<div class="step"><div class="num">4</div><h3>Launch on your domain</h3><p>We connect your domain and go live, then keep it running on the care plan.</p></div>
+<div class="step"><div class="num">4</div><h3>Launch on your domain<span class="when">Live in 7 days</span></h3><p>We connect your domain and go live, then keep it running on the care plan.</p></div>
 </div>
 <div class="ruo" data-shot="06-research-use"><div><h2>We sell the website. Not the peptides.</h2><p class="shsub">Every store is built for research use only catalogs, with clear labeling and policy pages from day one.</p>
 <p class="fine">SellTru builds and maintains the website. We don't sell, make or ship peptides, and we don't give legal advice. You stay responsible for your products and the claims you make.</p></div>
@@ -1017,16 +1046,18 @@ footer a,.qa a{text-decoration:underline;text-decoration-thickness:1px;text-unde
 <section id="pricing" data-shot="07-pricing"><div class="wrap">
 <div class="sh"><div><h2>$2,999 to build. $299 a month to run.</h2></div></div>
 <div class="pgrid"><div class="inv">
+<p class="liveline"><i aria-hidden="true"></i>Live in 7 days</p>
 <div class="ln"><div><div class="k">Setup, one time</div><h3>The full store build</h3><p>Branded as yours, set up and launched.</p></div><div class="amt">$2,999</div></div>
-<div class="inc2"><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Catalog setup</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Checkout and payment setup</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Transactional emails</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Domain connection and launch</span></div>
+<div class="inc2"><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Catalog setup</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Checkout and payment setup</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Transactional emails</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Domain connection and launch</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Supplier setup included</span></div>
 <div class="ln" style="margin-top:20px;border-top:1px solid var(--line);padding-top:30px"><div><div class="k">Care plan, monthly</div><h3>We keep it running</h3><p>So you can run the brand.</p></div><div class="amt">$299<small>per month</small></div></div>
+<p class="addons">Optional add-ons: payment setup and Google Ads management. We'll go over these on the call.</p>
 </div>
 <div class="side"><h3>Before you decide</h3><div class="rr"><div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>See the build on the call before you&nbsp;commit.</span></div><div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bigger changes are quoted before any work starts.</span></div></div>
 <div class="oncall"><b>On the call</b>We look at your catalog, walk you through the build and give you a timeline.</div><a class="btn or" id="pbtn" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=peptide-brand-websites" target="_blank" rel="noopener">Book a call <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></section>
 
 <section id="faq" data-shot="08-faq"><div class="wrap">
 <div class="sh"><div><h2>Questions buyers ask before they book.</h2></div></div>
-<div class="faqg"><div><p class="shsub" style="margin:0">The six we hear most. Anything else, bring it to the call.</p><a class="btn or fqb" style="margin-top:28px" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=peptide-brand-websites" target="_blank" rel="noopener">Book a call <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div><div class="qa"><h3 class="q">Do you sell or ship peptides?</h3><p>No. SellTru builds and maintains the website. You own your products, inventory, fulfillment and the claims you make. We don't give legal advice.</p></div><div class="qa"><h3 class="q">Can you guarantee a payment processor will approve my store?</h3><p>No one can promise that, and we won't. Processors make their own decisions. We set up the provider you're approved with, and your store launches with clear policies and research use labeling in place.</p></div><div class="qa"><h3 class="q">Will my store look like someone else's?</h3><p>It runs on our store system, but everything a customer sees is yours: your logo, colors, fonts, photos, product copy and domain.</p></div><div class="qa"><h3 class="q">What does the $299 a month cover?</h3><p>The $299 a month care plan keeps the store running. We'll walk through what that includes on the call. Bigger projects get a quote before any work starts.</p></div><div class="qa"><h3 class="q">How long does a build take?</h3><p>It depends on your catalog and how ready your brand assets are. We'll give you a timeline on the call.</p></div><div class="qa"><h3 class="q">What do I need to have ready?</h3><p>Your logo and brand colors, your product list with prices and photos, any lab documents, a domain, and an approved payment account.</p></div></div></div></div></section>
+<div class="faqg"><div><p class="shsub" style="margin:0">The seven we hear most. Anything else, bring it to the call.</p><a class="btn or fqb" style="margin-top:28px" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=peptide-brand-websites" target="_blank" rel="noopener">Book a call <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div><div class="qa"><h3 class="q">Do you sell or ship peptides?</h3><p>No. SellTru builds and maintains the website. You own your products, inventory, fulfillment and the claims you make. We don't give legal advice.</p></div><div class="qa"><h3 class="q">Can you guarantee a payment processor will approve my store?</h3><p>No one can promise that, and we won't. Processors make their own decisions. We set up the provider you're approved with, and your store launches with clear policies and research use labeling in place.</p></div><div class="qa"><h3 class="q">Will my store look like someone else's?</h3><p>It runs on our store system, but everything a customer sees is yours: your logo, colors, fonts, photos, product copy and domain.</p></div><div class="qa"><h3 class="q">What does the $299 a month cover?</h3><p>The $299 a month care plan keeps the store running. We'll walk through what that includes on the call. Bigger projects get a quote before any work starts.</p></div><div class="qa"><h3 class="q">How long does a build take?</h3><p>It depends on your catalog and how ready your brand assets are. We'll give you a timeline on the call.</p></div><div class="qa"><h3 class="q">What do I need to have ready?</h3><p>Your logo and brand colors, your product list with prices and photos, any lab documents, a domain, and an approved payment account.</p></div><div class="qa"><h3 class="q">Can you set up payments or run ads?</h3><p>Yes, both are optional add-ons. We'll go over them on the call.</p></div></div></div></div></section>
 
 <section class="final" data-shot="09-final-cta"><div class="wrap">
 <h2>Start with a<br><span class="serif">30-minute call.</span></h2>
@@ -1175,6 +1206,35 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
 walkTo(1);
 document.fonts.ready.then(placeMk);
 window.addEventListener('load',placeMk);
+</script>
+<script>
+/* Pass this page's utm_* query params through to Calendly. Existing link values stay when that param is absent. Runs after lead-tracking.js so a replaced utm_medium is not reset. */
+(function(){
+  var KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  function apply(){
+    var incoming;
+    try { incoming=new URLSearchParams(window.location.search); }
+    catch (e) { return; }
+    var any=false;
+    for (var i=0;i<KEYS.length;i++) { if (incoming.get(KEYS[i])) any=true; }
+    if (!any) return;
+    document.querySelectorAll('a[href*="calendly.com"]').forEach(function(a){
+      var raw=a.getAttribute('href');
+      if (!raw) return;
+      var url;
+      try { url=new URL(raw, window.location.href); }
+      catch (e) { return; }
+      KEYS.forEach(function(k){
+        var v=incoming.get(k);
+        if (v) url.searchParams.set(k, v);
+      });
+      a.href=url.toString();
+    });
+  }
+  function later(){ setTimeout(apply, 0); }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', later);
+  else later();
+})();
 </script>
 <script src="/js/calendly-loader.js" defer></script>
 <script src="/js/lead-tracking.js" defer></script>

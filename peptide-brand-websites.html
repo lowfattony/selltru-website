@@ -87,55 +87,79 @@
     "@id": "https://selltru.com/peptide-brand-websites#webpage"
   },
   "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Who owns the merchant account?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The merchant account is yours, in your name. We set up payment processing on it, and we don't take a cut of your processing. No one can promise a processor will approve your store, and we won't. Processors make their own decisions. It is subject to processor approval."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the processing rate?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "3.3% per transaction on your own merchant account, without the high fees and rolling holds some store bundles add. We don't take a cut. It is subject to processor approval. No one can promise a processor will approve your store, and we won't."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you sell us product?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. We sell you the website. We don't wholesale product to you, and we don't lock you into our supply or our processing. You own your store, your supplier relationship and your merchant account. SellTru does not sell, make or ship peptides, and we don't give legal advice."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How fast can the store go live?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Live in 7 days. You review the build before it goes live. Payment processing stays subject to processor approval."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What do you need from us?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Your logo and brand colors, your product list with prices and photos, any lab documents, a domain, and your merchant account details. If you still need a supplier, say so on the application."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can you run Google Ads?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Google Ads management is an optional add-on. We'll go over it on the call."
-      }
+  {
+    "@type": "Question",
+    "name": "Who owns the merchant account?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The merchant account is yours, in your name. We set up payment processing on it, and we don't take a cut of your processing. No one can promise a processor will approve your store, and we won't. Processors make their own decisions. It is subject to processor approval."
     }
-  ]
+  },
+  {
+    "@type": "Question",
+    "name": "What is the processing rate?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "3.3% per transaction on your own merchant account, without the high fees and rolling holds some store bundles add. We don't take a cut."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Do you sell us product?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. We sell you the website. We don't wholesale product to you, and we don't lock you into our supply or our processing. You own your store, your supplier relationship and your merchant account. SellTru does not sell, make or ship peptides, and we don't give legal advice."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How fast can the store go live?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Live in 7 days. You review the build before it goes live. Payment processing stays subject to processor approval."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What do you need from us?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your logo and brand colors, your product list with prices and photos, any lab documents, a domain, and your merchant account details. If you still need a supplier, say so on the application."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can you run Google Ads?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Google Ads management is an optional add-on. We'll go over it on the call."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "I don't have a brand or supplier yet",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We set up the supplier. Supplier setup is included. If you still need a supplier, say so on the application."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Where does the product come from?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The product comes from your supplier, which we help set up. SellTru sells only the website. We don't wholesale product to you."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Who is this for?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "People who want their own peptide store website. We sell you the website. You own the store, the supplier relationship and the merchant account. The service is open to US businesses."
+    }
+  }
+]
 }
 </script>
   <script type="application/ld+json">
@@ -1047,17 +1071,82 @@ h1{text-wrap:balance}
   #pricing .inv .amt{font-size:clamp(56px,5.6vw,80px)}
   #pricing .inv h3{white-space:nowrap}
 }
+
+/* Tighter launch page: hero, pieces, split price, accordion. */
+[data-shot="01-hero"] .herorow{display:block;margin-top:4px}
+[data-shot="01-hero"] h1{font-size:clamp(40px,4.2vw,58px);margin:8px 0 0;line-height:1.02}
+[data-shot="01-hero"] .lead{font-size:18px;max-width:40rem;margin:8px 0 12px}
+[data-shot="01-hero"] .ctas{justify-content:flex-start}
+[data-shot="01-hero"] .strip{margin-top:16px}
+[data-shot="01-hero"] .strip>div{padding:12px 18px 14px}
+[data-shot="01-hero"] .strip .v{font-size:34px;margin-top:4px}
+.herorate{margin:10px 0 0;font-size:16px;line-height:1.35;color:var(--ink2)}
+.herorate b{font-family:'Inter Tight',system-ui,sans-serif;font-weight:650;font-size:28px;letter-spacing:-.03em;color:var(--ink);margin-right:4px}
+[data-shot="01-hero"] .plate{height:220px;margin-top:14px}
+[data-shot="01-hero"] .plate .bwin{top:16px}
+[data-shot="01-hero"] .plate .p1,[data-shot="01-hero"] .plate .p2{display:none}
+.pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.piece{background:var(--card);border-radius:20px;padding:18px 18px 16px;min-width:0;border-top:1.5px solid var(--ink)}
+.piece .num{margin:0;font-family:'Inter Tight',system-ui,sans-serif;font-weight:650;font-size:28px;line-height:1;letter-spacing:-.03em;color:var(--ord)}
+.piece h3{margin:8px 0 6px;font-size:20px;letter-spacing:-.02em;line-height:1.15}
+.piece p{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.45}
+.piece .when{display:block;margin-top:12px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ord)}
+.ownnote{margin:22px 0 0;max-width:46rem;color:var(--ink2);font-size:17px;line-height:1.5}
+.pricesplit{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.pricesplit .inv .amt{text-align:left;margin:8px 0 10px}
+.pricesplit .k{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.ratebit{margin:16px 0 0;color:var(--ink2);font-size:16px;line-height:1.45}
+#pricing .oncall{margin-top:22px}
+#pricing #pbtn{margin-top:18px}
+.hint{font-weight:500;color:var(--mut);font-size:14px}
+.fieldnote{margin:8px 0 0;color:var(--ink2);font-size:15px;line-height:1.4}
+#faq .q{margin:0}
+#faq .q button{appearance:none;-webkit-appearance:none;border:0;background:transparent;width:100%;text-align:left;cursor:pointer;font-family:'Inter Tight',system-ui,sans-serif;font-weight:600;font-size:18px;line-height:1.3;color:var(--ink);padding:16px 28px 16px 0;position:relative}
+#faq .q button:after{content:"+";position:absolute;right:0;top:14px;font-weight:500;color:var(--ord)}
+#faq .q button[aria-expanded="true"]:after{content:"-"}
+#faq .a p{margin:0 0 16px;color:var(--ink2);font-size:16.5px;line-height:1.5}
+#faq .qa{border-top:1px solid var(--line)}
+#faq .qa:last-child{border-bottom:1px solid var(--line)}
+section{padding-top:72px}
+#build .bplate{height:340px}
+#build .build>div:first-child{padding-bottom:20px}
+@media (max-width:900px){
+  .pieces{grid-template-columns:1fr 1fr}
+  .pricesplit{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  [data-shot="01-hero"] h1{font-size:36px;margin-top:12px}
+  [data-shot="01-hero"] .plate{height:150px}
+  [data-shot="01-hero"] .strip .v{font-size:28px}
+  .pieces{grid-template-columns:1fr}
+  section{padding-top:40px}
+  #build .bplate{height:180px}
+  #proof .bf{height:150px !important;overflow:hidden}
+  #faq .q button{font-size:17px}
+}
+@media (max-width:600px){
+  .pieces{gap:8px}
+  .piece{padding:12px 14px}
+  .piece h3{margin:4px 0 4px;font-size:18px}
+  .piece .when{margin-top:8px}
+  #different .owns{gap:10px}
+  #different .owns article{padding-top:12px}
+  #different .owns h3{font-size:20px}
+  #different .ownnote{margin-top:12px}
+  #proof .shots{gap:12px}
+  #build .ann li{padding-top:14px;padding-bottom:14px}
+}
+
 </style></head><body>
 <div id="top"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap"><a class="lg" href="#top" aria-label="Back to top"><img src="/img/selltru-mark-black.png" alt="" width="51" height="30" decoding="async"><em>SELL<span>TRU</span></em></a>
-<nav class="links" aria-label="On this page"><a href="#get">What you get</a><a href="#different">The difference</a><a href="#build">The build</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<nav class="links" aria-label="On this page"><a href="#how">The pieces</a><a href="#different">The difference</a><a href="#build">The build</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
 <a class="btn or sm" href="#apply">Apply now</a><button type="button" class="menu showmob nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="lp-menu"><i></i><i></i><i></i></button></div>
 <nav id="lp-menu" class="lp-menu" hidden>
-<a href="#get">What you get</a>
+<a href="#how">The pieces</a>
 <a href="#different">The difference</a>
 <a href="#build">The build</a>
-<a href="#how">How it works</a>
 <a href="#pricing">Pricing</a>
 <a href="#faq">FAQ</a>
 <a href="#apply">Apply now</a>
@@ -1065,10 +1154,14 @@ h1{text-wrap:balance}
 <div data-shot="01-hero">
 <main id="main">
 <div class="wrap">
-<div class="herorow"><h1>Your brand.<br>Our <span class="serif">turnkey</span><br><span class="keep">peptide store.</span></h1>
-<div class="hr"><p class="lead">We sell you the website. <b>You own the store, the supplier relationship and the <span class="keep">merchant account.</span></b> We don't wholesale product to you, and we don't take a cut of&nbsp;processing.</p>
-<p class="livekicker"><i aria-hidden="true"></i>Live in 7 days</p>
-<div class="ctas"><a class="btn or" href="#apply">Apply now <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ln" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=peptide-brand-websites" target="_blank" rel="noopener">Book a call</a></div><div class="priceline"><span>$3,950 setup</span><i></i><span>$299 a month</span><i></i><span>Your merchant account</span></div></div></div>
+<div class="herorow"><h1>Your <span class="keep">peptide store.</span></h1>
+<div class="hr"><p class="lead">A peptide store website, live in 7 days, on your own merchant account.</p>
+<div class="ctas"><a class="btn or" href="#apply">Apply now <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ln" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=peptide-brand-websites" target="_blank" rel="noopener">Book a call</a></div></div></div>
+<div class="strip" data-shot="02-price-strip">
+<div><div class="k">Setup, one time</div><div class="v">$3,950</div></div>
+<div><div class="k">Care plan</div><div class="v">$299<small> / month</small></div></div>
+<div class="go"><div class="k">Next step</div><a class="btn or" href="#apply">Apply now <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+<p class="herorate"><b>3.3%</b> per transaction on your own merchant account. <span class="keep">0% cut to SellTru.</span></p>
 <div class="plate" data-clip aria-hidden="true">
 <div class="bwin"><div class="bf" style="width:742px"><div class="bar"><i></i><i></i><i></i><div class="url">yourbrand.com</div></div>
 <div style="zoom:0.58;width:1280px;height:800px;overflow:hidden" class="st skin-ink"><div class="st-ann">For laboratory research use only. Not for human consumption.</div>
@@ -1096,20 +1189,8 @@ h1{text-wrap:balance}
 <span class="em-btn">View your order</span></div><div class="em-ft">For laboratory research use only. Not for human consumption.<br>Your Brand · yourbrand.com</div></div></div><div class="home"></div></div></div></div></div>
 </div>
 <div class="cap"><span class="cl">A sample store on the SellTru peptide build: storefront, product page and order email.</span><span class="cs">A sample store. Brand shown is fictional.</span><span>Brand shown is fictional</span></div>
-<div class="strip" data-shot="02-price-strip">
-<div><div class="k">Setup, one time</div><div class="v">$3,950</div></div>
-<div><div class="k">Care plan</div><div class="v">$299<small> / month</small></div></div>
-<div class="go"><div class="k">Next step</div><a class="btn or" href="#apply">Apply now <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
-</div></div>
 
-<section id="get" data-shot="03-get"><div class="wrap">
-<div class="sh"><div><h2>What you get.</h2><p class="shsub">Three parts of the work, inside the $3,950. Then $299 a month to keep the store running.</p></div></div>
-<div class="getc">
-<article><div class="ix">01</div><h3>Website build</h3><p>Catalog, checkout, emails, domain and launch, branded as yours. Research use labeling is built in. You review it before it goes live.</p></article>
-<article><div class="ix">02</div><h3>Supplier setup</h3><p>We set up the supplier side of the catalog. The supplier relationship stays yours. We don't wholesale product to you, and we don't lock you into our supply.</p></article>
-<article><div class="ix">03</div><h3>Payment processing setup</h3><p>Processing is set up on a merchant account in your name. We don't take a cut. It is subject to processor approval.</p></article>
-</div>
-</div></section>
+</div></div>
 
 <section id="different" data-shot="04-different"><div class="wrap">
 <div class="sh"><div><h2>You own it. We don't lock you in.</h2><p class="shsub">We sell you the website. We don't wholesale product to you, and we don't lock you into our supply or our processing.</p></div></div>
@@ -1118,16 +1199,7 @@ h1{text-wrap:balance}
 <article><h3>Your supplier</h3><p>You own the supplier relationship. We don't wholesale product to you.</p></article>
 <article><h3>Your merchant account</h3><p>The account is in your name. We don't take a cut of your processing.</p></article>
 </div>
-<div class="ratebox">
-<div><div class="k">Your processing rate</div><p class="ratev">3.3%</p><p class="ratesub">Per transaction, on your own merchant account.<br><span class="keep">0% cut to SellTru.</span></p></div>
-<div><p>Without the high fees and rolling holds some store bundles add. Subject to processor approval. No one can promise a processor will approve your store, and we won't.</p></div>
-</div>
-<div class="ruo" data-shot="06-research-use"><div><h2>We sell the website. Not the peptides.</h2><p class="shsub">Every store is built for research use only catalogs, with clear labeling and policy pages from day one.</p>
-<p class="fine">SellTru builds and maintains the website. We don't sell, make or ship peptides, and we don't give legal advice. You stay responsible for your products and the claims you make.</p></div>
-<ul><li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Research use labels throughout<em>Product pages, cart, checkout and emails.</em></span></li>
-<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Checkout acknowledgment<em>Buyers confirm research use before they pay.</em></span></li>
-<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Policy pages ready for your terms<em>Terms of sale, research use policy, shipping and privacy.</em></span></li>
-<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No health claims in our template copy<em>We set up neutral product copy. Your copy is yours to approve.</em></span></li></ul></div>
+<p class="ownnote">Every store is built for research use only catalogs, with clear labeling and policy pages from day one. SellTru builds and maintains the website. We don't sell, make or ship peptides, and we don't give legal advice.</p>
 </div></section>
 
 <section id="build" data-shot="04-build"><div class="wrap">
@@ -1188,31 +1260,45 @@ h1{text-wrap:balance}
 </div></div></div></section>
 
 <section id="how" data-shot="05-how"><div class="wrap">
-<div class="sh"><div><h2>Four steps to a live store.</h2></div></div>
-<div class="steps">
-<div class="step"><div class="num">1</div><h3>Apply</h3><p>Tell us where the brand stands, whether you have a supplier, and when you want to launch.</p></div>
-<div class="step"><div class="num">2</div><h3>Call</h3><p>We look at your catalog and tell you straight if it's a fit.</p></div>
-<div class="step"><div class="num">3</div><h3>We build it</h3><p>Website, supplier setup and payment processing on our store system. You review it before it goes live.</p></div>
-<div class="step"><div class="num">4</div><h3>Launch<span class="when">Live in 7 days</span></h3><p>We connect your domain and go live, then keep it running on the care plan. Processing stays subject to processor approval.</p></div>
+<div class="sh"><div><h2>Nine pieces. One launch.</h2><p class="shsub">Live in 7 days. You review the build before it goes live. Then $299 a month to keep the store running.</p></div></div>
+<div class="pieces">
+<article class="piece"><p class="num">01</p><h3>Apply</h3><p>Tell us where the brand stands, whether you have a supplier, and when you want to launch.</p><p class="when">Before launch</p></article>
+<article class="piece"><p class="num">02</p><h3>The call</h3><p>We look at your catalog and tell you straight if it's a fit. On the call we walk through the build and give you a timeline.</p><p class="when">Before launch</p></article>
+<article class="piece"><p class="num">03</p><h3>The store</h3><p>Product pages, cart and checkout, policy pages, order emails and your domain, branded as yours. Research use labeling is built in. You review it before it goes live.</p><p class="when">By day 7</p></article>
+<article class="piece"><p class="num">04</p><h3>Business email</h3><p>A business email comes with the website.</p><p class="when">By day 7</p></article>
+<article class="piece"><p class="num">05</p><h3>Product labels</h3><p>We can design your product labels.</p></article>
+<article class="piece"><p class="num">06</p><h3>Supplier setup</h3><p>We set up the supplier side of the catalog. The supplier relationship stays yours. We don't wholesale product to you.</p><p class="when">By day 7</p></article>
+<article class="piece"><p class="num">07</p><h3>Payment processing</h3><p>3.3% per transaction on your own merchant account. 0% cut to SellTru. Subject to processor approval.</p><p class="when">By day 7</p></article>
+<article class="piece"><p class="num">08</p><h3>Launch</h3><p>We connect your domain and go live. Processing stays subject to processor approval.</p><p class="when">By day 7</p></article>
+<article class="piece"><p class="num">09</p><h3>Care plan</h3><p>$299 a month to keep the store running, so you can run the brand. Ongoing store maintenance and updates. Month to month. Bigger changes are quoted before any work starts.</p><p class="when">After launch</p></article>
 </div>
 </div></section>
 
 <section id="pricing" data-shot="07-pricing"><div class="wrap">
 <div class="sh"><div><h2 class="pricetitle"><span>$3,950 to build.</span><span class="keep">$299 a month to run.</span></h2></div></div>
-<div class="pgrid"><div class="inv">
+<div class="pricesplit">
+<article class="inv">
 <p class="liveline"><i aria-hidden="true"></i>Live in 7 days</p>
-<div class="ln"><div><div class="k">Setup, one time</div><h3>The store build</h3><p>Your merchant account, in your name.</p></div><div class="amt">$3,950</div></div>
-<div class="inc2"><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Website build</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Supplier setup</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Payment processing setup</span></div>
-<div class="ln" style="margin-top:20px;border-top:1px solid var(--line);padding-top:30px"><div><div class="k">Care plan, monthly</div><h3>We keep it running</h3><p>So you can run the brand.</p></div><div class="amt">$299<small>per month</small></div></div>
+<div class="k">Setup, one time</div>
+<h3>The store build</h3>
+<p class="amt">$3,950</p>
+<p>Your merchant account, in your name.</p>
+<div class="inc2"><span>Website build</span><span>Supplier setup</span><span>Payment processing setup</span></div>
+<p class="ratebit"><b class="keep">3.3% per transaction</b> on your own merchant account. <span class="keep">0% cut to SellTru.</span> Subject to processor approval.</p>
 <p class="addons">Google Ads management is an optional add-on. We'll go over it on the call.</p>
-<div class="oncall"><b>On the call</b>We look at your catalog, walk through the build and give you a timeline. The $299 a month care plan keeps the store running.</div>
+</article>
+<article class="inv">
+<div class="k">Care plan, monthly</div>
+<h3>We keep it running</h3>
+<p class="amt">$299<small>per month</small></p>
+<p>So you can run the brand. The $299 a month care plan keeps the store running.</p>
+<div class="inc2"><span>Ongoing store maintenance and updates</span><span>Month to month.</span></div>
+<p>Bigger changes are quoted before any work starts.</p>
+</article>
 </div>
-<div class="side"><h3>Before you decide</h3>
-<p class="sidestat">3.3%</p>
-<p class="ratesub">Per transaction, on your own merchant account.<br><span class="keep">0% cut to SellTru.</span></p>
-<p class="sidenote">Without the high fees and rolling holds some store bundles add. Subject to processor approval.</p>
-<div class="rr"><div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The merchant account is yours. We don't take a cut.</span></div><div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bigger changes are quoted before any work starts.</span></div></div>
-<a class="btn or" id="pbtn" href="#apply">Apply now <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></section>
+<p class="oncall"><b>On the call</b>We look at your catalog, walk through the build and give you a timeline.</p>
+<a class="btn or" id="pbtn" href="#apply">Apply now <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div></section>
 
 <section class="proof" id="proof" data-shot="02b-proof"><div class="wrap">
 <div class="sh"><h2>Three sample stores, one system.</h2><p class="shsub">Every store starts from the same build, then gets its own brand, catalog and copy. The three brands shown here are made up.</p></div>
@@ -1244,7 +1330,7 @@ h1{text-wrap:balance}
 
 <section id="faq" data-shot="08-faq"><div class="wrap">
 <div class="sh"><div><h2>Questions before you apply.</h2></div></div>
-<div class="faqg"><div><p class="shsub" style="margin:0">Straight answers on ownership, processing and timing.</p><a class="btn or fqb" style="margin-top:28px" href="#apply">Apply now <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div><div class="qa"><h3 class="q">Who owns the merchant account?</h3><p>The merchant account is yours, in your name. We set up payment processing on it, and we don't take a cut of your processing. No one can promise a processor will approve your store, and we won't. Processors make their own decisions. It is subject to processor approval.</p></div><div class="qa"><h3 class="q">What is the processing rate?</h3><p><b>3.3% per transaction</b> on your own merchant account, without the high fees and rolling holds some store bundles add. We don't take a cut. It is subject to processor approval. No one can promise a processor will approve your store, and we won't.</p></div><div class="qa"><h3 class="q">Do you sell us product?</h3><p>No. We sell you the website. We don't wholesale product to you, and we don't lock you into our supply or our processing. You own your store, your supplier relationship and your merchant account. SellTru does not sell, make or ship peptides, and we don't give legal advice.</p></div><div class="qa"><h3 class="q">How fast can the store go live?</h3><p>Live in 7 days. You review the build before it goes live. Payment processing stays subject to processor approval.</p></div><div class="qa"><h3 class="q">What do you need from us?</h3><p>Your logo and brand colors, your product list with prices and photos, any lab documents, a domain, and your merchant account details. If you still need a supplier, say so on the application.</p></div><div class="qa"><h3 class="q">Can you run Google Ads?</h3><p>Google Ads management is an optional add-on. We'll go over it on the call.</p></div></div></div></div></section>
+<div class="faqg"><div><p class="shsub" style="margin:0">Straight answers on ownership, processing and timing.</p><a class="btn or fqb" style="margin-top:28px" href="#apply">Apply now <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="faqlist"><div class="qa"><h3 class="q"><button type="button" id="faq-b1" aria-expanded="true" aria-controls="faq-p1">Who owns the merchant account?</button></h3><div class="a" id="faq-p1" role="region" aria-labelledby="faq-b1"><p>The merchant account is yours, in your name. We set up payment processing on it, and we don't take a cut of your processing. No one can promise a processor will approve your store, and we won't. Processors make their own decisions. It is subject to processor approval.</p></div></div><div class="qa"><h3 class="q"><button type="button" id="faq-b2" aria-expanded="false" aria-controls="faq-p2">What is the processing rate?</button></h3><div class="a" id="faq-p2" role="region" aria-labelledby="faq-b2" hidden><p>3.3% per transaction on your own merchant account, without the high fees and rolling holds some store bundles add. We don't take a cut.</p></div></div><div class="qa"><h3 class="q"><button type="button" id="faq-b3" aria-expanded="false" aria-controls="faq-p3">Do you sell us product?</button></h3><div class="a" id="faq-p3" role="region" aria-labelledby="faq-b3" hidden><p>No. We sell you the website. We don't wholesale product to you, and we don't lock you into our supply or our processing. You own your store, your supplier relationship and your merchant account. SellTru does not sell, make or ship peptides, and we don't give legal advice.</p></div></div><div class="qa"><h3 class="q"><button type="button" id="faq-b4" aria-expanded="false" aria-controls="faq-p4">How fast can the store go live?</button></h3><div class="a" id="faq-p4" role="region" aria-labelledby="faq-b4" hidden><p>Live in 7 days. You review the build before it goes live. Payment processing stays subject to processor approval.</p></div></div><div class="qa"><h3 class="q"><button type="button" id="faq-b5" aria-expanded="false" aria-controls="faq-p5">What do you need from us?</button></h3><div class="a" id="faq-p5" role="region" aria-labelledby="faq-b5" hidden><p>Your logo and brand colors, your product list with prices and photos, any lab documents, a domain, and your merchant account details. If you still need a supplier, say so on the application.</p></div></div><div class="qa"><h3 class="q"><button type="button" id="faq-b6" aria-expanded="false" aria-controls="faq-p6">Can you run Google Ads?</button></h3><div class="a" id="faq-p6" role="region" aria-labelledby="faq-b6" hidden><p>Google Ads management is an optional add-on. We'll go over it on the call.</p></div></div><div class="qa"><h3 class="q"><button type="button" id="faq-b7" aria-expanded="false" aria-controls="faq-p7">I don't have a brand or supplier yet</button></h3><div class="a" id="faq-p7" role="region" aria-labelledby="faq-b7" hidden><p>We set up the supplier. Supplier setup is included. If you still need a supplier, say so on the application.</p></div></div><div class="qa"><h3 class="q"><button type="button" id="faq-b8" aria-expanded="false" aria-controls="faq-p8">Where does the product come from?</button></h3><div class="a" id="faq-p8" role="region" aria-labelledby="faq-b8" hidden><p>The product comes from your supplier, which we help set up. SellTru sells only the website. We don't wholesale product to you.</p></div></div><div class="qa"><h3 class="q"><button type="button" id="faq-b9" aria-expanded="false" aria-controls="faq-p9">Who is this for?</button></h3><div class="a" id="faq-p9" role="region" aria-labelledby="faq-b9" hidden><p>People who want their own peptide store website. We sell you the website. You own the store, the supplier relationship and the merchant account. The service is open to US businesses.</p></div></div></div></div></div></section>
 
 <section id="apply" class="final" data-shot="11-apply"><div class="wrap">
 <h2>Apply, then<br><span class="serif">book the call.</span></h2>
@@ -1265,14 +1351,14 @@ h1{text-wrap:balance}
 <div class="approg"><p id="apply-status" role="status" aria-live="polite">Step 1 of 3</p><div class="approgbar" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
 <fieldset class="astep" data-step="1">
 <legend id="apply-step-title" tabindex="-1">Your details</legend>
-<label class="lbl" for="apply-name">Full name</label>
-<input id="apply-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
-<p class="fielderr" id="err-name" hidden></p>
 <label class="lbl" for="apply-email">Email</label>
 <input id="apply-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email">
 <p class="fielderr" id="err-email" hidden></p>
+<label class="lbl" for="apply-name">Full name</label>
+<input id="apply-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+<p class="fielderr" id="err-name" hidden></p>
 <label class="lbl" for="apply-phone">Phone</label>
-<input id="apply-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="err-phone">
+<input id="apply-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="err-phone">
 <p class="fielderr" id="err-phone" hidden></p>
 </fieldset>
 <fieldset class="astep" data-step="2" hidden>
@@ -1290,6 +1376,19 @@ h1{text-wrap:balance}
 <label class="choice"><input type="radio" name="supplier_status" value="Need one"> Need one</label>
 </fieldset>
 <p class="fielderr" id="err-supplier_status" hidden></p>
+<label class="lbl" for="apply-brand">Brand name <span class="hint" id="apply-brand-hint">or a working name</span></label>
+<input id="apply-brand" name="brand_name" type="text" autocomplete="organization" aria-describedby="apply-brand-hint">
+<label class="lbl" for="apply-website">Website</label>
+<input id="apply-website" name="website" type="url" inputmode="url" autocomplete="url" aria-describedby="err-website">
+<p class="fielderr" id="err-website" hidden></p>
+<label class="choice" id="apply-no-site-label" for="apply-no-site"><input id="apply-no-site" name="no_website" type="checkbox" value="I don't have a website yet" aria-controls="apply-website"> I don't have a website yet</label>
+<fieldset class="choices" aria-describedby="err-business_based">
+<legend>Where is the business based?</legend>
+<label class="choice"><input type="radio" name="business_based" value="united_states" required> United States</label>
+<label class="choice"><input type="radio" name="business_based" value="outside_us"> Outside the US</label>
+</fieldset>
+<p class="fieldnote" id="apply-based-note">The service is open to US businesses.</p>
+<p class="fielderr" id="err-business_based" hidden></p>
 </fieldset>
 <fieldset class="astep" data-step="3" hidden>
 <legend>Timing and budget</legend>
@@ -1532,17 +1631,24 @@ window.addEventListener('load',placeMk);
     if(index===0){
       var name=document.getElementById('apply-name');
       var email=document.getElementById('apply-email');
-      var phone=document.getElementById('apply-phone');
-      [name,email,phone].forEach(clearField);
+      [name,email].forEach(clearField);
       if(!name.value.trim()){ setFieldError(name,'Enter your name.'); fail(name); }
       var emailVal=email.value.trim();
       if(!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)){ setFieldError(email,'Enter a valid email.'); fail(email); }
-      if(digits(phone.value)<7){ setFieldError(phone,'Enter a phone number.'); fail(phone); }
     } else if(index===1){
       clearGroup('brand_stage');
       clearGroup('supplier_status');
+      clearGroup('business_based');
+      var site=document.getElementById('apply-website');
+      var noSite=document.getElementById('apply-no-site');
+      if(site) clearField(site);
       if(!form.querySelector('input[name="brand_stage"]:checked')) fail(groupError('brand_stage','Choose where the brand stands.'));
       if(!form.querySelector('input[name="supplier_status"]:checked')) fail(groupError('supplier_status','Choose a supplier status.'));
+      if(!form.querySelector('input[name="business_based"]:checked')) fail(groupError('business_based','Choose where the business is based.'));
+      if(site && noSite && !noSite.checked && site.value.trim()){
+        var wv=site.value.trim();
+        if(/\s/.test(wv) || wv.indexOf('.')===-1){ setFieldError(site,'Enter a website address, or check that you do not have one yet.'); fail(site); }
+      }
     } else {
       clearGroup('timeline');
       clearGroup('budget');
@@ -1582,23 +1688,60 @@ window.addEventListener('load',placeMk);
   document.querySelectorAll('a[href="#apply"]').forEach(function(a){
     a.addEventListener('click', function(){ setTimeout(focusHeading, 60); });
   });
-  var partialSent=false;
+  var SID_KEY='selltru_peptide_sid';
+  var PART_KEY='selltru_peptide_partial';
+  var memPartial=false;
+  function getSid(){
+    var id='';
+    try { id=sessionStorage.getItem(SID_KEY)||''; } catch(e){}
+    if(!id){
+      id=(window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : (Date.now().toString(36)+Math.random().toString(36).slice(2));
+      try { sessionStorage.setItem(SID_KEY, id); } catch(e){}
+    }
+    return id;
+  }
+  function partialDone(){
+    if(memPartial) return true;
+    try { if(sessionStorage.getItem(PART_KEY)==='1'){ memPartial=true; return true; } } catch(e){}
+    return false;
+  }
+  function markPartial(){
+    memPartial=true;
+    try { sessionStorage.setItem(PART_KEY,'1'); } catch(e){}
+  }
+  function emailOk(){
+    var email=document.getElementById('apply-email');
+    var v=email ? email.value.trim() : '';
+    return !!(v && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+  }
   function postPartial(){
-    if(partialSent) return;
-    partialSent=true;
-    var pname=document.getElementById('apply-name').value.trim();
-    var pemail=document.getElementById('apply-email').value.trim();
-    var pphone=document.getElementById('apply-phone').value.trim();
+    if(partialDone() || !emailOk()) return;
+    markPartial();
     var body={
-      name:pname,
-      'first-name':pname,
-      email:pemail,
-      phone:pphone,
       submission_type:'partial',
       lead_stage:'partial',
+      session_id:getSid(),
       page_url:window.location.href,
-      form:'peptide_apply'
+      form:'peptide_apply',
+      email:document.getElementById('apply-email').value.trim()
     };
+    function put(key, val){ if(val && String(val).trim()) body[key]=String(val).trim(); }
+    var pname=document.getElementById('apply-name').value.trim();
+    put('name', pname);
+    if(pname) body['first-name']=pname;
+    put('phone', document.getElementById('apply-phone').value.trim());
+    var brand=document.getElementById('apply-brand');
+    if(brand) put('brand_name', brand.value);
+    var noSite=document.getElementById('apply-no-site');
+    var site=document.getElementById('apply-website');
+    if(noSite && noSite.checked){
+      body.no_website=noSite.value;
+      body.website='';
+    } else if(site) put('website', site.value);
+    ['brand_stage','supplier_status','business_based','timeline','budget'].forEach(function(n){
+      var c=form.querySelector('input[name="'+n+'"]:checked');
+      if(c) body[n]=c.value;
+    });
     KEYS.forEach(function(k){
       var v=params.get(k);
       if(v) body[k]=v;
@@ -1606,7 +1749,8 @@ window.addEventListener('load',placeMk);
     fetch('https://formspree.io/f/xlgakqbq', {
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(body)
+      body:JSON.stringify(body),
+      keepalive:true
     }).catch(function(){});
   }
   var advancing=false;
@@ -1622,7 +1766,7 @@ window.addEventListener('load',placeMk);
     if(advancing) return;
     if(!validateStep(step)) return;
     advancing=true;
-    if(step===0) postPartial();
+    postPartial();
     var nextIndex=step+1;
     show(nextIndex, false);
     focusStep(nextIndex);
@@ -1650,8 +1794,11 @@ window.addEventListener('load',placeMk);
       if(k==='_gotcha'){ data[k]=v; return; }
       if(v && (data[k]==null || data[k]==='')) data[k]=v;
     });
+    var noSiteEl=document.getElementById('apply-no-site');
+    if(noSiteEl && noSiteEl.checked){ data.no_website=noSiteEl.value; data.website=''; }
     data.lead_stage='complete';
-    data.submission_type='complete';
+    data.submission_type='full';
+    data.session_id=getSid();
     fetch('https://formspree.io/f/xlgakqbq', {
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
@@ -1659,6 +1806,20 @@ window.addEventListener('load',placeMk);
     }).then(function(r){
       if(!r.ok) throw new Error('fail');
       if(typeof gtag==='function') gtag('event','generate_lead',{form:'peptide_apply'});
+      var basedNow=form.querySelector('input[name="business_based"]:checked');
+      if(basedNow && basedNow.value==='outside_us'){
+        var outNote=document.getElementById('apply-thanks-note');
+        var outEmbed=document.getElementById('apply-cal-embed');
+        var outCal=document.getElementById('apply-cal');
+        if(outNote) outNote.textContent='Thanks for applying. We currently only work with US based businesses.';
+        if(outEmbed){ outEmbed.hidden=true; outEmbed.innerHTML=''; }
+        if(outCal) outCal.hidden=true;
+        form.hidden=true;
+        thanks.hidden=false;
+        var outHead=thanks.querySelector('h3');
+        if(outHead){ outHead.tabIndex=-1; outHead.focus({preventScroll:true}); }
+        return;
+      }
       var name=document.getElementById('apply-name').value.trim();
       var email=document.getElementById('apply-email').value.trim();
       var url=new URL('https://calendly.com/andrewd3/30min');
@@ -1730,6 +1891,22 @@ window.addEventListener('load',placeMk);
       errBox.focus();
     });
   });
+  var emailInput=document.getElementById('apply-email');
+  if(emailInput) emailInput.addEventListener('blur', postPartial);
+  var noSiteBox=document.getElementById('apply-no-site');
+  var siteInput=document.getElementById('apply-website');
+  function syncSite(){
+    if(!noSiteBox || !siteInput) return;
+    if(noSiteBox.checked){
+      siteInput.value='';
+      siteInput.disabled=true;
+      siteInput.setAttribute('aria-disabled','true');
+    } else {
+      siteInput.disabled=false;
+      siteInput.removeAttribute('aria-disabled');
+    }
+  }
+  if(noSiteBox) noSiteBox.addEventListener('change', syncSite);
   show(0, false);
 })();
 </script>
@@ -1766,4 +1943,20 @@ window.addEventListener('load',placeMk);
 <script src="/js/calendly-loader.js" defer></script>
 <script src="/js/lead-tracking.js" defer></script>
 
+<script>
+(function(){
+  var buttons=[].slice.call(document.querySelectorAll('#faq .q button'));
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var open=btn.getAttribute('aria-expanded')==='true';
+      buttons.forEach(function(other){
+        var panel=document.getElementById(other.getAttribute('aria-controls'));
+        var on=other===btn && !open;
+        other.setAttribute('aria-expanded', on ? 'true' : 'false');
+        if(panel) panel.hidden=!on;
+      });
+    });
+  });
+})();
+</script>
 </body></html>

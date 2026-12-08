@@ -964,7 +964,7 @@ footer a,.qa a{text-decoration:underline;text-decoration-thickness:1px;text-unde
 .approgbar i{flex:1;height:4px;border-radius:4px;background:var(--line)}
 .approgbar i.on{background:var(--or)}
 .lbl{display:block;margin:16px 0 6px;font-size:14px;font-weight:600;letter-spacing:-.01em}
-.applycard input[type="text"],.applycard input[type="email"],.applycard input[type="tel"]{display:block;width:100%;height:52px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:0 14px;font:16px/1.4 'Inter',system-ui,sans-serif}
+.applycard input[type="text"],.applycard input[type="email"],.applycard input[type="tel"],.applycard input[type="url"]{display:block;width:100%;height:52px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:0 14px;font:16px/1.4 'Inter',system-ui,sans-serif}
 .applycard input[aria-invalid="true"]{border-color:var(--ord)}
 .fielderr{color:var(--ord);font-size:14px;line-height:1.4;margin:6px 0 0}
 .choices{margin-top:8px}
@@ -1082,9 +1082,8 @@ h1{text-wrap:balance}
 [data-shot="01-hero"] .strip .v{font-size:34px;margin-top:4px}
 .herorate{margin:10px 0 0;font-size:16px;line-height:1.35;color:var(--ink2)}
 .herorate b{font-family:'Inter Tight',system-ui,sans-serif;font-weight:650;font-size:28px;letter-spacing:-.03em;color:var(--ink);margin-right:4px}
-[data-shot="01-hero"] .plate{height:220px;margin-top:14px}
+[data-shot="01-hero"] .plate{height:720px;margin-top:14px}
 [data-shot="01-hero"] .plate .bwin{top:16px}
-[data-shot="01-hero"] .plate .p1,[data-shot="01-hero"] .plate .p2{display:none}
 .pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .piece{background:var(--card);border-radius:20px;padding:18px 18px 16px;min-width:0;border-top:1.5px solid var(--ink)}
 .piece .num{margin:0;font-family:'Inter Tight',system-ui,sans-serif;font-weight:650;font-size:28px;line-height:1;letter-spacing:-.03em;color:var(--ord)}
@@ -1108,7 +1107,6 @@ h1{text-wrap:balance}
 #faq .qa{border-top:1px solid var(--line)}
 #faq .qa:last-child{border-bottom:1px solid var(--line)}
 section{padding-top:72px}
-#build .bplate{height:340px}
 #build .build>div:first-child{padding-bottom:20px}
 @media (max-width:900px){
   .pieces{grid-template-columns:1fr 1fr}
@@ -1116,12 +1114,11 @@ section{padding-top:72px}
 }
 @media (max-width:600px){
   [data-shot="01-hero"] h1{font-size:36px;margin-top:12px}
-  [data-shot="01-hero"] .plate{height:150px}
+  [data-shot="01-hero"] .plate{height:400px}
   [data-shot="01-hero"] .strip .v{font-size:28px}
   .pieces{grid-template-columns:1fr}
   section{padding-top:40px}
-  #build .bplate{height:180px}
-  #proof .bf{height:150px !important;overflow:hidden}
+  #build .bplate{height:640px}
   #faq .q button{font-size:17px}
 }
 @media (max-width:600px){

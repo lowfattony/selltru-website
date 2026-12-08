@@ -1294,7 +1294,7 @@ h1{text-wrap:balance}
 </fieldset>
 <p class="fielderr" id="err-timeline" hidden></p>
 <fieldset class="choices" aria-describedby="err-budget">
-<legend>Setup budget</legend>
+<legend>Budget</legend>
 <label class="choice"><input type="radio" name="budget" value="Ready for the $3,950 setup" required> Ready for the $3,950 setup</label>
 <label class="choice"><input type="radio" name="budget" value="Need to talk through budget"> Need to talk through budget</label>
 <label class="choice"><input type="radio" name="budget" value="Want ads too"> Want ads too</label>
@@ -1318,7 +1318,7 @@ h1{text-wrap:balance}
 </form>
 <div id="apply-thanks" hidden>
 <h3>Application received.</h3>
-<p>Thanks. Pick a time below. We'll look at your catalog, the build and whether it's a fit.</p>
+<p id="apply-thanks-note">Thanks. Pick a time below. We'll look at your catalog, the build and whether it's a fit.</p>
 <div id="apply-cal-embed" class="apply-cal"></div>
 <a class="btn ln" id="apply-cal" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=peptide-brand-websites" target="_blank" rel="noopener">Or open the calendar</a>
 </div>
@@ -1602,10 +1602,24 @@ window.addEventListener('load',placeMk);
       body:JSON.stringify(body)
     }).catch(function(){});
   }
+  var advancing=false;
+  function focusStep(index){
+    var pane=steps[index];
+    if(!pane) return;
+    var head=pane.querySelector('legend');
+    if(head){ head.tabIndex=-1; head.focus(); return; }
+    var opt=pane.querySelector('input,button,select,textarea');
+    if(opt) opt.focus();
+  }
   function goNext(){
+    if(advancing) return;
     if(!validateStep(step)) return;
+    advancing=true;
     if(step===0) postPartial();
-    show(step+1, true);
+    var nextIndex=step+1;
+    show(nextIndex, false);
+    focusStep(nextIndex);
+    setTimeout(function(){ focusStep(nextIndex); advancing=false; }, 80);
   }
   next.addEventListener('click', goNext);
   back.addEventListener('click', function(){
@@ -1656,13 +1670,36 @@ window.addEventListener('load',placeMk);
       if(email) embedUrl.searchParams.set('email', email);
       var embed=document.getElementById('apply-cal-embed');
       if(typeof window.selltruPassCalendlyUtm==='function') window.selltruPassCalendlyUtm();
+      var calNote=document.getElementById('apply-thanks-note');
+      var calFell=false;
+      function showCalFallback(){
+        if(calFell) return;
+        calFell=true;
+        if(embed) embed.hidden=true;
+        cal.textContent='Book your call';
+        cal.classList.remove('ln');
+        cal.classList.add('or');
+        if(calNote) calNote.textContent="Thanks. Book a time and we'll look at your catalog, the build and whether it's a fit.";
+      }
       function mountCal(){
-        if(!embed || !window.Calendly || !window.Calendly.initInlineWidget) return;
+        if(!embed || !window.Calendly || !window.Calendly.initInlineWidget){ showCalFallback(); return; }
         embed.innerHTML='';
         window.Calendly.initInlineWidget({url: embedUrl.toString(), parentElement: embed});
       }
-      if(typeof window.selltruLoadCalendly==='function') window.selltruLoadCalendly(function(){ mountCal(); });
-      else mountCal();
+      function watchEmbed(){
+        setTimeout(function(){
+          if(calFell) return;
+          var frame=embed && embed.querySelector('iframe');
+          if(!frame || frame.offsetHeight<200) showCalFallback();
+        }, 6000);
+      }
+      if(typeof window.selltruLoadCalendly==='function'){
+        window.selltruLoadCalendly(function(err){
+          if(err){ showCalFallback(); return; }
+          mountCal();
+          watchEmbed();
+        });
+      } else showCalFallback();
       form.hidden=true;
       thanks.hidden=false;
       var heading=thanks.querySelector('h3');

@@ -100,7 +100,7 @@
       "name": "What is the processing rate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "About 3.2%, on your own merchant account, subject to processor approval. We don't take a cut. Many peptide store bundles charge 10% or more, plus rolling reserves or holds."
+        "text": "Standard card processing rates on your own merchant account, without the high fees and rolling holds some store bundles add. We don't take a cut. It is subject to processor approval. No one can promise a processor will approve your store, and we won't."
       }
     },
     {
@@ -147,7 +147,7 @@
   "provider": {
     "@id": "https://selltru.com/#organization"
   },
-  "description": "Website build, supplier setup and payment processing setup. The merchant account is the client's. About 3.2% processing, subject to processor approval. Live in 7 days.",
+  "description": "Website build, supplier setup and payment processing setup. The merchant account is the client's. Standard card processing rates, and we don't take a cut. Subject to processor approval. Live in 7 days.",
   "offers": [
     {
       "@type": "Offer",
@@ -198,7 +198,7 @@
 .st-btn.ghost{background:transparent;color:var(--s-ink);border:1px solid var(--s-line)}
 .st-btn.acc{background:var(--s-acc)}
 .st-art{height:330px;border-radius:18px;background:radial-gradient(120% 90% at 70% 20%,var(--s-acc2),transparent 60%),linear-gradient(160deg,var(--s-soft),#fff);position:relative;overflow:hidden;border:1px solid var(--s-line);display:flex;align-items:flex-end;justify-content:center;gap:18px;padding-bottom:42px}
-.st-art:before{content:"";position:absolute;left:10%;right:10%;bottom:30px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,23,42,.18),transparent)}
+.st-art:before{content:"";position:absolute;left:calc(8% + 2%);right:calc(8% + 2%);bottom:30px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,23,42,.18),transparent)}
 .st-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:8px 40px 40px}
 .st-sec{display:flex;justify-content:space-between;align-items:baseline;padding:10px 40px 14px}
 .st-sec h3,.st-sec .cat{margin:0;font-size:20px;letter-spacing:-.02em;font-weight:650}
@@ -969,14 +969,64 @@ footer a,.qa a{text-decoration:underline;text-decoration-thickness:1px;text-unde
   .formnav .btn.ln{order:2}
   #apply-thanks h3{font-size:30px}
 }
+
+/* Round 3: buttons, rate display, merged apply, walkthrough is already styled. */
+.keep{white-space:nowrap}
+.hr .lead{text-wrap:pretty}
+.formnav .btn{border:0;appearance:none;-webkit-appearance:none;background:transparent;font:inherit;cursor:pointer}
+.btn.ln{background:transparent;border:1.5px solid var(--ink);box-shadow:none}
+.formnav .btn.or{background:var(--or);color:#1a0800;border:0}
+.formnav .btn.ln{background:transparent;border-style:solid;border-width:1.5px;border-color:var(--ink)}
+.fielderr{margin-bottom:12px}
+#apply-status{white-space:nowrap}
+#pricing h2.pricetitle span{display:block;text-wrap:balance}
+.pgrid{align-items:start}
+.side{align-self:start}
+.side .btn{margin-top:24px}
+.sidestat{font-family:'Inter Tight',system-ui,sans-serif;font-weight:650;letter-spacing:-.03em;line-height:.95;font-size:clamp(40px,5vw,56px);margin:0 0 8px;color:var(--ink)}
+.sidenote{margin:0 0 8px;font-size:16px;line-height:1.5;color:var(--ink2)}
+.side .addons{margin:16px 0 0}
+.ratebox{align-items:start;margin-top:36px}
+.ratebox p.ratev{font-size:clamp(48px,6vw,64px);line-height:.95;font-weight:650;letter-spacing:-.03em;color:var(--ink);margin:8px 0 0;font-family:'Inter Tight',system-ui,sans-serif}
+.applyprice{font-size:21px;line-height:1.45;color:var(--ink2);max-width:40rem;margin:28px 0 36px}
+.applygrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:28px;align-items:start}
+.applycard{order:1}
+.applyside{order:2}
+.applycard{max-width:none}
+.applyside{background:var(--paper2);border-radius:28px;padding:32px 28px;min-width:0}
+.applyside h3{font-family:'Inter Tight',system-ui,sans-serif;font-size:26px;letter-spacing:-.02em;margin:0 0 8px}
+.applyside ol{list-style:none;margin:0;padding:0}
+.applyside li{padding:14px 0;border-top:1px solid var(--line);min-width:0}
+.applyside b{display:block;font-family:'Inter Tight',system-ui,sans-serif;font-weight:600}
+.applyside span{display:block;color:var(--mut);font-size:16px;line-height:1.45}
+.applypricebox{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline;margin-top:18px;padding-top:16px;border-top:1.5px solid var(--ink)}
+.applypricebox .k{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.applypricebox .v{font-family:'Inter Tight',system-ui,sans-serif;font-weight:650;font-size:32px;letter-spacing:-.03em;text-align:right}
+.applypricebox .v small{font-size:16px;font-weight:500;color:var(--mut)}
+.apply-cal{width:100%;min-width:0;min-height:680px;border-radius:16px;overflow:hidden;margin:0 0 16px;background:#fff}
+.apply-cal iframe{width:100% !important;max-width:100% !important;min-width:0 !important}
+#apply-thanks .btn{margin-top:4px}
+@media (max-width:1023px){
+  .applygrid{grid-template-columns:1fr}
+  .applyside{order:2}
+}
+@media (max-width:600px){
+  .formnav .btn{height:56px}
+  .applyside{padding:24px 18px;border-radius:22px}
+  .applyprice{font-size:18px;margin:18px 0 22px}
+}
+@media (max-width:420px){
+  #pricing h2.pricetitle{font-size:32px}
+}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap"><a class="lg" href="/" aria-label="SellTru home"><img src="/img/selltru-mark-black.png" alt="" width="51" height="30" decoding="async"><em>SELL<span>TRU</span></em></a>
-<nav class="links" aria-label="On this page"><a href="#get">What you get</a><a href="#different">The difference</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<nav class="links" aria-label="On this page"><a href="#get">What you get</a><a href="#different">The difference</a><a href="#build">The build</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
 <a class="btn or sm" href="#apply">Apply now</a><button type="button" class="menu showmob nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="lp-menu"><i></i><i></i><i></i></button></div>
 <nav id="lp-menu" class="lp-menu" hidden>
 <a href="#get">What you get</a>
 <a href="#different">The difference</a>
+<a href="#build">The build</a>
 <a href="#how">How it works</a>
 <a href="#pricing">Pricing</a>
 <a href="#faq">FAQ</a>
@@ -986,7 +1036,7 @@ footer a,.qa a{text-decoration:underline;text-decoration-thickness:1px;text-unde
 <main id="main">
 <div class="wrap">
 <div class="herorow"><h1>Your brand.<br>Our <span class="serif">turnkey</span><br>peptide store.</h1>
-<div class="hr"><p class="lead">We sell you the website. <b>You own the store, the supplier relationship and the merchant account.</b> We don't wholesale product to you, and we don't take a cut of processing.</p>
+<div class="hr"><p class="lead">We sell you the website. <b>You own the store, the supplier relationship and the <span class="keep">merchant account.</span></b> We don't wholesale product to you, and we don't take a cut of processing.</p>
 <p class="livekicker"><i aria-hidden="true"></i>Live in 7 days</p>
 <div class="ctas"><a class="btn or" href="#apply">Apply now <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ln" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=peptide-brand-websites" target="_blank" rel="noopener">Book a call</a></div><div class="priceline"><span>$3,950 setup</span><i></i><span>$299 a month</span><i></i><span>Your merchant account</span></div></div></div>
 <div class="plate" data-clip aria-hidden="true">
@@ -1039,8 +1089,8 @@ footer a,.qa a{text-decoration:underline;text-decoration-thickness:1px;text-unde
 <article><h3>Your merchant account</h3><p>The account is in your name. We don't take a cut of your processing.</p></article>
 </div>
 <div class="ratebox">
-<div><div class="k">Your processing</div><p class="ratev">about 3.2%</p><!-- CONFIRM: 3.2% rate with Andrew --></div>
-<div><p>On your own merchant account. We don't take a cut. Subject to processor approval. No one can promise a processor will approve your store, and we won't.</p><p class="bundle">Many peptide store bundles charge 10% or more, plus rolling reserves or holds.</p></div>
+<div><div class="k">Of your processing</div><p class="ratev">0% cut</p></div>
+<div><p>Standard card processing rates on your own merchant account, without the high fees and rolling holds some store bundles add. We don't take a cut. Subject to processor approval. No one can promise a processor will approve your store, and we won't.</p></div>
 </div>
 <div class="ruo" data-shot="06-research-use"><div><h2>We sell the website. Not the peptides.</h2><p class="shsub">Every store is built for research use only catalogs, with clear labeling and policy pages from day one.</p>
 <p class="fine">SellTru builds and maintains the website. We don't sell, make or ship peptides, and we don't give legal advice. You stay responsible for your products and the claims you make.</p></div>
@@ -1049,6 +1099,63 @@ footer a,.qa a{text-decoration:underline;text-decoration-thickness:1px;text-unde
 <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Policy pages ready for your terms<em>Terms of sale, research use policy, shipping and privacy.</em></span></li>
 <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No health claims in our template copy<em>We set up neutral product copy. Your copy is yours to approve.</em></span></li></ul></div>
 </div></section>
+
+<section id="build" data-shot="04-build"><div class="wrap">
+<div class="sh"><div><h2>The store, screen by screen.</h2></div></div>
+<div class="build"><div><p class="shsub" style="margin:0 0 36px">Product page, checkout and order email, the way a buyer sees them. The website is yours, with supplier setup and payment processing on your merchant account.</p>
+<ul class="ann">
+<li data-k="A"><span class="mk">A</span><div><b>Research use labeling</b><span>On product pages, in the cart, at checkout and in every order email.</span></div></li>
+<li data-k="B"><span class="mk">B</span><div><b>Lab documents</b><span>You supply the lab documents, we give them a home on each product page.</span></div></li>
+<li data-k="C"><span class="mk">C</span><div><b>Checkout acknowledgment</b><span>Buyers confirm research use before they pay.</span></div></li>
+<li data-k="D"><span class="mk">D</span><div><b>Built for phones</b><span>Every step is sized for a phone.</span></div></li></ul><div class="bcap" id="bcap" role="status"></div></div>
+<div><div class="walkwrap"><div class="walk" id="walk"><span class="wl">Walkthrough</span><div class="tabs" role="tablist" aria-label="Store walkthrough"><button type="button" class="pill on" role="tab" id="tab-1" aria-selected="true" aria-controls="bcap" data-go="1" tabindex="0"><b>1</b>Product</button><button type="button" class="pill" role="tab" id="tab-2" aria-selected="false" aria-controls="bcap" data-go="2" tabindex="-1"><b>2</b>Checkout</button><button type="button" class="pill" role="tab" id="tab-3" aria-selected="false" aria-controls="bcap" data-go="3" tabindex="-1"><b>3</b>Order email</button></div><button type="button" class="btn ln sm nx">Next step <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="bplate" data-clip aria-hidden="true">
+<div class="bwin"><div class="bf" style="width:640px"><div class="bar"><i></i><i></i><i></i><div class="url">yourbrand.com/checkout</div></div>
+<div style="zoom:0.5;width:1280px;height:916px;overflow:hidden" class="st skin-ink"><div class="st-co"><div class="l"><div class="st-logo"><span class="st-mark"></span>YOUR BRAND</div>
+<div class="st-steps"><span>Cart</span><span>›</span><b>Information</b><span>›</span><span>Shipping</span><span>›</span><span>Payment</span></div>
+<p class="st-lbl">Contact</p><div class="st-f v"><small>Email</small>alex@lab-example.com</div>
+<p class="st-lbl" style="margin-top:18px">Shipping address</p>
+<div class="st-row"><div class="st-f v"><small>First name</small>Alex</div><div class="st-f v"><small>Last name</small>Morgan</div></div>
+<div class="st-f v"><small>Address</small>200 Research Park Dr, Suite 4</div>
+<div class="st-row3"><div class="st-f v"><small>City</small>Springfield</div><div class="st-f v"><small>State</small>CA</div><div class="st-f v"><small>ZIP</small>90000</div></div>
+<p class="st-lbl" style="margin-top:18px">Payment</p>
+<div class="st-pay"><div class="h"><span>Credit or debit card</span><span class="cards"><i></i><i></i><i></i></span></div><div class="b"><div class="st-f">Card number</div><div class="st-row"><div class="st-f">Expiration (MM/YY)</div><div class="st-f">Security code</div></div></div></div>
+<div class="st-ack"><span class="cb">✓</span><span>I confirm these products are purchased for laboratory research use only, not for human consumption, and I agree to the Terms of Sale.</span></div>
+<div class="st-paybtn">Pay $112.00</div></div>
+<div class="r"><p class="st-lbl">Order summary</p>
+<div class="st-li"><div class="th"><i>1</i><span class="vialw" style="padding-bottom:4px"><picture><source srcset="/img/peptide/vial-01.avif" type="image/avif"><source srcset="/img/peptide/vial-01.webp" type="image/webp"><img class="vial" src="/img/peptide/vial-01.png" alt="Fictional Your Brand vial, Peptide No. 01, 10 mg" width="319" height="810" decoding="async" loading="lazy" style="height:46px;width:auto"></picture></span></div><div class="t">Peptide No. 01<small>10 mg vial</small></div><div class="p">$64.00</div></div>
+<div class="st-li"><div class="th"><i>1</i><span class="vialw" style="padding-bottom:4px"><picture><source srcset="/img/peptide/vial-02.avif" type="image/avif"><source srcset="/img/peptide/vial-02.webp" type="image/webp"><img class="vial" src="/img/peptide/vial-02.png" alt="Fictional Your Brand vial, Peptide No. 02, 5 mg" width="320" height="812" decoding="async" loading="lazy" style="height:46px;width:auto"></picture></span></div><div class="t">Peptide No. 02<small>5 mg vial</small></div><div class="p">$48.00</div></div>
+<div class="st-sum"><div><span>Subtotal</span><span>$112.00</span></div><div><span>Shipping</span><span>Calculated next step</span></div><div class="tot"><span>Total</span><span>$112.00</span></div></div>
+<p class="st-note">All products are sold for laboratory research use only. By placing an order you confirm you have read the research use policy.</p></div></div></div></div></div>
+<div class="ph"><div style="zoom:0.72"><div class="pf"><div class="scr st skin-ink"><div class="sb"><span>9:41</span><span class="isl"></span><span class="ic"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px;border-radius:50%"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div><div class="scrn on" data-s="1"><div class="st-m"><div class="st-ann">Research use only. Not for human consumption.</div>
+<div class="st-hd"><div class="st-logo"><span class="st-mark"></span>YOUR BRAND</div><span class="st-cart">Cart <i>2</i></span></div>
+<div style="font-size:12px;color:var(--s-mut);padding:12px 18px">Shop / Peptides / No. 01</div>
+<div class="st-pimg" style="height:230px"><span class="vialw" style="padding-bottom:14px"><picture><source srcset="/img/peptide/vial-01.avif" type="image/avif"><source srcset="/img/peptide/vial-01.webp" type="image/webp"><img class="vial" src="/img/peptide/vial-01.png" alt="Fictional Your Brand vial, Peptide No. 01, 10 mg" width="319" height="810" decoding="async" loading="lazy" style="height:168px;width:auto"></picture></span></div>
+<div class="st-dots"><i></i><i></i><i></i><i></i></div>
+<div class="st-pb"><span class="st-ruo">Research use only</span><div class="st-pt">Peptide No. 01</div><div class="st-ps">Lyophilized powder, single vial</div><div class="st-pp">$64.00</div>
+<div class="st-opt"><span>5 mg</span><span class="on">10 mg</span><span>20 mg</span></div>
+<div class="st-add"><span class="st-qty">−<b>1</b>+</span><span class="st-btn acc">Add to cart</span></div>
+<div class="st-acc"><div>Lab documents <span>COA (PDF)</span></div><div>Storage and handling <span>+</span></div><div>Shipping <span>+</span></div></div>
+<div class="st-disc">This product is sold for laboratory research use only. It is not a drug, food or cosmetic and is not for human or animal use.</div></div></div></div><div class="scrn" data-s="2"><div class="st-m st-mco"><div class="st-hd"><div class="st-logo"><span class="st-mark"></span>YOUR BRAND</div><span style="font-size:12px;color:var(--s-mut)">Secure checkout</span></div>
+<div class="mco-sum"><span>Show order summary</span><b>$112.00</b></div>
+<div style="padding:16px 18px 0">
+<div class="st-steps" style="margin:0 0 14px;font-size:12px"><span>Cart</span><span>›</span><span>Information</span><span>›</span><b>Payment</b></div>
+<div class="mco-box"><div><small>Contact</small>alex@lab-example.com</div><div><small>Ship to</small>200 Research Park Dr, Springfield</div></div>
+<p class="st-lbl" style="margin:16px 0 8px">Payment</p>
+<div class="st-pay"><div class="h"><span>Credit or debit card</span><span class="cards"><i></i><i></i><i></i></span></div><div class="b"><div class="st-f">Card number</div><div class="st-row"><div class="st-f">MM/YY</div><div class="st-f">Security code</div></div></div></div>
+<div class="st-ack mco-ack"><span class="cb">✓</span><span>I confirm these products are purchased for laboratory research use only and agree to the Terms of Sale.</span></div>
+<div class="mco-foot"><div class="st-paybtn">Pay $112.00</div>
+<p class="st-note" style="text-align:center;margin-top:10px">Research use only. Not for human consumption.</p></div></div></div></div><div class="scrn" data-s="3"><div class="em-app"><div class="em-top"><div class="bk">‹ Inbox</div><div class="sj">Your order #1042 is confirmed</div><div class="em-from"><span class="em-av">YB</span><div><b>Your Brand</b><span>orders@yourbrand.com · 9:38 AM</span></div></div></div>
+<div class="em-body"><div class="em-band"><div class="st-logo"><span class="st-mark"></span>YOUR BRAND</div></div><div class="em-in"><div class="em-h">Thanks, Alex.<br>Your order is confirmed.</div><p class="em-s">We'll email you again when it ships.</p>
+<div class="em-prog"><i class="on"></i><i></i><i></i></div>
+<div class="st-li"><div class="th"><span class="vialw" style="padding-bottom:4px"><picture><source srcset="/img/peptide/vial-01.avif" type="image/avif"><source srcset="/img/peptide/vial-01.webp" type="image/webp"><img class="vial" src="/img/peptide/vial-01.png" alt="Fictional Your Brand vial, Peptide No. 01, 10 mg" width="319" height="810" decoding="async" loading="lazy" style="height:46px;width:auto"></picture></span></div><div class="t">Peptide No. 01<small>10 mg · Qty 1</small></div><div class="p">$64.00</div></div>
+<div class="st-li"><div class="th"><span class="vialw" style="padding-bottom:4px"><picture><source srcset="/img/peptide/vial-02.avif" type="image/avif"><source srcset="/img/peptide/vial-02.webp" type="image/webp"><img class="vial" src="/img/peptide/vial-02.png" alt="Fictional Your Brand vial, Peptide No. 02, 5 mg" width="320" height="812" decoding="async" loading="lazy" style="height:46px;width:auto"></picture></span></div><div class="t">Peptide No. 02<small>5 mg · Qty 1</small></div><div class="p">$48.00</div></div>
+<div class="st-sum" style="margin-top:4px"><div class="tot" style="border:0;margin-top:0;padding-top:0"><span>Total</span><span>$112.00</span></div></div>
+<span class="em-btn">View your order</span></div><div class="em-ft">For laboratory research use only. Not for human consumption.<br>Your Brand · yourbrand.com</div></div></div></div><div class="home"></div></div></div></div></div>
+<span class="mk" data-k="A" data-t=".ph .on .st-ruo|.ph .on .em-ft" data-side="l">A</span><span class="mk" data-k="B" data-t=".ph .on .st-acc div" data-side="l">B</span><span class="mk" data-k="C" data-t=".ph .on .st-ack|.bwin .st-ack" data-side="l">C</span><span class="mk" data-k="D" data-t=".ph .on .st-pimg" data-side="in">D</span>
+</div></div>
+<div class="wcap" id="wcap" role="status"><b></b><span></span></div>
+</div></div></div></section>
 
 <section id="how" data-shot="05-how"><div class="wrap">
 <div class="sh"><div><h2>Four steps to a live store.</h2></div></div>
@@ -1061,16 +1168,18 @@ footer a,.qa a{text-decoration:underline;text-decoration-thickness:1px;text-unde
 </div></section>
 
 <section id="pricing" data-shot="07-pricing"><div class="wrap">
-<div class="sh"><div><h2>$3,950 to build. $299 a month to run.</h2></div></div>
+<div class="sh"><div><h2 class="pricetitle"><span>$3,950 to build.</span><span>$299 a month to run.</span></h2></div></div>
 <div class="pgrid"><div class="inv">
 <p class="liveline"><i aria-hidden="true"></i>Live in 7 days</p>
-<div class="ln"><div><div class="k">Setup, one time</div><h3>Website, supplier, processing</h3><p>Your merchant account, in your name.</p></div><div class="amt">$3,950</div></div>
+<div class="ln"><div><div class="k">Setup, one time</div><h3>The store build</h3><p>Your merchant account, in your name.</p></div><div class="amt">$3,950</div></div>
 <div class="inc2"><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Website build</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Supplier setup</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Payment processing setup</span></div>
 <div class="ln" style="margin-top:20px;border-top:1px solid var(--line);padding-top:30px"><div><div class="k">Care plan, monthly</div><h3>We keep it running</h3><p>So you can run the brand.</p></div><div class="amt">$299<small>per month</small></div></div>
-<p class="ratecopy"><b>About 3.2%</b> on your own merchant account. We don't take a cut. Subject to processor approval. Many peptide store bundles charge 10% or more, plus rolling reserves or holds.</p><!-- CONFIRM: 3.2% rate with Andrew -->
-<p class="addons">Google Ads management is an optional add-on. We'll go over it on the call.</p>
 </div>
-<div class="side"><h3>Before you decide</h3><div class="rr"><div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The merchant account is yours. We don't take a cut.</span></div><div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bigger changes are quoted before any work starts.</span></div></div>
+<div class="side"><h3>Before you decide</h3>
+<p class="sidestat">0% cut</p>
+<p class="sidenote">Standard card processing rates on your own merchant account, without the high fees and rolling holds some store bundles add. Subject to processor approval. We don't take a cut.</p>
+<div class="rr"><div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The merchant account is yours. We don't take a cut.</span></div><div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4l3.1 3L14 5.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bigger changes are quoted before any work starts.</span></div></div>
+<p class="addons">Google Ads management is an optional add-on. We'll go over it on the call.</p>
 <div class="oncall"><b>On the call</b>We look at your catalog, walk through the build and give you a timeline. The $299 a month care plan keeps the store running.</div>
 <a class="btn or" id="pbtn" href="#apply">Apply now <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></section>
 
@@ -1104,19 +1213,27 @@ footer a,.qa a{text-decoration:underline;text-decoration-thickness:1px;text-unde
 
 <section id="faq" data-shot="08-faq"><div class="wrap">
 <div class="sh"><div><h2>Questions before you apply.</h2></div></div>
-<div class="faqg"><div><p class="shsub" style="margin:0">Straight answers on ownership, processing and timing.</p><a class="btn or fqb" style="margin-top:28px" href="#apply">Apply now <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div><div class="qa"><h3 class="q">Who owns the merchant account?</h3><p>The merchant account is yours, in your name. We set up payment processing on it, and we don't take a cut of your processing. No one can promise a processor will approve your store, and we won't. Processors make their own decisions. It is subject to processor approval.</p></div><div class="qa"><h3 class="q">What is the processing rate?</h3><p>About 3.2%, on your own merchant account, subject to processor approval. We don't take a cut. Many peptide store bundles charge 10% or more, plus rolling reserves or holds.</p></div><div class="qa"><h3 class="q">Do you sell us product?</h3><p>No. We sell you the website. We don't wholesale product to you, and we don't lock you into our supply or our processing. You own your store, your supplier relationship and your merchant account. SellTru does not sell, make or ship peptides, and we don't give legal advice.</p></div><div class="qa"><h3 class="q">How fast can the store go live?</h3><p>Live in 7 days. You review the build before it goes live. Payment processing stays subject to processor approval.</p></div><div class="qa"><h3 class="q">What do you need from us?</h3><p>Your logo and brand colors, your product list with prices and photos, any lab documents, a domain, and your merchant account details. If you still need a supplier, say so on the application.</p></div><div class="qa"><h3 class="q">Can you run Google Ads?</h3><p>Google Ads management is an optional add-on. We'll go over it on the call.</p></div></div></div></div></section>
+<div class="faqg"><div><p class="shsub" style="margin:0">Straight answers on ownership, processing and timing.</p><a class="btn or fqb" style="margin-top:28px" href="#apply">Apply now <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div><div class="qa"><h3 class="q">Who owns the merchant account?</h3><p>The merchant account is yours, in your name. We set up payment processing on it, and we don't take a cut of your processing. No one can promise a processor will approve your store, and we won't. Processors make their own decisions. It is subject to processor approval.</p></div><div class="qa"><h3 class="q">What is the processing rate?</h3><p>Standard card processing rates on your own merchant account, without the high fees and rolling holds some store bundles add. We don't take a cut. It is subject to processor approval. No one can promise a processor will approve your store, and we won't.</p></div><div class="qa"><h3 class="q">Do you sell us product?</h3><p>No. We sell you the website. We don't wholesale product to you, and we don't lock you into our supply or our processing. You own your store, your supplier relationship and your merchant account. SellTru does not sell, make or ship peptides, and we don't give legal advice.</p></div><div class="qa"><h3 class="q">How fast can the store go live?</h3><p>Live in 7 days. You review the build before it goes live. Payment processing stays subject to processor approval.</p></div><div class="qa"><h3 class="q">What do you need from us?</h3><p>Your logo and brand colors, your product list with prices and photos, any lab documents, a domain, and your merchant account details. If you still need a supplier, say so on the application.</p></div><div class="qa"><h3 class="q">Can you run Google Ads?</h3><p>Google Ads management is an optional add-on. We'll go over it on the call.</p></div></div></div></div></section>
 
-<section class="final" data-shot="09-final-cta"><div class="wrap">
+<section id="apply" class="final" data-shot="11-apply"><div class="wrap">
 <h2>Apply, then<br><span class="serif">book the call.</span></h2>
-<div class="row2"><p>$3,950 setup, then $299 a month. Live in 7 days. The merchant account stays in your name.</p><a class="btn or" href="#apply">Apply now <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></section>
-
-<section id="apply" data-shot="11-apply"><div class="wrap">
-<div class="sh"><div><h2>Apply for the build.</h2><p class="shsub">Three short steps. If it's a fit, book the call on the next screen.</p></div></div>
+<p class="applyprice">$3,950 setup, then $299 a month. Live in 7 days. The merchant account stays in your name.</p>
+<div class="applygrid">
+<aside class="applyside">
+<h3>What happens next</h3>
+<ol>
+<li><b>Apply</b><span>Tell us where the brand stands.</span></li>
+<li><b>Call</b><span>We look at the catalog and say if it's a fit.</span></li>
+<li><b>Build</b><span>Website, supplier setup and payment processing.</span></li>
+<li><b>Live in 7 days</b><span>You review it, then we launch on your domain.</span></li>
+</ol>
+<div class="applypricebox"><span class="k">Setup</span><span class="v">$3,950</span><span class="k">Then</span><span class="v">$299<small>/mo</small></span></div>
+</aside>
 <div class="applycard">
 <form id="apply-form" action="https://formspree.io/f/xlgakqbq" method="POST" novalidate data-lead-stage="complete">
-<div class="approg"><p id="apply-status" role="status" aria-live="polite">Step 1 of 3. Your details.</p><div class="approgbar" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
+<div class="approg"><p id="apply-status" role="status" aria-live="polite">Step 1 of 3</p><div class="approgbar" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
 <fieldset class="astep" data-step="1">
-<legend>Your details</legend>
+<legend id="apply-step-title" tabindex="-1">Your details</legend>
 <label class="lbl" for="apply-name">Full name</label>
 <input id="apply-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
 <p class="fielderr" id="err-name" hidden></p>
@@ -1154,9 +1271,9 @@ footer a,.qa a{text-decoration:underline;text-decoration-thickness:1px;text-unde
 <p class="fielderr" id="err-timeline" hidden></p>
 <fieldset class="choices" aria-describedby="err-budget">
 <legend>Setup budget</legend>
-<label class="choice"><input type="radio" name="budget" value="Under $4k" required> Under $4k</label>
-<label class="choice"><input type="radio" name="budget" value="$4k-$6k"> $4k-$6k</label>
-<label class="choice"><input type="radio" name="budget" value="$6k+ setup"> $6k+ setup</label>
+<label class="choice"><input type="radio" name="budget" value="Ready for the $3,950 setup" required> Ready for the $3,950 setup</label>
+<label class="choice"><input type="radio" name="budget" value="Need to talk through budget"> Need to talk through budget</label>
+<label class="choice"><input type="radio" name="budget" value="Want ads too"> Want ads too</label>
 </fieldset>
 <p class="fielderr" id="err-budget" hidden></p>
 </fieldset>
@@ -1177,12 +1294,12 @@ footer a,.qa a{text-decoration:underline;text-decoration-thickness:1px;text-unde
 </form>
 <div id="apply-thanks" hidden>
 <h3>Application received.</h3>
-<p>Thanks. Book a time and we'll look at your catalog, the build and whether it's a fit.</p>
-<a class="btn or" id="apply-cal" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=peptide-brand-websites" target="_blank" rel="noopener">Book your call <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<p>Thanks. Pick a time below. We'll look at your catalog, the build and whether it's a fit.</p>
+<div id="apply-cal-embed" class="apply-cal"></div>
+<a class="btn ln" id="apply-cal" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=peptide-brand-websites" target="_blank" rel="noopener">Or open the calendar</a>
 </div>
 </div>
-</div></section>
-
+</div></div></section>
 
 </main>
 <footer data-shot="10-footer"><div class="wrap"><div><a class="lg" href="/" aria-label="SellTru home"><svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect x="1" y="20" width="7" height="13" rx="2.5" fill="#FF6B35"/><rect x="10" y="13" width="7" height="20" rx="2.5" fill="#1A56DB"/><rect x="19" y="6" width="7" height="27" rx="2.5" fill="#fff"/><rect x="28" y="2" width="5" height="31" rx="2" fill="rgba(255,255,255,0.55)"/></svg><em>SELL<span>TRU</span></em></a><p>SellTru builds and maintains ecommerce websites. SellTru does not sell, manufacture or ship peptides. Stores are built for research use only catalogs. Nothing on this page is medical advice.</p></div><div class="ft-contact"><p><a href="tel:+19548692034">(954) 869-2034</a></p><p><a href="mailto:contact@selltru.com">contact@selltru.com</a></p><p class="ft-addr">333 Las Olas Way, Fort Lauderdale, FL 33301</p><p class="ft-note">SellTru builds and maintains <span class="ft-hyphen">white-label</span> websites for research-use catalogs.</p></div></div></footer>
@@ -1408,7 +1525,7 @@ window.addEventListener('load',placeMk);
     step=index;
     steps.forEach(function(pane,i){ pane.hidden = i!==index; });
     bars.forEach(function(bar,i){ bar.classList.toggle('on', i<=index); });
-    status.textContent='Step '+(index+1)+' of 3. '+labels[index];
+    status.textContent='Step '+(index+1)+' of 3';
     back.hidden = index===0;
     next.hidden = index===2;
     submit.hidden = index!==2;
@@ -1418,10 +1535,55 @@ window.addEventListener('load',placeMk);
       if(focusEl) focusEl.focus();
     }
   }
-  next.addEventListener('click', function(){
-    if(!validateStep(step)) return;
-    show(step+1, true);
+  form.addEventListener('input', function(e){
+    var el=e.target;
+    if(!el || !el.matches || !el.matches('input')) return;
+    if(el.type==='radio' && el.name) clearGroup(el.name);
+    else clearField(el);
   });
+  function focusHeading(){
+    var pane=steps[step];
+    var head=pane && pane.querySelector('legend');
+    if(!head) return;
+    head.tabIndex=-1;
+    head.focus();
+  }
+  document.querySelectorAll('a[href="#apply"]').forEach(function(a){
+    a.addEventListener('click', function(){ setTimeout(focusHeading, 60); });
+  });
+  var partialSent=false;
+  function postPartial(){
+    if(partialSent) return;
+    partialSent=true;
+    var pname=document.getElementById('apply-name').value.trim();
+    var pemail=document.getElementById('apply-email').value.trim();
+    var pphone=document.getElementById('apply-phone').value.trim();
+    var body={
+      name:pname,
+      'first-name':pname,
+      email:pemail,
+      phone:pphone,
+      submission_type:'partial',
+      lead_stage:'partial',
+      page_url:window.location.href,
+      form:'peptide_apply'
+    };
+    KEYS.forEach(function(k){
+      var v=params.get(k);
+      if(v) body[k]=v;
+    });
+    fetch('https://formspree.io/f/xlgakqbq', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(body)
+    }).catch(function(){});
+  }
+  function goNext(){
+    if(!validateStep(step)) return;
+    if(step===0) postPartial();
+    show(step+1, true);
+  }
+  next.addEventListener('click', goNext);
   back.addEventListener('click', function(){
     if(step===0) return;
     show(step-1, true);
@@ -1429,7 +1591,7 @@ window.addEventListener('load',placeMk);
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if(step<2){
-      if(validateStep(step)) show(step+1, true);
+      goNext();
       return;
     }
     if(sending || !validateStep(2)) return;
@@ -1443,6 +1605,8 @@ window.addEventListener('load',placeMk);
       if(k==='_gotcha'){ data[k]=v; return; }
       if(v && (data[k]==null || data[k]==='')) data[k]=v;
     });
+    data.lead_stage='complete';
+    data.submission_type='complete';
     fetch('https://formspree.io/f/xlgakqbq', {
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
@@ -1461,11 +1625,20 @@ window.addEventListener('load',placeMk);
         var v=params.get(k);
         if(v) url.searchParams.set(k, v);
       });
-      if(name) url.searchParams.set('name', name);
-      if(email) url.searchParams.set('email', email);
       var cal=document.getElementById('apply-cal');
       cal.href=url.toString();
+      var embedUrl=new URL(url.toString());
+      if(name) embedUrl.searchParams.set('name', name);
+      if(email) embedUrl.searchParams.set('email', email);
+      var embed=document.getElementById('apply-cal-embed');
       if(typeof window.selltruPassCalendlyUtm==='function') window.selltruPassCalendlyUtm();
+      function mountCal(){
+        if(!embed || !window.Calendly || !window.Calendly.initInlineWidget) return;
+        embed.innerHTML='';
+        window.Calendly.initInlineWidget({url: embedUrl.toString(), parentElement: embed});
+      }
+      if(typeof window.selltruLoadCalendly==='function') window.selltruLoadCalendly(function(){ mountCal(); });
+      else mountCal();
       form.hidden=true;
       thanks.hidden=false;
       var heading=thanks.querySelector('h3');

@@ -1085,6 +1085,14 @@ h1{text-wrap:balance}
 [data-shot="01-hero"] .plate{height:720px;margin-top:14px}
 @media (min-width:601px) and (max-width:900px){[data-shot="01-hero"] .plate{height:430px}}
 [data-shot="01-hero"] .plate .bwin{top:16px}
+/* hero shows one store at full size; the phones carry the small screens below and on mobile */
+@media (min-width:901px){
+ [data-shot="01-hero"] .plate .pf{display:none}
+ [data-shot="01-hero"] .plate .bwin{justify-content:center}
+ /* !important: the frame width and zoom are set inline in the markup */
+ [data-shot="01-hero"] .plate .bf{width:980px!important;max-width:none!important}
+ [data-shot="01-hero"] .plate .bf>div[style*="zoom"]{zoom:.7656!important}
+}
 .pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .piece{background:var(--card);border-radius:20px;padding:18px 18px 16px;min-width:0;border-top:1.5px solid var(--ink)}
 .piece .num{margin:0;font-family:'Inter Tight',system-ui,sans-serif;font-weight:650;font-size:28px;line-height:1;letter-spacing:-.03em;color:var(--ord)}
@@ -1152,7 +1160,7 @@ section{padding-top:72px}
 <div data-shot="01-hero">
 <main id="main">
 <div class="wrap">
-<div class="herorow"><h1>Your <span class="keep">peptide store.</span></h1>
+<div class="herorow"><h1>We build your <span class="keep">peptide store.</span></h1>
 <div class="hr"><p class="lead">A peptide store website, live in 7 days, on your own merchant account.</p>
 <div class="ctas"><a class="btn or" href="#apply">Apply now <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ln" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=peptide-brand-websites" target="_blank" rel="noopener">Book a call</a></div></div></div>
 <div class="strip" data-shot="02-price-strip">

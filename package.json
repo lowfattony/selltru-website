@@ -1,0 +1,10 @@
+{
+  "name": "selltru-website",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs && node netlify/plugins/indexnow/test.js"
+  },
+  "dependencies": {
+    "cheerio": "1.1.2"
+  }
+}

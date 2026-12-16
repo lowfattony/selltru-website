@@ -11,6 +11,7 @@
     'requestIdleCallback' in window ? requestIdleCallback(_loadGA,{timeout:4000}) : setTimeout(_loadGA,4000);
   </script>
   <meta charset="UTF-8">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/peptide/inter-tight-normal-400800.woff2">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Amazon and Walmart Marketing Blog | SellTru</title>
@@ -21,10 +22,6 @@
   <meta property="og:description" content="Practical Amazon and Walmart seller guides on PPC, TACoS, listings, and Connect ads from the SellTru team managing $150M+ in marketplace sales.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://selltru.com/blog">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
   <link rel="stylesheet" href="css/style.css">
   <style>
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
@@ -301,79 +298,42 @@
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
     oaiq("init", { pixelId: "UeyzoKe3VtFvfSMqVPUoaN" });
   </script>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
 </head>
 <body>
 
 
-  <selltru-header><header class="nav" role="banner">
-  <div class="container">
-    <div class="nav-inner">
-      <a class="nav-logo" href="/" aria-label="SellTru home">
-        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
-  <rect x="1"  y="20" width="7"  height="13" rx="2.5" fill="#FF6B35"/>
-  <rect x="10" y="13" width="7"  height="20" rx="2.5" fill="#1A56DB"/>
-  <rect x="19" y="6"  width="7"  height="27" rx="2.5" fill="white"/>
-  <rect x="28" y="2"  width="5"  height="31" rx="2"   fill="rgba(255,255,255,0.55)"/>
-</svg>
-        <span class="nav-logo-text">SELL<span>TRU</span></span>
-      </a>
-      <nav class="nav-links" role="navigation" aria-label="Main navigation">
-        <a class="nav-link" href="/amazon-marketing">Amazon</a>
-        <a class="nav-link" href="/walmart-marketing">Walmart</a>
-        <a class="nav-link active" href="/blog">Blog</a>
-        <a class="nav-link" href="/about">About</a>
-        <a class="nav-link" href="/about#contact-form">Contact</a>
-      </nav>
-      <a class="nav-cta" href="/about#contact-form" data-modal-trigger="audit">Get Free Audit</a>
-      <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-  <div class="nav-mobile" aria-label="Mobile navigation">
-    <a href="/amazon-marketing">Amazon Marketing</a>
-    <a href="/walmart-marketing">Walmart Marketing</a>
-    <a href="/blog">Blog</a>
-    <a href="/about">About</a>
-    <a href="/about#contact-form" class="nav-cta">Get Your Free Audit &rarr;</a>
-  </div>
+  <a class="st-skip" href="#st-content">Skip to content</a>
+<header class="st-head" id="st-top">
+  <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
+  <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog" aria-current="page">Insights</a></nav>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
-
-<div class="email-bar" id="email-bar" role="complementary" aria-label="Free checklist offer" hidden>
-  <div class="email-bar-inner">
-    <div class="email-bar-copy">
-      <span class="email-bar-label">Free Download</span>
-      <span class="email-bar-text">Get the Amazon Audit Checklist we use on every account we take over.</span>
-    </div>
-    <form class="email-bar-form" id="email-bar-form" novalidate>
-      <input type="email" name="email" class="email-bar-input" placeholder="Your work email" aria-label="Your work email" required autocomplete="email">
-      <button type="submit" class="email-bar-btn">Send It</button>
-    </form>
-    <button class="email-bar-dismiss" id="email-bar-dismiss" aria-label="Dismiss">&times;</button>
-  </div>
-</div>
-
-<form name="email-capture" data-netlify="true" hidden>
-  <input type="email" name="email">
-  <input type="hidden" name="source">
-</form></selltru-header>
+<div id="st-content" tabindex="-1"></div>
 
 
   <main>
 
     <!-- ===== BLOG HERO ===== -->
-    <section class="blog-hero" aria-label="SellTru blog">
-      <div class="container">
-        <div class="blog-hero-inner">
-          <p class="section-tag light" style="margin-bottom:14px;">The SellTru Blog</p>
-          <h1>Marketplace Strategy. <span>No Fluff.</span></h1>
-          <p>Practical guides on Amazon advertising, listing optimization, Walmart.com growth, and everything in between. Written by people who manage real accounts every day.</p>
-        </div>
-      </div>
-    </section>
+    <section class="st-hero">
+  <div class="st-layout">
+    <div>
+      <span class="st-kicker">SellTru field guides</span>
+      <h1>Learn from the people <em>running the accounts.</em></h1>
+      <p>Find a practical answer to a question about ads, listings or fulfillment on Amazon and Walmart.</p>
+      <div class="st-actions"><a class="st-go" href="/#audit">Free AI listing audit →</a></div>
+    </div>
+    <form class="st-panel" data-selltru-tracking="1" role="search" id="st-search" action="#matches">
+  <label for="st-query"><strong>Search field guides</strong></label>
+  <input id="st-query" type="search" placeholder="Try “Walmart Connect”" autocomplete="off">
+  <span role="status"></span><button class="st-action">Show results ↓</button></form>
+  </div>
+</section>
 
     <!-- ===== BLOG POSTS ===== -->
-    <section class="blog-section" aria-label="All blog posts">
+    <section id="matches" class="blog-section" aria-label="All blog posts">
       <div class="container">
 
         <div class="blog-filter-bar" role="group" aria-label="Filter by category">
@@ -388,7 +348,7 @@
           <!-- Post 49 -->
           <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">&#128269;</span>
+
               <span class="blog-card-eyebrow">Amazon Strategy</span>
               <span class="blog-card-read-time">10 min</span>
             </div>
@@ -403,7 +363,7 @@
           <!-- Post 48 -->
           <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">&#128203;</span>
+
               <span class="blog-card-eyebrow">Amazon Strategy</span>
               <span class="blog-card-read-time">10 min</span>
             </div>
@@ -418,7 +378,7 @@
           <!-- Post 47 -->
           <article class="blog-card reveal" data-category="walmart">
             <div class="blog-card-thumb wmt">
-              <span aria-hidden="true">&#127978;</span>
+
               <span class="blog-card-eyebrow">Walmart</span>
               <span class="blog-card-read-time">10 min</span>
             </div>
@@ -433,7 +393,7 @@
           <!-- Post 46 -->
           <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">🛡️</span>
+
               <span class="blog-card-eyebrow">Amazon Strategy</span>
               <span class="blog-card-read-time">7 min</span>
             </div>
@@ -448,7 +408,7 @@
           <!-- Post 45 -->
           <article class="blog-card reveal" data-category="walmart">
             <div class="blog-card-thumb wmt">
-              <span aria-hidden="true">📺</span>
+
               <span class="blog-card-eyebrow">Walmart</span>
               <span class="blog-card-read-time">8 min</span>
             </div>
@@ -463,7 +423,7 @@
           <!-- Post 44 -->
           <article class="blog-card reveal" data-category="amazon-ppc">
             <div class="blog-card-thumb ppc">
-              <span aria-hidden="true">🚫</span>
+
               <span class="blog-card-eyebrow">Amazon PPC</span>
               <span class="blog-card-read-time">7 min</span>
             </div>
@@ -479,7 +439,7 @@
           <!-- Post 43 -->
           <article class="blog-card reveal" data-category="amazon-ppc">
             <div class="blog-card-thumb ppc">
-              <span aria-hidden="true">🔍</span>
+
               <span class="blog-card-eyebrow">Amazon PPC</span>
               <span class="blog-card-read-time">8 min</span>
             </div>
@@ -495,7 +455,7 @@
           <!-- Post 40 -->
           <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">📦</span>
+
               <span class="blog-card-eyebrow">Amazon Strategy</span>
               <span class="blog-card-read-time">6 min</span>
             </div>
@@ -510,7 +470,7 @@
           <!-- Post 41 -->
           <article class="blog-card reveal" data-category="amazon-ppc">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">🎯</span>
+
               <span class="blog-card-eyebrow">Amazon PPC</span>
               <span class="blog-card-read-time">6 min</span>
             </div>
@@ -525,7 +485,7 @@
           <!-- Post 42 -->
           <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">🚀</span>
+
               <span class="blog-card-eyebrow">Amazon Strategy</span>
               <span class="blog-card-read-time">6 min</span>
             </div>
@@ -541,7 +501,7 @@
           <!-- Post 37 -->
           <article class="blog-card reveal" data-category="listing">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">🥇</span>
+
               <span class="blog-card-eyebrow">Listing Optimization</span>
               <span class="blog-card-read-time">7 min</span>
             </div>
@@ -556,7 +516,7 @@
           <!-- Post 36 -->
           <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb str">
-              <span aria-hidden="true">📦</span>
+
               <span class="blog-card-eyebrow">Amazon Strategy</span>
               <span class="blog-card-read-time">11 min</span>
             </div>
@@ -571,7 +531,7 @@
           <!-- Post 35 -->
           <article class="blog-card reveal" data-category="amazon-ppc">
             <div class="blog-card-thumb ppc">
-              <span aria-hidden="true">🎯</span>
+
               <span class="blog-card-eyebrow">Amazon PPC</span>
               <span class="blog-card-read-time">5 min</span>
             </div>
@@ -586,7 +546,7 @@
           <!-- Post 34 -->
           <article class="blog-card reveal" data-category="amazon-ppc">
             <div class="blog-card-thumb ppc">
-              <span aria-hidden="true">🎯</span>
+
               <span class="blog-card-eyebrow">Amazon PPC</span>
               <span class="blog-card-read-time">9 min</span>
             </div>
@@ -601,7 +561,7 @@
           <!-- Post 33 -->
           <article class="blog-card reveal" data-category="amazon-ppc">
             <div class="blog-card-thumb ppc">
-              <span aria-hidden="true">🎯</span>
+
               <span class="blog-card-eyebrow">Amazon PPC</span>
               <span class="blog-card-read-time">8 min</span>
             </div>
@@ -616,7 +576,7 @@
           <!-- Post 32 -->
           <article class="blog-card reveal" data-category="walmart">
             <div class="blog-card-thumb wmt">
-              <span aria-hidden="true">📦</span>
+
               <span class="blog-card-eyebrow">Walmart</span>
               <span class="blog-card-read-time">11 min</span>
             </div>
@@ -631,7 +591,7 @@
           <!-- Post 31 -->
            <article class="blog-card reveal" data-category="amazon-ppc">
              <div class="blog-card-thumb ppc">
-               <span aria-hidden="true">🎯</span>
+
                <span class="blog-card-eyebrow">Amazon Ads</span>
                <span class="blog-card-read-time">8 min</span>
              </div>
@@ -646,7 +606,7 @@
           <!-- Post 30 -->
            <article class="blog-card reveal" data-category="amazon-ppc">
              <div class="blog-card-thumb ppc">
-               <span aria-hidden="true">🎯</span>
+
                <span class="blog-card-eyebrow">Amazon Ads</span>
                <span class="blog-card-read-time">7 min</span>
              </div>
@@ -661,7 +621,7 @@
            <!-- Post 29 -->
           <article class="blog-card reveal" data-category="walmart">
             <div class="blog-card-thumb wmt">
-              <span aria-hidden="true">📦</span>
+
               <span class="blog-card-eyebrow">Walmart</span>
               <span class="blog-card-read-time">10 min</span>
             </div>
@@ -676,7 +636,7 @@
           <!-- Post 28 -->
           <article class="blog-card reveal" data-category="walmart">
             <div class="blog-card-thumb wmt">
-              <span aria-hidden="true">📦</span>
+
               <span class="blog-card-eyebrow">Walmart</span>
               <span class="blog-card-read-time">9 min</span>
             </div>
@@ -691,7 +651,7 @@
           <!-- Post 27 -->
           <article class="blog-card reveal" data-category="amazon-ppc">
             <div class="blog-card-thumb ppc">
-              <span aria-hidden="true">🎯</span>
+
               <span class="blog-card-eyebrow">Amazon Ads</span>
               <span class="blog-card-read-time">8 min</span>
             </div>
@@ -706,7 +666,7 @@
           <!-- Post 26 -->
           <article class="blog-card reveal" data-category="walmart">
             <div class="blog-card-thumb wmt">
-              <span aria-hidden="true">📊</span>
+
               <span class="blog-card-eyebrow">Walmart Advertising</span>
               <span class="blog-card-read-time">8 min</span>
             </div>
@@ -721,7 +681,7 @@
           <!-- Post 25 -->
           <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">🤖</span>
+
               <span class="blog-card-eyebrow">Amazon Strategy</span>
               <span class="blog-card-read-time">9 min</span>
             </div>
@@ -736,7 +696,7 @@
           <!-- Post 24 -->
           <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">🏆</span>
+
               <span class="blog-card-eyebrow">Marketplace Agencies</span>
               <span class="blog-card-read-time">8 min</span>
             </div>
@@ -751,7 +711,7 @@
           <!-- Post 23 -->
           <article class="blog-card reveal" data-category="walmart">
             <div class="blog-card-thumb wmt">
-              <span aria-hidden="true">🛒</span>
+
               <span class="blog-card-eyebrow">Walmart Advertising</span>
               <span class="blog-card-read-time">22 min</span>
             </div>
@@ -766,7 +726,7 @@
           <!-- Post 22 -->
           <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb str">
-              <span aria-hidden="true">🔄</span>
+
               <span class="blog-card-eyebrow">Amazon Strategy</span>
               <span class="blog-card-read-time">7 min</span>
             </div>
@@ -779,7 +739,7 @@
           </article>
 
           <!-- Post 21 -->
-          
+
         <div class="selltru-blog-index-cta" style="grid-column:1 / -1;">
           <div style="background:linear-gradient(135deg,#0D1B2A,#1A3A5C);border-radius:18px;padding:32px 28px;text-align:center;margin:8px 0 16px;">
             <h2 style="color:#fff;font-family:var(--font-head);font-size:26px;font-weight:800;margin:0 0 10px;">Book a free 30-minute strategy call</h2>
@@ -790,7 +750,7 @@
         </div>
 <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb str">
-              <span aria-hidden="true">🏅</span>
+
               <span class="blog-card-eyebrow">Amazon Strategy</span>
               <span class="blog-card-read-time">10 min</span>
             </div>
@@ -805,7 +765,7 @@
           <!-- Post 21 -->
           <article class="blog-card reveal" data-category="walmart">
             <div class="blog-card-thumb wmt">
-              <span aria-hidden="true">🎯</span>
+
               <span class="blog-card-eyebrow">Walmart Advertising</span>
               <span class="blog-card-read-time">16 min</span>
             </div>
@@ -820,7 +780,7 @@
           <!-- Free Tool: Walmart Connect Calculator -->
           <article class="blog-card reveal" data-category="walmart">
             <div class="blog-card-thumb wmt">
-              <span aria-hidden="true">🧮</span>
+
               <span class="blog-card-eyebrow">Free Tool</span>
               <span class="blog-card-read-time">Interactive</span>
             </div>
@@ -834,7 +794,7 @@
           <!-- Post 20 -->
           <article class="blog-card reveal" data-category="walmart">
             <div class="blog-card-thumb wmt">
-              <span aria-hidden="true">📢</span>
+
               <span class="blog-card-eyebrow">Walmart Marketplace</span>
               <span class="blog-card-read-time">8 min</span>
             </div>
@@ -849,7 +809,7 @@
           <!-- Post 19 -->
           <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb str">
-              <span aria-hidden="true">🤖</span>
+
               <span class="blog-card-eyebrow">Amazon Strategy</span>
               <span class="blog-card-read-time">7 min</span>
             </div>
@@ -864,7 +824,7 @@
           <!-- Post 18 -->
           <article class="blog-card reveal" data-category="listing">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">✨</span>
+
               <span class="blog-card-eyebrow">Listing Optimization</span>
               <span class="blog-card-read-time">7 min</span>
             </div>
@@ -879,7 +839,7 @@
           <!-- Post 17 -->
           <article class="blog-card reveal" data-category="amazon-ppc">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">🏆</span>
+
               <span class="blog-card-eyebrow">Amazon PPC</span>
               <span class="blog-card-read-time">12 min</span>
             </div>
@@ -894,7 +854,7 @@
           <!-- Post 16 -->
           <article class="blog-card reveal" data-category="walmart">
             <div class="blog-card-thumb wmt">
-              <span aria-hidden="true">🔍</span>
+
               <span class="blog-card-eyebrow">Walmart</span>
               <span class="blog-card-read-time">8 min</span>
             </div>
@@ -909,7 +869,7 @@
           <!-- Post 15 -->
           <article class="blog-card reveal" data-category="amazon-ppc">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">📊</span>
+
               <span class="blog-card-eyebrow">Amazon PPC</span>
               <span class="blog-card-read-time">11 min</span>
             </div>
@@ -924,7 +884,7 @@
           <!-- Post 14 -->
           <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">🏢</span>
+
               <span class="blog-card-eyebrow">Strategy</span>
               <span class="blog-card-read-time">8 min</span>
             </div>
@@ -939,7 +899,7 @@
           <!-- Post 13 -->
           <article class="blog-card reveal" data-category="amazon-ppc">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">💰</span>
+
               <span class="blog-card-eyebrow">Amazon PPC</span>
               <span class="blog-card-read-time">7 min</span>
             </div>
@@ -954,7 +914,7 @@
           <!-- Post 12 -->
           <article class="blog-card reveal" data-category="listing">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">🔍</span>
+
               <span class="blog-card-eyebrow">Listing Optimization</span>
               <span class="blog-card-read-time">7 min</span>
             </div>
@@ -969,7 +929,7 @@
           <!-- Post 11 -->
           <article class="blog-card reveal" data-category="walmart">
             <div class="blog-card-thumb wmt">
-              <span aria-hidden="true">📈</span>
+
               <span class="blog-card-eyebrow">Walmart</span>
               <span class="blog-card-read-time">9 min</span>
             </div>
@@ -984,7 +944,7 @@
           <!-- Post 10 -->
           <article class="blog-card reveal" data-category="walmart">
             <div class="blog-card-thumb wmt">
-              <span aria-hidden="true">🛒</span>
+
               <span class="blog-card-eyebrow">Walmart</span>
               <span class="blog-card-read-time">8 min</span>
             </div>
@@ -999,7 +959,7 @@
           <!-- Post 9 -->
           <article class="blog-card reveal" data-category="amazon-ppc">
             <div class="blog-card-thumb ppc">
-              <span aria-hidden="true">📣</span>
+
               <span class="blog-card-eyebrow">Amazon PPC</span>
               <span class="blog-card-read-time">8 min</span>
             </div>
@@ -1014,7 +974,7 @@
           <!-- Post 8 -->
           <article class="blog-card reveal" data-category="walmart">
             <div class="blog-card-thumb wmt">
-              <span aria-hidden="true">📣</span>
+
               <span class="blog-card-eyebrow">Walmart Marketplace</span>
               <span class="blog-card-read-time">8 min</span>
             </div>
@@ -1029,7 +989,7 @@
           <!-- Post 7 -->
           <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb str">
-              <span aria-hidden="true">💰</span>
+
               <span class="blog-card-eyebrow">Marketplace Agencies</span>
               <span class="blog-card-read-time">7 min</span>
             </div>
@@ -1044,7 +1004,7 @@
           <!-- Post 6 -->
           <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">🔍</span>
+
               <span class="blog-card-eyebrow">Marketplace Agencies</span>
               <span class="blog-card-read-time">8 min</span>
             </div>
@@ -1059,7 +1019,7 @@
           <!-- Post 5 -->
           <article class="blog-card reveal" data-category="walmart">
             <div class="blog-card-thumb wmt">
-              <span aria-hidden="true">⚖️</span>
+
               <span class="blog-card-eyebrow">Marketplace Strategy</span>
               <span class="blog-card-read-time">7 min</span>
             </div>
@@ -1074,7 +1034,7 @@
           <!-- Post 4 -->
           <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">🚀</span>
+
               <span class="blog-card-eyebrow">Amazon Strategy</span>
               <span class="blog-card-read-time">8 min</span>
             </div>
@@ -1089,7 +1049,7 @@
           <!-- Post 1 -->
           <article class="blog-card reveal" data-category="amazon-ppc">
             <div class="blog-card-thumb ppc">
-              <span aria-hidden="true">📉</span>
+
               <span class="blog-card-eyebrow">Amazon PPC</span>
               <span class="blog-card-read-time">7 min</span>
             </div>
@@ -1104,7 +1064,7 @@
           <!-- Post 2 -->
           <article class="blog-card reveal" data-category="listing">
             <div class="blog-card-thumb amz">
-              <span aria-hidden="true">📝</span>
+
               <span class="blog-card-eyebrow">Listing Optimization</span>
               <span class="blog-card-read-time">9 min</span>
             </div>
@@ -1119,7 +1079,7 @@
           <!-- Post 3 -->
           <article class="blog-card reveal" data-category="strategy">
             <div class="blog-card-thumb str">
-              <span aria-hidden="true">📊</span>
+
               <span class="blog-card-eyebrow">Strategy</span>
               <span class="blog-card-read-time">6 min</span>
             </div>
@@ -1163,7 +1123,7 @@
       </div>
     </section>
 
-  
+
     <section class="cta-section selltru-blog-end-cta" aria-label="Book a strategy call" style="padding:72px 0;">
       <div class="container">
         <h2>Book a free 30-minute strategy call</h2>
@@ -1178,84 +1138,32 @@
   </main>
 
   <!-- ===== FOOTER ===== -->
-  <selltru-footer><footer class="footer" role="contentinfo">
-  <div class="container">
-    <div class="footer-cta-row">
-      <div class="cta-left">
-        <a class="nav-logo" href="/" aria-label="SellTru home">
-          <svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true">
-  <rect x="1"  y="20" width="7"  height="13" rx="2.5" fill="#FF6B35"/>
-  <rect x="10" y="13" width="7"  height="20" rx="2.5" fill="#1A56DB"/>
-  <rect x="19" y="6"  width="7"  height="27" rx="2.5" fill="white"/>
-  <rect x="28" y="2"  width="5"  height="31" rx="2"   fill="rgba(255,255,255,0.55)"/>
-</svg>
-          <span class="nav-logo-text">SELL<span>TRU</span></span>
-        </a>
-        <p class="desc">A marketplace agency for brands selling on Amazon and Walmart, doing $1M to $20M. Fort Lauderdale, FL. Serving brands nationwide.</p>
-      </div>
-      <div class="cta-right">
-        <div class="footer-social" aria-label="Social media">
-          <a href="https://linkedin.com/company/selltru" target="_blank" rel="noopener" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-          <a href="https://www.facebook.com/share/1BY35ZocEW/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-          <a href="https://www.instagram.com/selltru.amazon" target="_blank" rel="noopener" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-        </div>
-        <a class="btn-audit" href="/about#contact-form">Get Free Audit</a>
-      </div>
-    </div>
-    <div class="footer-top">
-      <div class="footer-col">
-        <h4>Services</h4>
-        <a href="/services" class="hub">All services</a>
-        <a href="/amazon-ppc-management">Amazon PPC</a>
-        <a href="/amazon-account-management-services">Account Management</a>
-        <a href="/walmart-marketplace-agency">Walmart Agency</a>
-      </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <a href="/about">About</a>
-        <a href="/marketplace-agency-fort-lauderdale">Fort Lauderdale</a>
-        <a href="/about#contact-form">Contact</a>
-        <a href="/sitemap.xml">Sitemap</a>
-      </div>
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <a href="/marketplace-agency-pricing">Pricing</a>
-        <a href="/blog">Blog</a>
-        <a href="/case-studies">Case Studies</a>
-        <a href="/lead-magnet">Audit Checklist</a>
-        <a href="/questions">FAQ</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <p><a href="tel:+19548692034">(954) 869-2034</a></p>
-        <p><a href="mailto:contact@selltru.com">contact@selltru.com</a></p>
-        <p>333 Las Olas Way<br><span class="addr-city">Fort Lauderdale, FL&nbsp;33301</span></p>
-      </div>
-    </div>
-    <a class="btn-audit mobile-cta" href="/about#contact-form">Get Free Audit</a>
-    <div class="footer-bottom">
-      <div class="footer-bottom-left">
-        <p class="copy">&copy; 2026 SellTru</p>
-        <p class="amz-tm">Amazon, Amazon Ads, and all related logos are trademarks of Amazon.com, Inc., or its affiliates.</p>
-      </div>
-      <p class="partner-line">Amazon Ads Partner Network member</p>
-    </div>
+  <footer class="st-foot">
+  <div class="st-grid">
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><h3>Services</h3>
+      <a href="/amazon-marketing">Amazon management</a>
+      <a href="/amazon-ppc-management">Amazon PPC</a>
+      <a href="/walmart-marketing">Walmart management</a>
+      <a href="/walmart-connect-ads-agency">Walmart Connect</a>
+      <a href="/services">All services</a></div>
+    <div><h3>Resources</h3>
+      <a href="/#audit">Free AI listing audit</a>
+      <a href="/amazon-tacos-calculator">Amazon TACoS calculator</a>
+      <a href="/walmart-connect-calculator">Walmart budget calculator</a>
+      <a href="/case-studies">Case studies</a>
+      <a href="/blog">Field guides</a>
+      <a href="/questions">FAQs</a></div>
+    <div><h3>Get in touch</h3>
+      <a href="/about#contact-form">Contact our team</a>
+      <a href="mailto:contact@selltru.com">contact@selltru.com</a>
+      <a href="tel:+19548692034">(954) 869-2034</a>
+      <a href="https://linkedin.com/company/selltru">LinkedIn</a>
+      <a href="https://www.instagram.com/selltru.amazon/">Instagram</a></div>
   </div>
+  <div class="st-bottom"><span>© 2026 SellTru</span><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About us</a><a href="/">Home</a></div>
+  <small>Amazon, Amazon Ads, and all related logos are trademarks of Amazon.com, Inc., or its affiliates.</small>
 </footer>
-
-<div class="sticky-audit-strip" id="sticky-strip" role="complementary" aria-label="Free audit offer">
-  <div class="sticky-strip-text">
-    <div class="sticky-strip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-    <div class="sticky-strip-copy">
-      <div class="sticky-strip-headline">Free Marketplace Audit</div>
-      <div class="sticky-strip-sub">We'll find what's costing you. No obligation.</div>
-    </div>
-  </div>
-  <div class="sticky-strip-actions">
-    <a class="sticky-strip-cta" href="/about#contact-form" data-modal-trigger="audit">Get the Free Audit</a>
-    <button class="sticky-strip-dismiss" id="strip-dismiss" aria-label="Dismiss">&times;</button>
-  </div>
-</div></selltru-footer>
 
   <script src="/js/main.js" defer></script>
 </body>

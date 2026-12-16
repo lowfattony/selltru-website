@@ -7,3 +7,8 @@ mailchimp_email_templates.html
 gsc-indexing-log.md
 seo-report/
 SellTru-Credentials.pdf
+
+node_modules/
+.netlify/
+.env
+.env.*

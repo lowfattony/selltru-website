@@ -2,15 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/peptide/inter-tight-normal-400800.woff2">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Marketplace Profit Audit | SellTru</title>
   <meta name="description" content="Get a free audit of your Amazon and Walmart ad accounts. We'll find what's wasting your budget, show you exactly how to fix it, and walk you through it.">
   <meta name="robots" content="noindex, follow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap"></noscript>
 
   <!-- OpenAI Ads Pixel -->
   <script>
@@ -64,87 +61,10 @@
     }
 
     /* ── Slim Logo Bar ──────────────────────────────────────── */
-    .lp-logo-bar{
-      background:var(--navy);
-      padding:10px 24px;
-      text-align:center;
-      border-bottom:1px solid rgba(255,255,255,0.07);
-    }
-    .lp-logo{
-      font-family:var(--font-head);font-size:22px;font-weight:800;
-      color:#fff;letter-spacing:-0.5px;display:inline-block;
-    }
-    .lp-logo span{color:var(--orange)}
 
     /* ── Hero ───────────────────────────────────────────────── */
-    .lp-hero{
-      background:var(--navy);position:relative;overflow:hidden;
-      text-align:center;padding:32px 24px 40px;
-    }
-    .lp-hero::before{
-      content:'';position:absolute;inset:0;
-      background:radial-gradient(ellipse at 50% 0%,rgba(26,86,219,0.22) 0,transparent 60%),
-                  radial-gradient(ellipse at 20% 100%,rgba(255,107,53,0.14) 0,transparent 50%);
-      pointer-events:none;
-    }
-    .lp-hero-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto}
-    .lp-qualifier{
-      font-family:var(--font-head);font-size:clamp(13px,1.6vw,15px);font-weight:800;
-      letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);
-      background:rgba(255,107,53,0.12);border:1px solid rgba(255,107,53,0.3);
-      border-radius:100px;padding:6px 20px;display:inline-block;margin-bottom:16px;
-    }
-    .lp-hero h1{
-      font-family:var(--font-head);font-size:clamp(26px,3.5vw,46px);font-weight:900;
-      color:#fff;line-height:1.1;letter-spacing:-1.5px;margin-bottom:12px;text-wrap:balance;
-    }
-    .lp-hero h1 .accent{color:var(--orange)}
-    .lp-hero-sub{
-      font-size:clamp(14px,1.6vw,17px);color:rgba(255,255,255,0.6);
-      line-height:1.65;max-width:700px;margin:0 auto 20px;
-    }
-    .lp-hero-sub strong{color:rgba(255,255,255,0.9);font-weight:600}
 
     /* Video placeholder */
-    .lp-video-wrap{
-      width:100%;max-width:620px;margin:0 auto 20px;
-      border-radius:var(--radius-lg);overflow:hidden;
-      box-shadow:0 24px 48px rgba(0,0,0,0.5);
-      border:1px solid rgba(255,255,255,0.08);
-    }
-    .lp-video-ph{
-      aspect-ratio:16/9;background:linear-gradient(135deg,rgba(255,255,255,0.04),rgba(255,255,255,0.07));
-      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-    }
-    .lp-play-btn{
-      width:72px;height:72px;border-radius:50%;background:var(--orange);
-      display:flex;align-items:center;justify-content:center;
-      box-shadow:0 8px 28px rgba(255,107,53,0.5);
-    }
-    .lp-play-btn svg{width:28px;height:28px;fill:#fff;margin-left:4px}
-    .lp-video-ph p{
-      font-family:var(--font-head);font-size:14px;font-weight:600;
-      color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1.5px;
-    }
-    .lp-apply-line{
-      font-family:var(--font-head);font-size:clamp(16px,2vw,22px);font-weight:700;
-      color:#fff;margin-bottom:4px;
-    }
-    .lp-apply-line .hl{color:var(--orange)}
-    .lp-apply-sub{font-size:16px;color:rgba(255,255,255,0.5);margin-bottom:24px}
-    .lp-arrows{display:flex;justify-content:center;gap:18px;margin-bottom:28px}
-    .lp-arrows svg{width:30px;height:30px;fill:var(--orange);opacity:0.8}
-    .lp-cta-btn{
-      display:inline-flex;align-items:center;justify-content:center;
-      background:var(--orange);color:#fff;border:none;border-radius:100px;
-      padding:22px 64px;font-family:var(--font-head);font-size:20px;font-weight:800;
-      letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;
-      transition:background 0.2s,transform 0.2s,box-shadow 0.2s;
-      box-shadow:0 10px 36px rgba(255,107,53,0.5);
-    }
-    .lp-cta-btn:hover{background:var(--orange-hover);transform:translateY(-2px);box-shadow:0 16px 44px rgba(255,107,53,0.55)}
-    .lp-spots{margin-top:10px;font-size:13px;color:rgba(255,255,255,0.3)}
-    .lp-spots strong{color:rgba(255,255,255,0.5)}
 
     /* ── Marquee Logos ──────────────────────────────────────── */
     .lp-marquee{
@@ -160,7 +80,6 @@
     .lp-m-item{
       display:inline-flex;align-items:center;padding:0 52px;white-space:nowrap;
     }
-    .lp-m-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.2);flex-shrink:0;display:none}
     .lp-m-logo{height:44px;width:auto;max-width:400px;object-fit:contain;opacity:0.6;filter:brightness(0) invert(1);transition:opacity 0.25s}
     .lp-m-logo:hover{opacity:0.9}
     .lp-m-logo-lg{height:60px!important}
@@ -197,53 +116,10 @@
     .lp-results{background:#fff;padding:80px 24px}
     .lp-results-inner{max-width:1440px;margin:0 auto}
     .lp-results-hdr{text-align:center;margin-bottom:52px}
-    .lp-videos-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
-    .lp-vid-card{
-      border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:16/9;
-      background:var(--navy);position:relative;border:1px solid rgba(255,255,255,0.06);
-    }
-    .lp-vid-card img{width:100%;height:100%;object-fit:cover}
-    .lp-vid-overlay{
-      position:absolute;inset:0;background:rgba(0,0,0,0.5);
-      display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:20px;
-    }
-    .lp-vid-label{font-family:var(--font-head);font-size:18px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:0.5px}
-    .lp-vid-name{font-size:12px;color:rgba(255,255,255,0.55);margin-top:3px}
-    .lp-vid-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
-    .lp-vid-player{position:relative;cursor:pointer;width:100%;height:100%}
-    .lp-vid-player img{width:100%;height:100%;object-fit:cover;display:block}
-    .lp-vid-player .lp-play-overlay{
-      position:absolute;inset:0;display:flex;flex-direction:column;
-      align-items:center;justify-content:center;gap:12px;
-      background:rgba(0,0,0,0.35);transition:background 0.2s;
-    }
-    .lp-vid-player:hover .lp-play-overlay{background:rgba(0,0,0,0.2)}
-    .lp-vid-player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
-    .lp-vid-player.playing .lp-play-overlay{display:none}
-    .lp-vid-player.playing video{display:block}
-    .lp-vid-play{
-      width:60px;height:60px;border-radius:50%;background:var(--orange);
-      display:flex;align-items:center;justify-content:center;
-      box-shadow:0 8px 24px rgba(255,107,53,0.5);
-    }
-    .lp-vid-play svg{width:24px;height:24px;fill:#fff;margin-left:3px}
-    .lp-vid-ph-txt{
-      font-family:var(--font-head);font-size:13px;font-weight:600;
-      color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;
-      text-align:center;padding:0 16px;
-    }
     .lp-proof-masonry{columns:2;column-gap:16px;margin-bottom:16px}
     .lp-proof-img{break-inside:avoid;display:block;border-radius:var(--radius);overflow:hidden;border:1px solid var(--gray-200);background:var(--gray-100);margin-bottom:16px}
     .lp-proof-img:last-child{margin-bottom:0}
     .lp-proof-img img{width:100%;height:auto;display:block;border-radius:var(--radius)}
-    .lp-ph{
-      aspect-ratio:4/3;background:var(--gray-100);border:2px dashed var(--gray-200);
-      border-radius:var(--radius);display:flex;flex-direction:column;
-      align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;
-    }
-    .lp-ph-icon{font-size:28px;opacity:0.35}
-    .lp-ph-label{font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:0.5px}
-    .lp-ph-file{font-size:11px;color:var(--gray-400);font-family:monospace}
 
     /* ── Inline Form Section ────────────────────────────────── */
     .lp-inline-form{
@@ -307,23 +183,11 @@
     }
     .lp-back-btn:hover{border-color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.06)}
     .lp-success{text-align:center;padding:48px 20px;display:none}
-    .lp-success-icon{
-      width:64px;height:64px;background:var(--orange);color:#fff;border-radius:50%;
-      display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;
-      margin:0 auto 20px;
-    }
     .lp-success h3{font-family:var(--font-head);font-size:26px;font-weight:800;color:#fff;margin-bottom:10px}
     .lp-success p{font-size:15px;color:rgba(255,255,255,0.45);line-height:1.7}
     .lp-form-note{text-align:center;font-size:12px;color:rgba(255,255,255,0.2);margin-top:14px}
 
     /* ── Footer ─────────────────────────────────────────────── */
-    .lp-footer{
-      background:var(--navy);border-top:1px solid rgba(255,255,255,0.06);
-      padding:22px 24px;text-align:center;
-    }
-    .lp-footer p{font-size:12px;color:rgba(255,255,255,0.3)}
-    .lp-footer a{color:rgba(255,255,255,0.45);text-decoration:underline}
-    .lp-footer a:hover{color:rgba(255,255,255,0.7)}
 
     /* ════════════════════════════════════════════════════════════
        POPUP MODAL
@@ -438,11 +302,6 @@
     .modal-success{
       text-align:center;padding:48px 20px;display:none;
     }
-    .modal-success-icon{
-      width:64px;height:64px;background:var(--orange);color:#fff;border-radius:50%;
-      display:flex;align-items:center;justify-content:center;
-      font-size:28px;font-weight:700;margin:0 auto 20px;
-    }
     .modal-success h3{
       font-family:var(--font-head);font-size:26px;font-weight:800;
       color:#fff;margin-bottom:10px;
@@ -465,7 +324,6 @@
       .lp-hiw-grid{grid-template-columns:1fr}
       .lp-hiw{padding:52px 20px}
       .lp-step{padding:36px 28px}
-      .lp-videos-row{grid-template-columns:1fr}
       .lp-proof-masonry{columns:1}
       .lp-results{padding:52px 16px}
       .lp-results-hdr{margin-bottom:32px}
@@ -480,21 +338,20 @@
       .modal-btn-row{grid-template-columns:1fr 1fr}
     }
     @media(max-width:480px){
-      .lp-hero{padding:24px 18px 32px}
-      .lp-qualifier{font-size:10px;letter-spacing:1px;padding:5px 12px;white-space:nowrap}
-      .lp-cta-btn{padding:18px 36px;font-size:16px;width:100%}
       .modal-card{padding:24px 18px}
     }
   </style>
   <script src="/js/calendly-loader.js"></script>
   <script src="/js/lead-tracking.js" defer></script>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
 </head>
 <body>
 
   <!-- ═══════════════════════════════════════════════════════════
        POPUP MODAL — Opens when any CTA button is clicked
        ═══════════════════════════════════════════════════════════ -->
-  <div id="audit-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeAuditModal()">
+  <div id="audit-modal" role="dialog" aria-modal="true" aria-label="Free account review" class="modal-overlay hidden" onclick="if(event.target===this)closeAuditModal()">
     <div class="modal-box">
       <button class="modal-close" onclick="closeAuditModal()" aria-label="Close">&times;</button>
       <div class="modal-card">
@@ -523,10 +380,10 @@
               <input class="modal-input" type="email" id="m-email" name="email" placeholder="Enter your email address" required autocomplete="email">
             </div>
             <div class="modal-field">
-              <label for="m-phone">Phone Number <span class="req">*</span></label>
-              <input class="modal-input" type="tel" id="m-phone" name="phone" placeholder="+1 (555) 000-0000" required autocomplete="tel">
+              <label for="m-phone">Phone (optional)</label>
+              <input class="modal-input" type="tel" id="m-phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel">
             </div>
-            <button type="button" class="modal-cta-btn" id="modal-next-btn">SEE IF YOU QUALIFY</button>
+            <button type="button" class="modal-cta-btn" id="modal-next-btn">Continue to brand details →</button>
           </div>
 
           <!-- Step 2: Qualifying Questions -->
@@ -566,7 +423,7 @@
             </div>
             <div class="modal-btn-row">
               <button type="button" class="modal-back-btn" id="modal-back-btn">Back</button>
-              <button type="submit" class="modal-cta-btn" id="modal-submit-btn">Submit Application</button>
+              <button type="submit" class="modal-cta-btn" id="modal-submit-btn">Request my review</button>
             </div>
           </div>
 
@@ -585,23 +442,27 @@
   </div>
 
   <!-- SLIM LOGO BAR -->
-  <div class="lp-logo-bar">
-    <div class="lp-logo">Sell<span>Tru</span></div>
-  </div>
+  <a class="st-skip" href="#st-content">Skip to content</a>
+<header class="st-head" id="st-top">
+  <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
+  <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
+</header>
+<div id="st-content" tabindex="-1"></div>
 
   <!-- HERO -->
-  <section class="lp-hero">
-    <div class="lp-hero-inner">
-      <div class="lp-qualifier">For $500K+ Brands on Amazon or Walmart</div>
-      <h1>We Will Find What Is <span class="accent">Killing Your Margins</span><br>and Show You How to Fix It</h1>
-      <p class="lp-hero-sub">Our proven system tested across 50+ Amazon and Walmart brands. You will leave the call knowing exactly what to fix, what to cut, and where your next dollar of growth is hiding.</p>
-
-
-
-      <button class="lp-cta-btn" onclick="openAuditModal()">Apply for Your Free Audit</button>
-      <p class="lp-spots"><strong>Limited spots:</strong> Only accepting 3 new brands per month</p>
+  <section class="st-hero">
+  <div class="st-layout">
+    <div>
+      <span class="st-kicker">Free account review</span>
+      <h1>Where is your account <em>losing money?</em></h1>
+      <p>Apply for a review with our Amazon and Walmart team. We’ll look for wasted spend, weak listings and stock issues, then walk you through what to tackle first.</p>
+      <div class="st-actions"><button class="st-action" onclick="openAuditModal()">Apply for a free review →</button><a class="st-alt" href="/#audit">Try the AI listing audit</a></div>
     </div>
-  </section>
+    <div class="st-panel st-steps"><span class="st-kicker">Our approach</span><strong>Where we start</strong><ol><li>Choose a priority product</li><li>Review the numbers together</li><li>Decide what to change first</li></ol><a class="st-go" href="/case-studies">See client results →</a></div>
+  </div>
+</section>
 
   <!-- SCROLLING LOGOS -->
   <div class="lp-marquee">
@@ -609,29 +470,29 @@
       <div class="lp-marquee-track">
         <div class="lp-m-item"><img width="442" height="158" loading="lazy" class="lp-m-logo" src="/img/clients/processed/attackletics.webp" alt="Attackletics"></div>
         <div class="lp-m-item"><img width="417" height="131" loading="lazy" class="lp-m-logo" src="/img/clients/processed/door-daddy.webp" alt="Door Daddy"></div>
-        <div class="lp-m-item"><img width="1861" height="250" loading="lazy" class="lp-m-logo" src="/img/clients/processed/applied-vision-sports.webp" alt="Applied Vision Sports"></div>
-        <div class="lp-m-item"><img width="770" height="275" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/clients/processed/nuts-on-the-run.webp" alt="Nuts on the Run"></div>
-        <div class="lp-m-item"><img width="1534" height="548" loading="lazy" class="lp-m-logo" src="/img/clients/processed/veeboards.webp" alt="Veeboards"></div>
+        <div class="lp-m-item"><img width="1861" height="250" loading="lazy" class="lp-m-logo" src="/img/brand-marks/applied-vision-sports.webp" alt="Applied Vision Sports"></div>
+        <div class="lp-m-item"><img width="770" height="275" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/brand-marks/nuts-on-the-run.webp" alt="Nuts on the Run"></div>
+        <div class="lp-m-item"><img width="1534" height="548" loading="lazy" class="lp-m-logo" src="/img/brand-marks/veeboards.webp" alt="Veeboards"></div>
         <div class="lp-m-item"><img width="527" height="173" loading="lazy" class="lp-m-logo" src="/img/clients/processed/nds-logo.webp" alt="NDS"></div>
         <div class="lp-m-item"><img width="240" height="86" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/clients/processed/light.bio.webp" alt="Light.bio"></div>
-        <div class="lp-m-item"><img width="2209" height="789" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/clients/processed/helmet-logo-750x750.webp" alt="Helmet Brand"></div>
-        <div class="lp-m-item"><img width="1296" height="463" loading="lazy" class="lp-m-logo" src="/img/clients/processed/WATER_BORN_FB_PROFILE_01.webp" alt="Water Born"></div>
-        <div class="lp-m-item"><img width="713" height="234" loading="lazy" class="lp-m-logo" src="/img/clients/processed/primal1.webp" alt="Primal Prelude"></div>
+        <div class="lp-m-item"><img width="2209" height="789" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/brand-marks/helmet-logo-750x750.webp" alt="Helmet Brand"></div>
+        <div class="lp-m-item"><img width="1296" height="463" loading="lazy" class="lp-m-logo" src="/img/brand-marks/WATER_BORN_FB_PROFILE_01.webp" alt="Water Born"></div>
+        <div class="lp-m-item"><img width="713" height="234" loading="lazy" class="lp-m-logo" src="/img/brand-marks/primal1.webp" alt="Primal Prelude"></div>
         <div class="lp-m-item"><img width="249" height="89" loading="lazy" class="lp-m-logo" src="/img/clients/processed/sol717.webp" alt="Sol 717"></div>
-        <div class="lp-m-item"><img width="730" height="261" loading="lazy" class="lp-m-logo" src="/img/clients/processed/vital.webp" alt="Vital+"></div>
+        <div class="lp-m-item"><img width="730" height="261" loading="lazy" class="lp-m-logo" src="/img/brand-marks/vital.webp" alt="Vital+"></div>
         <!-- Duplicate for seamless loop -->
         <div class="lp-m-item"><img width="442" height="158" loading="lazy" class="lp-m-logo" src="/img/clients/processed/attackletics.webp" alt="Attackletics"></div>
         <div class="lp-m-item"><img width="417" height="131" loading="lazy" class="lp-m-logo" src="/img/clients/processed/door-daddy.webp" alt="Door Daddy"></div>
-        <div class="lp-m-item"><img width="1861" height="250" loading="lazy" class="lp-m-logo" src="/img/clients/processed/applied-vision-sports.webp" alt="Applied Vision Sports"></div>
-        <div class="lp-m-item"><img width="770" height="275" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/clients/processed/nuts-on-the-run.webp" alt="Nuts on the Run"></div>
-        <div class="lp-m-item"><img width="1534" height="548" loading="lazy" class="lp-m-logo" src="/img/clients/processed/veeboards.webp" alt="Veeboards"></div>
+        <div class="lp-m-item"><img width="1861" height="250" loading="lazy" class="lp-m-logo" src="/img/brand-marks/applied-vision-sports.webp" alt="Applied Vision Sports"></div>
+        <div class="lp-m-item"><img width="770" height="275" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/brand-marks/nuts-on-the-run.webp" alt="Nuts on the Run"></div>
+        <div class="lp-m-item"><img width="1534" height="548" loading="lazy" class="lp-m-logo" src="/img/brand-marks/veeboards.webp" alt="Veeboards"></div>
         <div class="lp-m-item"><img width="527" height="173" loading="lazy" class="lp-m-logo" src="/img/clients/processed/nds-logo.webp" alt="NDS"></div>
         <div class="lp-m-item"><img width="240" height="86" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/clients/processed/light.bio.webp" alt="Light.bio"></div>
-        <div class="lp-m-item"><img width="2209" height="789" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/clients/processed/helmet-logo-750x750.webp" alt="Helmet Brand"></div>
-        <div class="lp-m-item"><img width="1296" height="463" loading="lazy" class="lp-m-logo" src="/img/clients/processed/WATER_BORN_FB_PROFILE_01.webp" alt="Water Born"></div>
-        <div class="lp-m-item"><img width="713" height="234" loading="lazy" class="lp-m-logo" src="/img/clients/processed/primal1.webp" alt="Primal Prelude"></div>
+        <div class="lp-m-item"><img width="2209" height="789" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/brand-marks/helmet-logo-750x750.webp" alt="Helmet Brand"></div>
+        <div class="lp-m-item"><img width="1296" height="463" loading="lazy" class="lp-m-logo" src="/img/brand-marks/WATER_BORN_FB_PROFILE_01.webp" alt="Water Born"></div>
+        <div class="lp-m-item"><img width="713" height="234" loading="lazy" class="lp-m-logo" src="/img/brand-marks/primal1.webp" alt="Primal Prelude"></div>
         <div class="lp-m-item"><img width="249" height="89" loading="lazy" class="lp-m-logo" src="/img/clients/processed/sol717.webp" alt="Sol 717"></div>
-        <div class="lp-m-item"><img width="730" height="261" loading="lazy" class="lp-m-logo" src="/img/clients/processed/vital.webp" alt="Vital+"></div>
+        <div class="lp-m-item"><img width="730" height="261" loading="lazy" class="lp-m-logo" src="/img/brand-marks/vital.webp" alt="Vital+"></div>
       </div>
     </div>
   </div>
@@ -654,7 +515,7 @@
           <svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
         </div>
         <div class="lp-step-num">Step 2</div>
-        <div class="lp-step-title">Receive a Profit-First Roadmap</div>
+        <div class="lp-step-title">Review the biggest costs</div>
         <p>You get a detailed growth roadmap showing how to increase conversion rates, improve ROAS, and scale profitably on Amazon and Walmart. Clear priorities, campaign fixes, and execution guidance your team can act on, built from managing 50+ marketplace brands.</p>
       </div>
       <div class="lp-step">
@@ -662,7 +523,7 @@
           <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z"/></svg>
         </div>
         <div class="lp-step-num">Step 3</div>
-        <div class="lp-step-title">Achieve Predictable Growth</div>
+        <div class="lp-step-title">Choose the first change to test</div>
         <p>By scaling only what is already proven, your Amazon and Walmart accounts reward you with better traffic, higher conversion, and compounding results. Most brands see meaningful performance lifts within 90 days while you regain time, confidence, and control over the business.</p>
       </div>
     </div>
@@ -675,33 +536,6 @@
         <div class="lp-section-tag">Real Results</div>
         <h2 class="lp-section-title">Real Results From <span>Real Brand Owners</span></h2>
         <p class="lp-section-sub" style="margin:0 auto">These are screenshots from actual client accounts. No stock images, no made-up numbers.</p>
-      </div>
-
-      <div class="lp-videos-row">
-        <div class="lp-vid-card">
-          <div class="lp-vid-player" onclick="playVideo(this)">
-            <img width="1280" height="720" loading="lazy" src="/img/proof/video-testi-1-thumb.webp" alt="Client video testimonial">
-            <div class="lp-play-overlay">
-              <div class="lp-vid-play">
-                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-              <p class="lp-vid-ph-txt">Watch Client Testimonial</p>
-            </div>
-            <video src="/img/proof/client-video-1.mp4" controls playsinline preload="none"></video>
-          </div>
-        </div>
-        <div class="lp-vid-card">
-          <div class="lp-vid-player" onclick="playVideo(this)">
-            <img width="1280" height="720" loading="lazy" src="/img/proof/video-testi-2-thumb.webp" alt="Client video testimonial">
-            <div class="lp-play-overlay">
-              <div class="lp-vid-play">
-                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-              <p class="lp-vid-ph-txt">Watch Client Testimonial</p>
-            </div>
-            <video src="/img/proof/client-video-2.mp4" controls playsinline preload="none"></video>
-          </div>
-        </div>
       </div>
 
       <div class="lp-proof-masonry">
@@ -756,10 +590,10 @@
             <input class="lp-input" type="email" id="lp-email" name="email" placeholder="Enter your email address" required autocomplete="email">
           </div>
           <div class="lp-field">
-            <label for="lp-phone">Phone Number <span class="req">*</span></label>
-            <input class="lp-input" type="tel" id="lp-phone" name="phone" placeholder="+1 (555) 000-0000" required autocomplete="tel">
+            <label for="lp-phone">Phone (optional)</label>
+            <input class="lp-input" type="tel" id="lp-phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel">
           </div>
-          <button type="button" class="lp-submit-btn" id="lp-next-btn">SEE IF YOU QUALIFY</button>
+          <button type="button" class="lp-submit-btn" id="lp-next-btn">Continue to brand details →</button>
         </div>
 
         <div class="lp-step-panel" id="lp-step-2">
@@ -798,7 +632,7 @@
           </div>
           <div class="lp-btn-row">
             <button type="button" class="lp-back-btn" id="lp-back-btn">Back</button>
-            <button type="submit" class="lp-submit-btn" id="lp-submit-btn">Submit Application</button>
+            <button type="submit" class="lp-submit-btn" id="lp-submit-btn">Request my review</button>
           </div>
         </div>
       </form>
@@ -814,9 +648,32 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="lp-footer">
-    <p>&copy; 2026 SellTru LLC &bull; <a href="/">selltru.com</a> &bull; <a href="/about#contact-form">Contact</a></p>
-  </footer>
+  <footer class="st-foot">
+  <div class="st-grid">
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><h3>Services</h3>
+      <a href="/amazon-marketing">Amazon management</a>
+      <a href="/amazon-ppc-management">Amazon PPC</a>
+      <a href="/walmart-marketing">Walmart management</a>
+      <a href="/walmart-connect-ads-agency">Walmart Connect</a>
+      <a href="/services">All services</a></div>
+    <div><h3>Resources</h3>
+      <a href="/#audit">Free AI listing audit</a>
+      <a href="/amazon-tacos-calculator">Amazon TACoS calculator</a>
+      <a href="/walmart-connect-calculator">Walmart budget calculator</a>
+      <a href="/case-studies">Case studies</a>
+      <a href="/blog">Field guides</a>
+      <a href="/questions">FAQs</a></div>
+    <div><h3>Get in touch</h3>
+      <a href="/about#contact-form">Contact our team</a>
+      <a href="mailto:contact@selltru.com">contact@selltru.com</a>
+      <a href="tel:+19548692034">(954) 869-2034</a>
+      <a href="https://linkedin.com/company/selltru">LinkedIn</a>
+      <a href="https://www.instagram.com/selltru.amazon/">Instagram</a></div>
+  </div>
+  <div class="st-bottom"><span>© 2026 SellTru</span><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About us</a><a href="/">Home</a></div>
+  <small>Amazon, Amazon Ads, and all related logos are trademarks of Amazon.com, Inc., or its affiliates.</small>
+</footer>
 
   <script>
     /* ── Modal open / close ────────────────────────────────── */
@@ -826,11 +683,25 @@
       document.body.style.overflow = 'hidden';
       // Reset to step 1 each time it opens
       resetModal();
-      setTimeout(function(){ document.getElementById('m-fname').focus(); }, 100);
+      document.getElementById('m-fname').focus();
     }
+    document.getElementById('audit-modal').addEventListener('keydown', function (event) {
+      if (event.key !== 'Tab') return;
+      const controls = [...this.querySelectorAll('input,select,button,a[href],iframe')]
+        .filter(el => el.offsetWidth && !el.disabled && el.tabIndex >= 0);
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
     function closeAuditModal() {
       document.getElementById('audit-modal').classList.add('hidden');
       document.body.style.overflow = '';
+      document.querySelector('.st-actions button').focus();
     }
     function resetModal() {
       document.getElementById('modal-step-1').classList.add('active');
@@ -847,12 +718,12 @@
       document.getElementById('modal-form').reset();
       var btn = document.getElementById('modal-submit-btn');
       btn.disabled = false;
-      btn.textContent = 'Submit Application';
+      btn.textContent = 'Request my review';
       btn.style.background = '';
     }
     // Close on Escape key
     document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape') closeAuditModal();
+      if (e.key === 'Escape' && !document.getElementById('audit-modal').classList.contains('hidden')) closeAuditModal();
     });
 
     /* ── Step 1 to Step 2 ──────────────────────────────────── */
@@ -886,7 +757,7 @@
       document.getElementById('modal-step-label').textContent = 'Step 1 of 2 — Your Info';
     });
 
-    /* ── HubSpot submission ────────────────────────────────── */
+    /* ── Formspree submission ────────────────────────────────── */
     document.getElementById('modal-form').addEventListener('submit', function(e) {
       e.preventDefault();
       var btn = document.getElementById('modal-submit-btn');
@@ -904,7 +775,7 @@
       if (!valid) return;
       btn.disabled = true;
       btn.textContent = 'Submitting...';
-      var data = {};
+      var data = {source: 'Free account review'};
       new FormData(this).forEach(function(v, k) {
         if ((k.charAt(0) === '_' && k !== '_gotcha') || k === 'source') return;
         if (v) data[k] = v;
@@ -933,16 +804,9 @@
         btn.disabled = false;
         btn.textContent = 'Error. Try Again.';
         btn.style.background = '#EF4444';
-        setTimeout(function(){ btn.textContent='Submit Application'; btn.style.background=''; btn.disabled=false; }, 4000);
+        setTimeout(function(){ btn.textContent='Request my review'; btn.style.background=''; btn.disabled=false; }, 4000);
       });
     });
-
-    /* ── Click-to-play video ───────────────────────────────── */
-    function playVideo(el) {
-      el.classList.add('playing');
-      var vid = el.querySelector('video');
-      vid.play();
-    }
 
     /* ── Inline form: Step 1 to Step 2 ─────────────────────── */
     document.getElementById('lp-next-btn').addEventListener('click', function() {
@@ -980,7 +844,7 @@
       });
       if (!valid) return;
       btn.disabled = true; btn.textContent = 'Submitting...';
-      var data = {};
+      var data = {source: 'Free account review'};
       new FormData(this).forEach(function(v,k){ if((k.charAt(0)==='_'&&k!=='_gotcha')||k==='source')return; if(v) data[k]=v; });
       fetch('https://formspree.io/f/xlgakqbq',{
         method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
@@ -999,7 +863,7 @@
         } else { throw 0; }
       }).catch(function(){
         btn.disabled=false; btn.textContent='Error. Try Again.'; btn.style.background='#EF4444';
-        setTimeout(function(){btn.textContent='Submit Application';btn.style.background='';btn.disabled=false;},4000);
+        setTimeout(function(){btn.textContent='Request my review';btn.style.background='';btn.disabled=false;},4000);
       });
     });
   </script>

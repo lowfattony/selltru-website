@@ -8,10 +8,9 @@
     gtag('config', 'G-Z5ZERMY21K');
   </script>
   <meta charset="UTF-8">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/peptide/inter-tight-normal-400800.woff2">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preload" href="/fonts/plus-jakarta-sans-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/plus-jakarta-sans-800.woff2" as="font" type="font/woff2" crossorigin>
 
   <title>Walmart Marketplace Agency: Listings, WFS, Ads | SellTru</title>
   <meta name="description" content="Walmart marketplace agency for $1M to $20M brands: seller approval, listings, WFS, Walmart Connect ads and reviews. 200+ brands served. Free Walmart audit.">
@@ -93,13 +92,6 @@
 }
 
 /* Hero: vertically center board vs copy; soft glow; 32px gap pills->board @390 */
-.hero-grid{align-items:center}
-.cx-a-ops{box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 24px rgba(26,86,219,.10)}
-@media(max-width:960px){
-  .hero-grid{align-items:start;gap:32px}
-  .trust-row{margin-bottom:0}
-  .cx-a-hero-visual{margin-top:32px}
-}
 
 /* Why cards */
 .bento-card{padding:28px;border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 24px rgba(0,0,0,.25)}
@@ -127,7 +119,6 @@
 .cx-a .btn:focus-visible,
 .cx-a a.btn:focus-visible,
 .cx-a .btn-primary:focus-visible,
-.cx-a .btn-ghost:focus-visible,
 .cx-a .btn-outline-white:focus-visible,
 #cx-a-sticky a:focus-visible,
 #cx-a-sticky button:focus-visible,
@@ -155,15 +146,8 @@
 .cx-a .btn-primary{box-shadow:0 8px 24px rgba(255,107,53,.28)}
 
 /* Trust row: center; no sep bars (mockup has none) */
-.trust-row{justify-content:center !important;gap:8px !important}
 
 /* Footer services: 2-col when capped */
-.footer-col.footer-services{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;align-content:start}
-.footer-col.footer-services h4{grid-column:1/-1}
-.footer-col.footer-services a{display:block}
-@media(max-width:560px){
-  .footer-col.footer-services{grid-template-columns:1fr}
-}
 
 /* Process equal height @390; single accent on numerals */
 @media(max-width:560px){
@@ -198,10 +182,6 @@
 @media(min-width:1000px){
   body:has(.walmart-hero) .hero-grid,
   .page-hero.walmart-hero .hero-grid{grid-template-columns:1.05fr .95fr;gap:40px 48px;align-items:center}
-  .page-hero.walmart-hero .hero-copy,
-  .walmart-hero .hero-copy{max-width:36em}
-  .page-hero.walmart-hero h1,
-  .walmart-hero h1{max-width:22em}
 }
 
 
@@ -224,27 +204,6 @@
 }
 
 /* 2) Footer services: single column, no wrap; widen services col */
-.footer-top{
-  grid-template-columns:minmax(240px,1.15fr) minmax(220px,1.35fr) minmax(160px,1fr) minmax(140px,.9fr) !important;
-  gap:28px 36px !important;
-}
-.footer-col.footer-services{
-  display:flex !important;
-  flex-direction:column !important;
-  gap:6px !important;
-  grid-template-columns:none !important;
-}
-.footer-services h4{grid-column:auto !important;margin:0 0 8px !important}
-.footer-services a{
-  display:block !important;
-  white-space:nowrap !important;
-  overflow:visible !important;
-  text-overflow:clip !important;
-  line-height:1.35 !important;
-}
-@media (max-width:900px){
-  .footer-top{grid-template-columns:1fr !important}
-}
 
 /* 3) Logo strip @390: 3x2 equal cells; optical size around 24px nominal */
 @media (max-width:720px){
@@ -466,107 +425,20 @@ body:has(.cx-a) #cx-a-sticky .cx-a-sticky-x{
   transition:transform .2s,background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
 .cx-a .btn-primary{background:var(--orange);border-color:var(--orange);color:#fff}
 .cx-a .btn-primary:hover{background:var(--orange-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,107,53,.28)}
-.cx-a .btn-ghost{background:transparent;border-color:rgba(255,255,255,.22);color:#fff;padding:14px 30px}
-.cx-a .btn-ghost:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.06)}
 .cx-a .btn-lg{padding:14px 30px;font-size:15px;min-height:56px;height:56px}
 .cx-a .btn-outline-white{background:transparent;border:2px solid rgba(255,255,255,.35);color:#fff;
   padding:14px 30px;font-size:15px;font-weight:700;border-radius:10px;font-family:var(--font-head);
   min-height:56px;height:56px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
 
 /* Hero A: dark glow + live ops widget */
-.hero-a{position:relative;overflow:hidden;padding:132px 0 80px}
-.hero-a::before{content:"";position:absolute;inset:-20% -10% auto;height:70%;
-  background:radial-gradient(ellipse at 30% 20%,rgba(26,86,219,.35),transparent 55%),
-    radial-gradient(ellipse at 80% 10%,rgba(255,107,53,.18),transparent 45%);
-  pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px 48px;align-items:start;position:relative}
-.cx-a-hero-visual{min-width:0;width:100%}
-.cx-a-hero-visual .cx-a-ops{width:100%;min-width:360px}
-.cx-a-ops-name{white-space:nowrap}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;
   letter-spacing:.06em;text-transform:uppercase;color:#FFC220;margin-bottom:18px;
   padding:6px 12px;border-radius:999px;border:1px solid rgba(255,194,32,.25);background:rgba(255,194,32,.06)}
-.hero-a h1{font-family:var(--font-head);font-weight:800;font-size:clamp(26px,2.9vw,32px);line-height:1.15;letter-spacing:-0.02em;color:#fff;max-width:100%;margin:0 0 16px}
-.hero-a h1 span,.hero-a h1 .h-punct{color:#fff !important;-webkit-text-fill-color:#fff !important;}
-.hero-lead{font-size:16.5px;line-height:1.65;color:rgba(255,255,255,.62);max-width:46ch;margin:0 0 26px}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:36px}
-.trust-row{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:0;max-width:100%;margin-top:0}
-.trust-pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);font-size:12px;color:rgba(255,255,255,.88);white-space:nowrap;overflow:visible;flex:0 0 auto;text-align:center;margin:0}
-.trust-row{flex-wrap:nowrap}
-@media (max-width:720px){.trust-row{flex-wrap:wrap}}
 /* rev4c: desktop full labels; <=720 short labels @12px, 2+1 wrap  -  after base .trust-row */
-.trust-pill .pill-short{display:none}
-.trust-pill .pill-full{display:inline}
-@media(max-width:720px){
-  .trust-pill .pill-full{display:none}
-  .trust-pill .pill-short{display:inline}
-  .trust-row{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:flex-start;
-    align-items:center;
-    gap:8px;
-    max-width:none;
-  }
-    .trust-pill{
-    font-size:12px;
-    padding:6px 10px;
-    gap:6px;
-    white-space:nowrap;
-    overflow:visible;
-    width:max-content;
-    max-width:none;
-    margin:0 !important;
-  }
-  .trust-pill svg{width:14px;height:14px;flex-shrink:0}
-}
 
 
 /* Dark week widget (distinct from B light board) */
-.cx-a-ops{border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;
-  background:linear-gradient(160deg,rgba(22,34,53,.98),rgba(13,27,42,.99));
-  box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 24px rgba(26,86,219,.10)}
-.cx-a-ops-chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;
-  border-bottom:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.25)}
-.cx-a-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18)}
-.cx-a-dot:nth-child(1){background:#F87171}.cx-a-dot:nth-child(2){background:#FBBF24}.cx-a-dot:nth-child(3){background:#34D399}
-.cx-a-ops-title{margin-left:8px;font-size:12px;font-weight:600;color:#E2E8F0;
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.cx-a-ops-grid{display:grid;grid-template-columns:1.15fr 1fr}
-.cx-a-ops-list{padding:6px 0}
-.cx-a-ops-row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;grid-template-rows:auto auto;
-  column-gap:12px;row-gap:3px;align-items:center;padding:11px 16px;
-  border-bottom:1px solid rgba(255,255,255,.06)}
-.cx-a-ops-row:last-child{border-bottom:0}
-.cx-a-check{width:14px;height:14px;border-radius:4px;border:1.5px solid rgba(255,255,255,.25);background:transparent}
-.cx-a-check.is-on{background:#10B981;border-color:#10B981}
-.cx-a-check.is-half{background:rgba(59,130,246,.25);border-color:#3B82F6}
-.cx-a-ops-name{font-size:14px;font-weight:600;color:#fff;line-height:1.25;min-width:0}
-.cx-a-status{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;
-  border:1px solid transparent}
-.cx-a-status.is-ready{background:rgba(16,185,129,.15);color:#6EE7B7;border-color:rgba(16,185,129,.3)}
-.cx-a-status.is-progress{background:rgba(59,130,246,.15);color:#93C5FD;border-color:rgba(59,130,246,.3)}
-.cx-a-status.is-queued{background:rgba(255,255,255,.08);color:#E2E8F0;border-color:rgba(255,255,255,.2)}
-.cx-a-ops-desc{grid-column:2/4;margin:0;font-size:12px;color:#D1D9E6;line-height:1.4}
-.page-hero .cx-a-ops-desc{margin:0}
-.cx-a-ops-side{border-left:1px solid rgba(255,255,255,.08);padding:16px;background:rgba(0,0,0,.28)}
-.cx-a-ops-side h3{font-family:var(--font-head);font-size:11px;font-weight:700;letter-spacing:.06em;
-  text-transform:uppercase;color:rgba(255,255,255,.85);margin:0 0 12px}
-.cx-a-cadence{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.cx-a-cadence li{display:grid;grid-template-columns:36px 1fr;gap:8px;font-size:13px;line-height:1.4;color:#F1F5F9}
-.cx-a-cadence strong{font-size:11px;font-weight:800;color:#FFC220}
 /* cadence mobile fix */
-@media (max-width:720px){
-  .cx-a-cadence li{grid-template-columns:40px 1fr;gap:10px;font-size:13px;line-height:1.4;}
-  .cx-a-ops-side{min-height:0}
-}
-
-.cx-a-ops-note{text-align:center;font-size:11px;color:#CBD5E1;margin:10px 0 0}
-.cx-a-live-status{display:flex;align-items:center;gap:10px;padding:12px 16px;
-  border-bottom:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.22)}
-.cx-a-live-status .cx-a-check{flex-shrink:0}
-.cx-a-live-status-text{font-size:13px;line-height:1.4;color:#E2E8F0;min-width:0}
-.cx-a-live-status-text strong{color:#fff;font-weight:700}
 
 /* Proof band: light surface for contrast rhythm */
 .cx-a-proof{padding:72px 0 64px;background:#F4F6FA;border-top:1px solid #D8DEE8;border-bottom:1px solid #D8DEE8}
@@ -601,11 +473,7 @@ body:has(.cx-a) #cx-a-sticky .cx-a-sticky-x{
 .cx-a-stat-value{font-family:var(--font-head);font-weight:800;font-size:clamp(36px,5vw,52px);letter-spacing:0;color:#0D1B2A;line-height:1}
 .cx-a-stat-value.up{color:var(--orange,#FF6B35)}
 .cx-a-stat-label{margin-top:10px;font-size:14px;font-weight:600;color:#4B5563}
-.cx-a .cx-a-stat-inset{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:14px;row-gap:10px;margin-top:24px;
-  text-decoration:none;background:#F8FAFC;border:1px solid #E5E7EB;border-radius:14px;padding:12px}
 .cx-a .cx-a-stat-source{grid-column:1/-1;margin:0;font-size:13px;line-height:1.4;color:#6B7280}
-.cx-a-stat-inset img{max-height:88px;width:auto;max-width:100%;border-radius:8px;background:#fff}
-.cx-a-stat-inset-cap{font-size:12px;font-weight:600;color:#6B7280;white-space:nowrap}
 
 /* Sections: more vertical air + clear dividers */
 .cx-a .sec{padding:104px 0;border-top:1px solid rgba(255,255,255,.1)}
@@ -636,7 +504,7 @@ body:has(.cx-a) #cx-a-sticky .cx-a-sticky-x{
 .svc-list li:last-child{border-bottom:0}
 .svc-list .n{font-family:var(--font-head);font-weight:800;font-size:13px;color:var(--orange);min-width:28px;padding-top:2px}
 .svc-item{min-width:0;display:flex;flex-direction:column;gap:4px}
-.svc-title{font-weight:700;color:#fff;font-size:16px;line-height:1.35}.cx-a-cadence-label{font-family:var(--font-head);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin:0 0 10px;}.svc-dek{font-family:var(--font-head);font-size:clamp(22px,2.5vw,28px);font-weight:800;color:#fff;margin:0 0 12px;letter-spacing:0;}h3.svc-title{font-family:inherit;font-weight:700;color:#fff;font-size:16px;line-height:1.35;margin:0;}
+.svc-title{font-weight:700;color:#fff;font-size:16px;line-height:1.35}.svc-dek{font-family:var(--font-head);font-size:clamp(22px,2.5vw,28px);font-weight:800;color:#fff;margin:0 0 12px;letter-spacing:0;}h3.svc-title{font-family:inherit;font-weight:700;color:#fff;font-size:16px;line-height:1.35;margin:0;}
 .svc-body{font-size:16px;line-height:1.65;color:rgba(255,255,255,.72)}
 .svc-list a{color:#93C5FD;font-weight:600}
 
@@ -691,26 +559,14 @@ body:has(.cx-a) .footer-top{gap:32px;padding-bottom:32px;align-items:start}
 .cx-a-cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 
 @media(max-width:960px){
-  .hero-grid,.faq-layout,.svc-feature{grid-template-columns:1fr;gap:32px}
+  .faq-layout,.svc-feature{grid-template-columns:1fr;gap:32px}
   .bento-card,.bento-card.wide{grid-column:span 3}
   .cx-a-proof-claims,.process{grid-template-columns:1fr 1fr}
-  .hero-a{padding:120px 0 72px}
   .cx-a .sec{padding:72px 0}
 }
 @media(max-width:720px){
   /* Mobile: stack week board; Cadence as strip */
-  .cx-a-ops-grid{grid-template-columns:1fr}
-  .cx-a-hero-visual .cx-a-ops{min-width:0}
-  .cx-a-ops-name{white-space:normal}
-  .cx-a-ops-side{border-left:none;border-top:1px solid rgba(255,255,255,.08);padding:14px 16px}
-  .cx-a-cadence{flex-direction:row;flex-wrap:nowrap;gap:8px;display:flex}
-  .cx-a-cadence li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;
-    grid-template-columns:none;font-size:11px;line-height:1.35;padding:8px;border-radius:8px;
-    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
-  .cx-a-hero-visual .cx-a-ops{max-height:120vh;overflow:auto}
   .cx-a-stat-pair{grid-template-columns:1fr}
-  .cx-a .cx-a-stat-inset{margin-top:24px;grid-template-columns:1fr;column-gap:0;row-gap:8px}
-  .cx-a-stat-inset-cap{justify-self:start}
   .svc-item{display:flex;flex-direction:column;gap:6px}
   .svc-title{display:block;width:100%}
   .svc-body{display:block;width:100%}
@@ -721,45 +577,12 @@ body:has(.cx-a) .footer-top{gap:32px;padding-bottom:32px;align-items:start}
 @media(max-width:560px){
   .bento-card,.bento-card.wide{grid-column:span 6}
   .cx-a-proof-claims,.process{grid-template-columns:1fr}
-  .hero-a h1{max-width:none}
-  .hero-ctas{flex-direction:column}
-  .cx-a .btn-primary,.cx-a .btn-ghost,.cx-a-cta-actions .btn,.cx-a-cta-actions .btn-outline-white{width:100%;justify-content:center}
+  .cx-a .btn-primary,.cx-a-cta-actions .btn,.cx-a-cta-actions .btn-outline-white{width:100%;justify-content:center}
 }
 
 /* Production: keep Concept A dark even with gold page-hero / walmart-hero hooks for selfcheck */
-.page-hero.walmart-hero.hero-a,
-.page-hero.hero-a{
-  background: #070B14 !important;
-  padding: 140px 0 80px;
-}
-@media (max-width: 768px){
-  .page-hero.walmart-hero.hero-a,
-  .page-hero.hero-a{ padding: 100px 0 56px; }
-}
-.page-hero.hero-a .page-hero-bg{ display:none !important; }
 .cta-section.cx-a-cta{ background: transparent; padding: 0; }
 .cta-section.cx-a-cta .cta-calendly-link{ color: var(--white, #fff); font-weight: 700; text-decoration: underline; text-wrap:pretty; }
-.hero-a .btn-outline-white{
-  background: transparent;
-  color: #fff;
-  border: 1.5px solid rgba(255,255,255,.55);
-}
-.hero-a .btn-outline-white:hover{ background: rgba(255,255,255,.08); color:#fff; }
-.trust-row .trust-badge.trust-pill,
-.trust-row .trust-pill.trust-badge{
-  /* keep selfcheck trust-badge classes; force Concept A pill chrome over shared badge */
-  display:inline-flex !important;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  padding:7px 10px !important;
-  border-radius:999px !important;
-  border:1px solid rgba(255,255,255,.14) !important;
-  background:rgba(255,255,255,.06) !important;
-  font-size:12px !important;
-  color:rgba(255,255,255,.88) !important;
-  box-shadow:none !important;
-}
 
 /* Punctuation ink-gap: no negative tracking on headings */
 .cx-a h1,.cx-a h2,.cx-a h3,.cx-a .faq-q h3{letter-spacing:0 !important;}
@@ -767,7 +590,6 @@ body:has(.cx-a) .footer-top{gap:32px;padding-bottom:32px;align-items:start}
 /* ink-gap for . and , inside headings (all weights) */
 .cx-a h1 .h-punct,.cx-a h2 .h-punct,.cx-a h3 .h-punct,.h-punct{margin-left:-0.07em;}
 .cx-a h1,.cx-a h2{text-wrap:balance}
-.hero-a h1 .h-punct{margin-left:-0.09em;color:#fff;}
 
 
 /* === Design Review r6 (2026-10-30) — page-only === */
@@ -888,130 +710,32 @@ body:has(.cx-a) .footer-top{gap:32px;padding-bottom:32px;align-items:start}
 }
 </script>
 
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
 </head>
 <body>
 <div class="cx-a" data-audit-marketplace="walmart">
-<selltru-header><header class="nav" role="banner">
-  <div class="container">
-    <div class="nav-inner">
-      <a class="nav-logo" href="/" aria-label="SellTru home">
-        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
-  <rect x="1"  y="20" width="7"  height="13" rx="2.5" fill="#FF6B35"/>
-  <rect x="10" y="13" width="7"  height="20" rx="2.5" fill="#1A56DB"/>
-  <rect x="19" y="6"  width="7"  height="27" rx="2.5" fill="white"/>
-  <rect x="28" y="2"  width="5"  height="31" rx="2"   fill="rgba(255,255,255,0.55)"/>
-</svg>
-        <span class="nav-logo-text">SELL<span>TRU</span></span>
-      </a>
-      <nav class="nav-links" role="navigation" aria-label="Main navigation">
-        <a class="nav-link" href="/amazon-marketing">Amazon</a>
-        <a class="nav-link active" href="/walmart-marketing">Walmart</a>
-        <a class="nav-link" href="/blog">Blog</a>
-        <a class="nav-link" href="/about">About</a>
-        <a class="nav-link" href="/about#contact-form">Contact</a>
-      </nav>
-      <a class="nav-cta" href="/about#contact-form" data-modal-trigger="audit">Get Free Audit</a>
-      <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-  <div class="nav-mobile" aria-label="Mobile navigation">
-    <a href="/amazon-marketing">Amazon Marketing</a>
-    <a href="/walmart-marketing">Walmart Marketing</a>
-    <a href="/blog">Blog</a>
-    <a href="/about">About</a>
-    <a href="/about#contact-form" class="nav-cta">Get Your Free Audit &rarr;</a>
-  </div>
+<a class="st-skip" href="#st-content">Skip to content</a>
+<header class="st-head" id="st-top">
+  <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
+  <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
-
-<div class="email-bar" id="email-bar" role="complementary" aria-label="Free checklist offer" hidden>
-  <div class="email-bar-inner">
-    <div class="email-bar-copy">
-      <span class="email-bar-label">Free Download</span>
-      <span class="email-bar-text">Get the Walmart Audit Checklist we use on every account we take over.</span>
-    </div>
-    <form class="email-bar-form" id="email-bar-form" novalidate>
-      <input type="email" name="email" class="email-bar-input" placeholder="Your work email" aria-label="Your work email" required autocomplete="email">
-      <button type="submit" class="email-bar-btn">Send It</button>
-    </form>
-    <button class="email-bar-dismiss" id="email-bar-dismiss" aria-label="Dismiss">&times;</button>
-  </div>
-</div>
-
-<form name="email-capture" data-netlify="true" hidden>
-  <input type="email" name="email">
-  <input type="hidden" name="source">
-</form></selltru-header>
+<div id="st-content" tabindex="-1"></div>
 
 <main>
-  <section class="page-hero walmart-hero hero-a" aria-label="Walmart marketplace partner">
-    <div class="cx-wrap hero-grid">
-      <div>
-        <p class="eyebrow"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="4.5" rx="2.2" ry="3.5" fill="#FFC220"/><ellipse cx="10" cy="4.5" rx="2.2" ry="3.5" fill="#0071DC" transform="rotate(60 10 10) translate(0,-5.5)"/><ellipse cx="10" cy="4.5" rx="2.2" ry="3.5" fill="#FFC220" transform="rotate(120 10 10) translate(0,-5.5)"/><ellipse cx="10" cy="4.5" rx="2.2" ry="3.5" fill="#0071DC" transform="rotate(180 10 10) translate(0,-5.5)"/><ellipse cx="10" cy="4.5" rx="2.2" ry="3.5" fill="#FFC220" transform="rotate(240 10 10) translate(0,-5.5)"/><ellipse cx="10" cy="4.5" rx="2.2" ry="3.5" fill="#0071DC" transform="rotate(300 10 10) translate(0,-5.5)"/></svg> Walmart Marketplace</p>
-        <h1>A Walmart Marketplace Partner That Handles the Item Page and the Ads<span class="h-punct">.</span> <span>Built for Brand Portal Brands<span class="h-punct">.</span></span></h1>
-        <p class="hero-lead">Approval, listings, WFS, and Connect for $1M to $20M brands. Built for the Walmart shopper.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="/about#contact-form" data-modal-trigger="audit">Get a Free Walmart Audit <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          <a class="btn btn-outline-white" href="#whats-included">View All Services</a>
-        </div>
-        <div class="trust-row">
-          <div class="trust-pill trust-badge trust-badge-wmt"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="4.5" rx="2.2" ry="3.5" fill="#FFC220"/><ellipse cx="10" cy="4.5" rx="2.2" ry="3.5" fill="#0071DC" transform="rotate(60 10 10) translate(0,-5.5)"/><ellipse cx="10" cy="4.5" rx="2.2" ry="3.5" fill="#FFC220" transform="rotate(120 10 10) translate(0,-5.5)"/><ellipse cx="10" cy="4.5" rx="2.2" ry="3.5" fill="#0071DC" transform="rotate(180 10 10) translate(0,-5.5)"/><ellipse cx="10" cy="4.5" rx="2.2" ry="3.5" fill="#FFC220" transform="rotate(240 10 10) translate(0,-5.5)"/><ellipse cx="10" cy="4.5" rx="2.2" ry="3.5" fill="#0071DC" transform="rotate(300 10 10) translate(0,-5.5)"/></svg><span class="pill-full"> Walmart Marketplace Partner</span><span class="pill-short"> Walmart Partner</span></div>
-          <div class="trust-pill trust-badge"><span class="pill-full">Upwork Top Rated Plus</span><span class="pill-short">Upwork Top Rated+</span></div>
-          <div class="trust-pill trust-badge"><span class="pill-full">$150M+ sales managed</span><span class="pill-short">$150M+ sales managed</span></div>
-        </div>
-      </div>
-      <div class="cx-a-hero-visual">
-        <figure class="cx-a-ops" aria-label="Weekly Walmart ops board">
-          <div class="cx-a-ops-chrome" aria-hidden="true">
-            <span class="cx-a-dot"></span><span class="cx-a-dot"></span><span class="cx-a-dot"></span>
-            <span class="cx-a-ops-title">Weekly ops · live board</span>
-          </div>
-          <div class="cx-a-live-status" aria-label="This week status">
-            <span class="cx-a-check is-on" aria-hidden="true"></span>
-            <span class="cx-a-live-status-text"><strong>This week:</strong> catalog ready · Connect live · Fri note due</span>
-          </div>
-          <div class="cx-a-ops-grid">
-            <div class="cx-a-ops-list">
-              <div class="cx-a-ops-row">
-                <div class="cx-a-check is-on" aria-hidden="true"></div>
-                <span class="cx-a-ops-name">Catalog readiness</span>
-                <span class="cx-a-status is-ready">Ready</span>
-                <p class="cx-a-ops-desc">Titles, specs, images for the Walmart shopper</p>
-              </div>
-              <div class="cx-a-ops-row">
-                <div class="cx-a-check is-half" aria-hidden="true"></div>
-                <span class="cx-a-ops-name">Brand Highlights</span>
-                <span class="cx-a-status is-progress">In design</span>
-                <p class="cx-a-ops-desc">Phone-first modules in Media Library</p>
-              </div>
-              <div class="cx-a-ops-row">
-                <div class="cx-a-check" aria-hidden="true"></div>
-                <span class="cx-a-ops-name">WFS enrollment</span>
-                <span class="cx-a-status is-queued">On hold</span>
-                <p class="cx-a-ops-desc">Only when it pays for the SKU set</p>
-              </div>
-              <div class="cx-a-ops-row">
-                <div class="cx-a-check is-half" aria-hidden="true"></div>
-                <span class="cx-a-ops-name">Walmart Connect</span>
-                <span class="cx-a-status is-progress">Live</span>
-                <p class="cx-a-ops-desc">Search terms reviewed · note due Fri</p>
-              </div>
-            </div>
-            <aside class="cx-a-ops-side">
-              <p class="cx-a-cadence-label">Cadence</p>
-              <ul class="cx-a-cadence">
-                <li><strong>Mon</strong><span>Item page gaps</span></li>
-                <li><strong>Wed</strong><span>Connect structure</span></li>
-                <li><strong>Fri</strong><span>Weekly note: wins and next moves</span></li>
-              </ul>
-            </aside>
-          </div>
-        </figure>
-        <p class="cx-a-ops-note">Weekly Walmart ops checklist.</p>
-      </div>
+  <section class="st-hero">
+  <div class="st-layout">
+    <div>
+      <span class="st-kicker">Walmart Marketplace agency</span>
+      <h1>Launch on Walmart. <em>Build repeat sales.</em></h1>
+      <p>We help brands through approval, item setup, Walmart Fulfillment Services and Connect advertising with one team accountable for the channel.</p>
+      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="/#audit">Free AI listing audit</a></div>
     </div>
-  </section>
+    <div class="st-panel st-steps"><span class="st-kicker">Our approach</span><strong>Where we start</strong><ol><li>Confirm account readiness</li><li>Publish and validate items</li><li>Launch ads on eligible products</li></ol><a class="st-go" href="/case-studies">See client results →</a></div>
+  </div>
+</section>
 
   <div class="cx-a-proof" aria-label="SellTru proof">
     <div class="cx-wrap">
@@ -1022,11 +746,11 @@ body:has(.cx-a) .footer-top{gap:32px;padding-bottom:32px;align-items:start}
       </div>
       <div class="cx-a-logos" aria-label="Brands SellTru has worked with">
         <img class="logo-door" src="/img/clients/processed/door-daddy.webp" alt="Door Daddy" width="140" height="30" loading="lazy">
-        <img class="logo-avs" src="/img/clients/processed/applied-vision-sports.webp" alt="Applied Vision Sports" width="140" height="30" loading="lazy">
-        <img class="logo-vb" src="/img/clients/processed/veeboards.webp" alt="Veeboards" width="140" height="30" loading="lazy">
+        <img class="logo-avs" src="/img/brand-marks/applied-vision-sports.webp" alt="Applied Vision Sports" width="140" height="30" loading="lazy">
+        <img class="logo-vb" src="/img/brand-marks/veeboards.webp" alt="Veeboards" width="140" height="30" loading="lazy">
         <img class="logo-nds" src="/img/clients/processed/nds-logo.webp" alt="NDS" width="140" height="30" loading="lazy">
         <img class="logo-light" src="/img/clients/processed/light.bio.webp" alt="Light.bio" width="140" height="30" loading="lazy">
-        <img class="logo-mint" src="/img/clients/processed/helmet-logo-750x750.webp" alt="Mint" width="140" height="30" loading="lazy">
+        <img class="logo-mint" src="/img/brand-marks/helmet-logo-750x750.webp" alt="Mint" width="140" height="30" loading="lazy">
       </div>
       <div class="cx-a-stat-card" role="group" aria-label="Walmart Seller Center result">
         <div class="cx-a-stat-pair">
@@ -1149,79 +873,37 @@ body:has(.cx-a) .footer-top{gap:32px;padding-bottom:32px;align-items:start}
         <a href="/about#contact-form" data-modal-trigger="audit">Get a free Walmart audit</a>
       </nav>
       </div>
-      
+
     </div>
   </section>
 </main>
 
-<selltru-footer><footer class="footer" role="contentinfo">
-  <div class="container">
-    <div class="footer-cta-row">
-      <div class="cta-left">
-        <a class="nav-logo" href="/" aria-label="SellTru home">
-          <svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true">
-  <rect x="1"  y="20" width="7"  height="13" rx="2.5" fill="#FF6B35"/>
-  <rect x="10" y="13" width="7"  height="20" rx="2.5" fill="#1A56DB"/>
-  <rect x="19" y="6"  width="7"  height="27" rx="2.5" fill="white"/>
-  <rect x="28" y="2"  width="5"  height="31" rx="2"   fill="rgba(255,255,255,0.55)"/>
-</svg>
-          <span class="nav-logo-text">SELL<span>TRU</span></span>
-        </a>
-        <p class="desc">A marketplace agency for brands selling on Amazon and Walmart, doing $1M to $20M. Fort Lauderdale, FL. Serving brands nationwide.</p>
-      </div>
-      <div class="cta-right">
-        <div class="footer-social" aria-label="Social media">
-          <a href="https://linkedin.com/company/selltru" target="_blank" rel="noopener" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-          <a href="https://www.facebook.com/share/1BY35ZocEW/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-          <a href="https://www.instagram.com/selltru.amazon" target="_blank" rel="noopener" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-        </div>
-        <a class="btn-audit" href="/about#contact-form">Get Free Audit</a>
-      </div>
-    </div>
-    <div class="footer-top">
-      <div class="footer-col">
-        <h4>Services</h4>
-        <a href="/services" class="hub">All services</a>
-        <a href="/amazon-ppc-management">Amazon PPC</a>
-        <a href="/amazon-account-management-services">Account Management</a>
-        <a href="/walmart-marketplace-agency">Walmart Agency</a>
-      </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <a href="/about">About</a>
-        <a href="/marketplace-agency-fort-lauderdale">Fort Lauderdale</a>
-        <a href="/about#contact-form">Contact</a>
-        <a href="/sitemap.xml">Sitemap</a>
-      </div>
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <a href="/marketplace-agency-pricing">Pricing</a>
-        <a href="/blog">Blog</a>
-        <a href="/case-studies">Case Studies</a>
-        <a href="/lead-magnet">Audit Checklist</a>
-        <a href="/questions">FAQ</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <p><a href="tel:+19548692034">(954) 869-2034</a></p>
-        <p><a href="mailto:contact@selltru.com">contact@selltru.com</a></p>
-        <p>333 Las Olas Way<br><span class="addr-city">Fort Lauderdale, FL&nbsp;33301</span></p>
-      </div>
-    </div>
-    <a class="btn-audit mobile-cta" href="/about#contact-form">Get Free Audit</a>
-    <div class="footer-bottom">
-      <div class="footer-bottom-left">
-        <p class="copy">&copy; 2026 SellTru</p>
-        <p class="amz-tm">Amazon, Amazon Ads, and all related logos are trademarks of Amazon.com, Inc., or its affiliates.</p>
-      </div>
-      <p class="partner-line">Amazon Ads Partner Network member</p>
-    </div>
+<footer class="st-foot">
+  <div class="st-grid">
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><h3>Services</h3>
+      <a href="/amazon-marketing">Amazon management</a>
+      <a href="/amazon-ppc-management">Amazon PPC</a>
+      <a href="/walmart-marketing">Walmart management</a>
+      <a href="/walmart-connect-ads-agency">Walmart Connect</a>
+      <a href="/services">All services</a></div>
+    <div><h3>Resources</h3>
+      <a href="/#audit">Free AI listing audit</a>
+      <a href="/amazon-tacos-calculator">Amazon TACoS calculator</a>
+      <a href="/walmart-connect-calculator">Walmart budget calculator</a>
+      <a href="/case-studies">Case studies</a>
+      <a href="/blog">Field guides</a>
+      <a href="/questions">FAQs</a></div>
+    <div><h3>Get in touch</h3>
+      <a href="/about#contact-form">Contact our team</a>
+      <a href="mailto:contact@selltru.com">contact@selltru.com</a>
+      <a href="tel:+19548692034">(954) 869-2034</a>
+      <a href="https://linkedin.com/company/selltru">LinkedIn</a>
+      <a href="https://www.instagram.com/selltru.amazon/">Instagram</a></div>
   </div>
+  <div class="st-bottom"><span>© 2026 SellTru</span><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About us</a><a href="/">Home</a></div>
+  <small>Amazon, Amazon Ads, and all related logos are trademarks of Amazon.com, Inc., or its affiliates.</small>
 </footer>
-
-
-
-</selltru-footer>
 </div>
 
 <div id="cx-a-sticky" role="complementary" aria-label="Free audit offer">
@@ -1237,17 +919,6 @@ body:has(.cx-a) .footer-top{gap:32px;padding-bottom:32px;align-items:start}
 
 <script src="js/lead-tracking.js" defer></script>
 <script src="js/main.js" defer></script>
-
-<script>
-document.querySelectorAll('.cx-a .faq-q').forEach(function(q){
-  q.addEventListener('click', function(){
-    var item = q.closest('.faq-item');
-    var open = item.classList.contains('open');
-    item.parentElement.querySelectorAll('.faq-item.open').forEach(function(i){ i.classList.remove('open'); });
-    if (!open) item.classList.add('open');
-  });
-});
-</script>
 
 <script>
 (function () {

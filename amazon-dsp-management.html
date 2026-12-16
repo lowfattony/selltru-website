@@ -10,6 +10,7 @@
     'requestIdleCallback' in window ? requestIdleCallback(_loadGA,{timeout:4000}) : setTimeout(_loadGA,4000);
   </script>
   <meta charset="UTF-8">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/peptide/inter-tight-normal-400800.woff2">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Amazon DSP Management for Brands Over $1M | SellTru</title>
@@ -21,10 +22,6 @@
   <meta property="og:image" content="https://selltru.com/img/og-image.png">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://selltru.com/amazon-dsp-management">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
   <link rel="stylesheet" href="css/style.css">
 
   <script type="application/ld+json">
@@ -165,33 +162,8 @@
     .dsp-faq-a { display: none; padding: 0 24px 20px; font-size: 15px; color: var(--text-light); line-height: 1.7; }
     .dsp-faq-item.open .dsp-faq-a { display: block; }
 
-    /* Audit Modal */
-    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px;opacity:0;transition:opacity .25s ease;}
-    .modal-overlay.modal-active{opacity:1;}
-    .modal-overlay[hidden]{display:none!important;}
-    .modal-box{background:#fff;border-radius:20px;padding:36px 40px;width:100%;max-width:480px;position:relative;transform:translateY(24px);transition:transform .25s ease;box-shadow:0 24px 80px rgba(0,0,0,.18);}
-    .modal-overlay.modal-active .modal-box{transform:translateY(0);}
-    .modal-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:22px;color:#94a3b8;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px;}
-    .modal-close:hover{color:#0D1B2A;background:rgba(0,0,0,.06);}
-    .modal-header{margin-bottom:28px;padding-right:28px;}
-    .modal-header h2{font-family:var(--font-head);font-size:22px;font-weight:800;color:#0D1B2A;margin-bottom:6px;}
-    .modal-header p{font-size:14px;color:#64748b;margin:0;}
-    .modal-success .calendly-inline-widget{min-width:280px;height:700px;margin-top:14px;border-radius:8px;overflow:hidden;}
-    .modal-box-calendly{max-width:700px!important;}
-    .modal-progress-bar{height:4px;background:#E2E8F0;border-radius:2px;margin-bottom:6px;overflow:hidden;}
-    .modal-progress{height:100%;background:linear-gradient(90deg,#1A56DB,#FF6B35);border-radius:2px;transition:width .4s ease;}
-    .modal-step-label{font-size:12px;font-weight:600;color:#94A3B8;margin-bottom:20px;text-transform:uppercase;letter-spacing:.04em;}
-    .modal-step{display:none;} .modal-step.active{display:block;}
-    .modal-field{margin-bottom:12px;}
-    .modal-field label{display:block;font-size:12px;font-weight:600;color:#334155;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px;}
-    .modal-field input,.modal-field select{width:100%;padding:10px 14px;border:1.5px solid #E2E8F0;border-radius:10px;font-size:14px;color:#1E293B;font-family:"Inter",-apple-system,sans-serif;background:#fff;transition:border-color .15s;}
-    .modal-field input:focus,.modal-field select:focus{outline:none;border-color:#1A56DB;}
-    .modal-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
-    .modal-submit{width:100%;margin-top:8px;padding:14px;background:#FF6B35;color:#fff;font-family:"Plus Jakarta Sans",-apple-system,sans-serif;font-size:16px;font-weight:700;border:none;border-radius:12px;cursor:pointer;transition:background .2s;}
-    .modal-submit:hover{background:#E55A28;} .modal-submit:disabled{opacity:.6;cursor:not-allowed;}
     @media(max-width:768px){ .ad-type-grid{grid-template-columns:1fr;} .diff-grid{grid-template-columns:1fr;} }
     @media(max-width:640px){ .stats-grid{grid-template-columns:1fr!important;} .stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.15);} .stat-item:last-child{border-bottom:none;} }
-    @media(max-width:520px){ .modal-row{grid-template-columns:1fr;} }
   </style>
   <script src="/js/components.js" defer></script>
   <!-- OpenAI Ads Pixel -->
@@ -199,87 +171,34 @@
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
     oaiq("init", { pixelId: "UeyzoKe3VtFvfSMqVPUoaN" });
   </script>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
 </head>
 <body>
 
-  <selltru-header><header class="nav" role="banner">
-  <div class="container">
-    <div class="nav-inner">
-      <a class="nav-logo" href="/" aria-label="SellTru home">
-        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
-  <rect x="1"  y="20" width="7"  height="13" rx="2.5" fill="#FF6B35"/>
-  <rect x="10" y="13" width="7"  height="20" rx="2.5" fill="#1A56DB"/>
-  <rect x="19" y="6"  width="7"  height="27" rx="2.5" fill="white"/>
-  <rect x="28" y="2"  width="5"  height="31" rx="2"   fill="rgba(255,255,255,0.55)"/>
-</svg>
-        <span class="nav-logo-text">SELL<span>TRU</span></span>
-      </a>
-      <nav class="nav-links" role="navigation" aria-label="Main navigation">
-        <a class="nav-link" href="/amazon-marketing">Amazon</a>
-        <a class="nav-link" href="/walmart-marketing">Walmart</a>
-        <a class="nav-link" href="/blog">Blog</a>
-        <a class="nav-link" href="/about">About</a>
-        <a class="nav-link" href="/about#contact-form">Contact</a>
-      </nav>
-      <a class="nav-cta" href="/about#contact-form" data-modal-trigger="audit">Get Free Audit</a>
-      <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-  <div class="nav-mobile" aria-label="Mobile navigation">
-    <a href="/amazon-marketing">Amazon Marketing</a>
-    <a href="/walmart-marketing">Walmart Marketing</a>
-    <a href="/blog">Blog</a>
-    <a href="/about">About</a>
-    <a href="/about#contact-form" class="nav-cta">Get Your Free Audit &rarr;</a>
-  </div>
+  <a class="st-skip" href="#st-content">Skip to content</a>
+<header class="st-head" id="st-top">
+  <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
+  <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
-
-<div class="email-bar" id="email-bar" role="complementary" aria-label="Free checklist offer" hidden>
-  <div class="email-bar-inner">
-    <div class="email-bar-copy">
-      <span class="email-bar-label">Free Download</span>
-      <span class="email-bar-text">Get the Amazon Audit Checklist we use on every account we take over.</span>
-    </div>
-    <form class="email-bar-form" id="email-bar-form" novalidate>
-      <input type="email" name="email" class="email-bar-input" placeholder="Your work email" aria-label="Your work email" required autocomplete="email">
-      <button type="submit" class="email-bar-btn">Send It</button>
-    </form>
-    <button class="email-bar-dismiss" id="email-bar-dismiss" aria-label="Dismiss">&times;</button>
-  </div>
-</div>
-
-<form name="email-capture" data-netlify="true" hidden>
-  <input type="email" name="email">
-  <input type="hidden" name="source">
-</form></selltru-header>
+<div id="st-content" tabindex="-1"></div>
 
   <main>
 
     <!-- HERO -->
-    <section class="page-hero dsp-hero" aria-label="Amazon DSP management">
-      <div class="page-hero-bg" aria-hidden="true"></div>
-      <div class="container">
-        <div class="page-hero-inner">
-          <p class="section-tag light" style="margin-bottom:14px;">Amazon DSP Advertising</p>
-          <h1>Amazon DSP Is the Most Underused Ad Format for Brands Already Running PPC. <span>We Run It.</span></h1>
-          <p>SellTru manages Amazon DSP for brands doing $1M+ on Amazon. Retargeting, full-funnel display, and video campaigns built on Amazon's first-party audience data — the layer that extends growth beyond search once your PPC foundation is profitable.</p>
-          <div style="display:flex; gap:14px; flex-wrap:wrap;">
-            <a class="btn btn-primary" href="/about#contact-form" data-modal-trigger="audit">Get a Free Amazon Audit</a>
-            <a class="btn btn-outline-white" href="#dsp-types">See What We Manage</a>
-          </div>
-          <div style="margin-top:36px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-            <span style="font-size:13px;color:rgba(255,255,255,0.55);">Built for brands doing</span>
-            <span style="font-size:13px;color:rgba(255,255,255,0.85);font-weight:600;">$1M+ on Amazon</span>
-            <span style="color:rgba(255,255,255,0.25);">•</span>
-            <span style="font-size:13px;color:rgba(255,255,255,0.85);font-weight:600;">DSP + PPC under one roof</span>
-            <span style="color:rgba(255,255,255,0.25);">•</span>
-            <span style="font-size:13px;color:rgba(255,255,255,0.85);font-weight:600;">Free audit, no obligation</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section class="st-hero">
+  <div class="st-layout">
+    <div>
+      <span class="st-kicker">Amazon DSP management</span>
+      <h1>Reach shoppers <em>beyond search.</em></h1>
+      <p>We plan prospecting and remarketing separately so you can see where Amazon DSP adds customers and where it repeats existing demand.</p>
+      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="/#audit">Free AI listing audit</a></div>
+    </div>
+    <div class="st-panel st-steps"><span class="st-kicker">Our approach</span><strong>Where we start</strong><ol><li>Define audiences and exclusions</li><li>Check frequency and reach</li><li>Measure new-to-brand orders</li></ol><a class="st-go" href="/case-studies">See client results →</a></div>
+  </div>
+</section>
 
     <!-- STATS BAND -->
     <section class="stats-band dsp-band" aria-label="Amazon DSP results">
@@ -516,150 +435,34 @@
       </div>
     </section>
 
-    <!-- AUDIT MODAL -->
-    <div id="audit-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-      <div class="modal-box">
-        <button class="modal-close" aria-label="Close modal" id="modal-close-btn">&times;</button>
-        <div class="modal-header" id="modal-header">
-          <h2 id="modal-title">Get Your Free Amazon Audit</h2>
-          <p>Takes 2 minutes. We'll show you exactly where your ad spend is leaking.</p>
-        </div>
-        <div class="modal-progress-bar" id="modal-prog-bar"><div class="modal-progress" id="modal-progress" style="width:50%"></div></div>
-        <p class="modal-step-label" id="modal-step-label">Step 1 of 2 &mdash; Your Info</p>
-        <form id="modal-audit-form" novalidate>
-          <div id="modal-step-1" class="modal-step active">
-            <div class="modal-field"><label for="m-fname">First Name *</label><input type="text" id="m-fname" name="first-name" placeholder="Jane"></div>
-            <div class="modal-field"><label for="m-email">Work Email *</label><input type="email" id="m-email" name="email" placeholder="jane@brand.com"></div>
-            <button type="button" id="modal-next-btn" class="modal-submit">Next &mdash; About Your Brand &rarr;</button>
-          </div>
-          <div id="modal-step-2" class="modal-step">
-            <div class="modal-field"><label for="m-phone">Phone <span style="opacity:.65;font-weight:400;text-transform:none">(optional)</span></label><input type="tel" id="m-phone" name="phone" placeholder="(555) 000-0000"></div>
-            <div class="modal-field"><label for="m-company">Company / Brand Name *</label><input type="text" id="m-company" name="company" placeholder="Your Brand LLC"></div>
-            <div class="modal-field">
-              <label for="m-marketplace">Which marketplace(s)? *</label>
-              <select id="m-marketplace" name="marketplace">
-                <option value="" disabled selected>Select marketplace...</option>
-                <option value="amazon">Amazon only</option>
-                <option value="walmart">Walmart.com only</option>
-                <option value="both">Both Amazon &amp; Walmart.com</option>
-              </select>
-            </div>
-            <div class="modal-row">
-              <div class="modal-field">
-                <label for="m-revenue">Annual revenue *</label>
-                <select id="m-revenue" name="revenue">
-                  <option value="" disabled selected>Select range...</option>
-                  <option value="pre-launch">Pre-launch</option>
-                  <option value="under-250k">Under $250K</option>
-                  <option value="250k-1m">$250K &ndash; $1M</option>
-                  <option value="1m-5m">$1M &ndash; $5M</option>
-                  <option value="5m-20m">$5M &ndash; $20M</option>
-                  <option value="over-20m">Over $20M</option>
-                </select>
-              </div>
-              <div class="modal-field">
-                <label for="m-adspend">Monthly ad spend <span style="opacity:.65;font-weight:400;text-transform:none">(optional)</span></label>
-                <select id="m-adspend" name="adspend">
-                  <option value="" disabled selected>Select range...</option>
-                  <option value="none">Not running ads</option>
-                  <option value="under-2k">Under $2K/mo</option>
-                  <option value="2k-10k">$2K &ndash; $10K/mo</option>
-                  <option value="10k-50k">$10K &ndash; $50K/mo</option>
-                  <option value="50k-plus">$50K+/mo</option>
-                </select>
-              </div>
-            </div>
-            <button type="submit" id="modal-submit-btn" class="modal-submit">Send My Audit Request &rarr;</button>
-          </div>
-        </form>
-        <div class="modal-success" id="modal-success" style="display:none;text-align:center;padding:20px 0">
-          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#0D1B2A;margin-bottom:8px">Application received.</h3>
-          <p style="color:#64748B;font-size:14px;line-height:1.6">Book a call now while you're here &mdash; no waiting, no back-and-forth.</p>
-          <div class="calendly-inline-widget" data-url="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1" style="min-width:280px;height:700px;margin-top:14px;border-radius:8px;overflow:hidden;"></div>
-        </div>
-      </div>
-    </div>
+    </main>
 
-  </main>
-
-  <selltru-footer><footer class="footer" role="contentinfo">
-  <div class="container">
-    <div class="footer-cta-row">
-      <div class="cta-left">
-        <a class="nav-logo" href="/" aria-label="SellTru home">
-          <svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true">
-  <rect x="1"  y="20" width="7"  height="13" rx="2.5" fill="#FF6B35"/>
-  <rect x="10" y="13" width="7"  height="20" rx="2.5" fill="#1A56DB"/>
-  <rect x="19" y="6"  width="7"  height="27" rx="2.5" fill="white"/>
-  <rect x="28" y="2"  width="5"  height="31" rx="2"   fill="rgba(255,255,255,0.55)"/>
-</svg>
-          <span class="nav-logo-text">SELL<span>TRU</span></span>
-        </a>
-        <p class="desc">A marketplace agency for brands selling on Amazon and Walmart, doing $1M to $20M. Fort Lauderdale, FL. Serving brands nationwide.</p>
-      </div>
-      <div class="cta-right">
-        <div class="footer-social" aria-label="Social media">
-          <a href="https://linkedin.com/company/selltru" target="_blank" rel="noopener" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-          <a href="https://www.facebook.com/share/1BY35ZocEW/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-          <a href="https://www.instagram.com/selltru.amazon" target="_blank" rel="noopener" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-        </div>
-        <a class="btn-audit" href="/about#contact-form">Get Free Audit</a>
-      </div>
-    </div>
-    <div class="footer-top">
-      <div class="footer-col">
-        <h4>Services</h4>
-        <a href="/services" class="hub">All services</a>
-        <a href="/amazon-ppc-management">Amazon PPC</a>
-        <a href="/amazon-account-management-services">Account Management</a>
-        <a href="/walmart-marketplace-agency">Walmart Agency</a>
-      </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <a href="/about">About</a>
-        <a href="/marketplace-agency-fort-lauderdale">Fort Lauderdale</a>
-        <a href="/about#contact-form">Contact</a>
-        <a href="/sitemap.xml">Sitemap</a>
-      </div>
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <a href="/marketplace-agency-pricing">Pricing</a>
-        <a href="/blog">Blog</a>
-        <a href="/case-studies">Case Studies</a>
-        <a href="/lead-magnet">Audit Checklist</a>
-        <a href="/questions">FAQ</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <p><a href="tel:+19548692034">(954) 869-2034</a></p>
-        <p><a href="mailto:contact@selltru.com">contact@selltru.com</a></p>
-        <p>333 Las Olas Way<br><span class="addr-city">Fort Lauderdale, FL&nbsp;33301</span></p>
-      </div>
-    </div>
-    <a class="btn-audit mobile-cta" href="/about#contact-form">Get Free Audit</a>
-    <div class="footer-bottom">
-      <div class="footer-bottom-left">
-        <p class="copy">&copy; 2026 SellTru</p>
-        <p class="amz-tm">Amazon, Amazon Ads, and all related logos are trademarks of Amazon.com, Inc., or its affiliates.</p>
-      </div>
-      <p class="partner-line">Amazon Ads Partner Network member</p>
-    </div>
+  <footer class="st-foot">
+  <div class="st-grid">
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><h3>Services</h3>
+      <a href="/amazon-marketing">Amazon management</a>
+      <a href="/amazon-ppc-management">Amazon PPC</a>
+      <a href="/walmart-marketing">Walmart management</a>
+      <a href="/walmart-connect-ads-agency">Walmart Connect</a>
+      <a href="/services">All services</a></div>
+    <div><h3>Resources</h3>
+      <a href="/#audit">Free AI listing audit</a>
+      <a href="/amazon-tacos-calculator">Amazon TACoS calculator</a>
+      <a href="/walmart-connect-calculator">Walmart budget calculator</a>
+      <a href="/case-studies">Case studies</a>
+      <a href="/blog">Field guides</a>
+      <a href="/questions">FAQs</a></div>
+    <div><h3>Get in touch</h3>
+      <a href="/about#contact-form">Contact our team</a>
+      <a href="mailto:contact@selltru.com">contact@selltru.com</a>
+      <a href="tel:+19548692034">(954) 869-2034</a>
+      <a href="https://linkedin.com/company/selltru">LinkedIn</a>
+      <a href="https://www.instagram.com/selltru.amazon/">Instagram</a></div>
   </div>
+  <div class="st-bottom"><span>© 2026 SellTru</span><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About us</a><a href="/">Home</a></div>
+  <small>Amazon, Amazon Ads, and all related logos are trademarks of Amazon.com, Inc., or its affiliates.</small>
 </footer>
-
-<div class="sticky-audit-strip" id="sticky-strip" role="complementary" aria-label="Free audit offer">
-  <div class="sticky-strip-text">
-    <div class="sticky-strip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-    <div class="sticky-strip-copy">
-      <div class="sticky-strip-headline">Free Amazon Audit</div>
-      <div class="sticky-strip-sub">We'll find what's costing you. No obligation.</div>
-    </div>
-  </div>
-  <div class="sticky-strip-actions">
-    <a class="sticky-strip-cta" href="/about#contact-form" data-modal-trigger="audit">Get the Free Audit</a>
-    <button class="sticky-strip-dismiss" id="strip-dismiss" aria-label="Dismiss">&times;</button>
-  </div>
-</div></selltru-footer>
 
   <script>
     document.querySelectorAll('.dsp-faq-q').forEach(function(btn){
@@ -672,29 +475,7 @@
     });
   </script>
 
-  <script>
-    (function() {
-      var overlay = document.getElementById('audit-modal');
-      var form    = document.getElementById('modal-audit-form');
-      if (!overlay) return;
-      if (form) form.dataset.hubspotBound = '1';
-      function openModal(e) {
-        if (e) e.preventDefault();
-        var step1=document.getElementById('modal-step-1'),step2=document.getElementById('modal-step-2'),success=document.getElementById('modal-success'),header=document.getElementById('modal-header'),progBar=document.getElementById('modal-prog-bar'),stepLabel=document.getElementById('modal-step-label'),prog=document.getElementById('modal-progress'),mb=overlay.querySelector('.modal-box');
-        if(step1)step1.classList.add('active');if(step2)step2.classList.remove('active');if(success)success.style.display='none';if(form){form.style.display='';form.reset();}if(header)header.style.display='';if(progBar)progBar.style.display='';if(stepLabel){stepLabel.style.display='';stepLabel.textContent='Step 1 of 2 — Your Info';}if(prog)prog.style.width='50%';if(mb)mb.classList.remove('modal-box-calendly');
-        overlay.querySelectorAll('.modal-field input,.modal-field select').forEach(function(el){el.style.borderColor='';});
-        overlay.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){overlay.classList.add('modal-active');});});document.body.style.overflow='hidden';
-      }
-      function closeModal(){overlay.classList.remove('modal-active');document.body.style.overflow='';setTimeout(function(){overlay.hidden=true;},260);}
-      document.addEventListener('click',function(e){if(e.target.closest('[data-modal-trigger="audit"]'))openModal(e);});
-      document.getElementById('modal-close-btn').addEventListener('click',closeModal);
-      overlay.addEventListener('click',function(e){if(e.target===overlay)closeModal();});
-      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)closeModal();});
-      var nextBtn=document.getElementById('modal-next-btn');
-      if(nextBtn){nextBtn.addEventListener('click',function(){var fname=document.getElementById('m-fname'),email=document.getElementById('m-email'),valid=true;fname.style.borderColor='';email.style.borderColor='';if(!fname.value.trim()){fname.style.borderColor='#EF4444';fname.focus();valid=false;}var emailVal=email.value.trim();if(!emailVal||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)){email.style.borderColor='#EF4444';if(valid)email.focus();valid=false;}if(!valid)return;fetch('https://formspree.io/f/xlgakqbq',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({'first-name':fname.value.trim(),email:emailVal,submission_type:'partial',lead_stage:'partial'})});document.getElementById('modal-step-1').classList.remove('active');document.getElementById('modal-step-2').classList.add('active');document.getElementById('modal-progress').style.width='80%';document.getElementById('modal-step-label').textContent='Step 2 of 2 — Your Business';});}
-      if(form){form.addEventListener('submit',function(e){e.preventDefault();var company=document.getElementById('m-company'),marketplace=document.getElementById('m-marketplace'),revenue=document.getElementById('m-revenue'),adspend=document.getElementById('m-adspend'),valid=true;[company,marketplace,revenue,adspend].forEach(function(el){el.style.borderColor='';});if(!company.value.trim()){company.style.borderColor='#EF4444';if(valid)company.focus();valid=false;}if(!marketplace.value){marketplace.style.borderColor='#EF4444';if(valid)marketplace.focus();valid=false;}if(!revenue.value){revenue.style.borderColor='#EF4444';if(valid)revenue.focus();valid=false;}if(!valid)return;var btn=document.getElementById('modal-submit-btn');if(btn){btn.disabled=true;btn.textContent='Sending…';}var fname=document.getElementById('m-fname'),emailEl=document.getElementById('m-email'),phone=document.getElementById('m-phone'),data={'first-name':fname?fname.value.trim():'',email:emailEl?emailEl.value.trim():'',company:company.value.trim(),marketplace:marketplace.value,revenue:revenue.value,adspend:adspend.value};if(phone&&phone.value.trim())data.phone=phone.value.trim();fetch('https://formspree.io/f/xlgakqbq',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)}).then(function(r){if(r.ok){window.gtag&&gtag('event','generate_lead',{event_category:'conversion',event_label:'modal_audit_form'});window.oaiq&&oaiq('measure','registration_completed',{type:'customer_action'});form.style.display='none';var hdr=document.getElementById('modal-header'),pb=document.getElementById('modal-prog-bar'),sl=document.getElementById('modal-step-label');if(hdr)hdr.style.display='none';if(pb)pb.style.display='none';if(sl)sl.style.display='none';var s=document.getElementById('modal-success');if(s){s.style.display='block';var mb=overlay.querySelector('.modal-box');if(mb)mb.classList.add('modal-box-calendly');window.selltruLoadCalendly(function(){if(window.Calendly&&window.Calendly.initInlineWidget){var calEl=s.querySelector('.calendly-inline-widget');if(calEl)Calendly.initInlineWidget({url:calEl.dataset.url,parentElement:calEl});}});}}else{if(btn){btn.disabled=false;btn.textContent='Send My Audit Request →';}alert('Something went wrong. Please email us at contact@selltru.com.');}}).catch(function(){if(btn){btn.disabled=false;btn.textContent='Send My Audit Request →';}alert('Something went wrong. Please email us at contact@selltru.com.');});});}
-    })();
-  </script>
+
   <script src="/js/main.js" defer></script>
 </body>
 </html>

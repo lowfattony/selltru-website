@@ -23,17 +23,6 @@
   <meta property="og:image" content="https://selltru.com/img/og-image.png">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.revealed { opacity: 1; transform: none; }
-    .amazon-accent { color: var(--orange); }
-
-    .why-icon svg, .smc-icon svg { width: 22px; height: 22px; display: block; }
-    .why-icon.blue { color: var(--blue); }
-    .why-icon.orange { color: var(--orange); }
-    .why-icon.green { color: var(--blue); }
-    .smc-icon { color: var(--blue); display: flex; align-items: center; }
-  </style>
   <script src="/js/components.js" defer></script>
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -68,10 +57,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How do I remove hijackers?",
+      "name": "How do I respond to a suspected listing hijacker?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Open the ASIN as a shopper and check Other Sellers on Amazon. If you are enrolled in Brand Registry, Report a Violation is the direct channel for an unauthorized seller or a counterfeit, and it is faster than a standard complaint. Project Zero, if Amazon has qualified the brand, can take a counterfeit offer down without waiting on that queue. We file from your account and follow the case. We do not promise a removal date."
+        "text": "First confirm what the seller is doing. An unauthorized reseller offering genuine goods is not automatically infringing your rights. For suspected infringement, gather evidence and use the reporting channel appropriate to your rights. Amazon decides the outcome."
       }
     },
     {
@@ -79,7 +68,7 @@
       "name": "What is Project Zero?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Project Zero is a Brand Registry tool for brands Amazon has qualified. It lets the brand remove counterfeit listings itself instead of waiting on Amazon to review a standard complaint. Transparency is the related program: codes on the unit that mark it as authentic. Enrollment in Brand Registry does not mean you are in either program. We check what the account actually shows before we tell you to rely on it."
+        "text": "Project Zero gives eligible rights owners tools for addressing counterfeits. Amazon determines eligibility and sets limits on how those tools may be used."
       }
     },
     {
@@ -87,7 +76,7 @@
       "name": "Can you help if my account is suspended?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. A live suspension is a separate scope from ongoing brand protection. We read the performance notification, build the appeal and the evidence, and follow Amazon's replies. Amazon decides the outcome. We do not guarantee reinstatement and we do not quote a success rate. Monitoring and removal stay on this page. The appeal itself is the reinstatement engagement."
+        "text": "Yes. A suspension requires a separate review of the notice, available appeal route and evidence."
       }
     },
     {
@@ -95,7 +84,7 @@
       "name": "How do I prevent suspension?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Watch Account Health every week: policy warnings, intellectual property complaints, authenticity flags, and order defect rate. Answer the notification with the document or the fix it asks for while the listing is still live. Keep Brand Registry current so a hijacker or a counterfeit report does not sit for weeks. Prevention is the point of this work. It is not a promise that Amazon will never suspend the account."
+        "text": "Monitor Account Health, investigate policy notices promptly and keep product sourcing and authenticity records current. These measures can reduce risk but cannot eliminate it."
       }
     }
   ]
@@ -129,6 +118,7 @@
 </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/amazon.css">
 </head>
 <body>
 
@@ -137,305 +127,101 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
-  <main>
-
-    <section class="st-hero">
-  <div class="st-layout">
+  <main class="am-service">
+  <section class="st-hero">
+    <div class="st-layout">
+      <div>
+        <a class="st-kicker" href="/amazon-marketing">Amazon brand protection</a>
+        <h1>Keep control of <em>your brand on Amazon.</em></h1>
+        <p>We help Brand Registry owners document suspected misuse, report eligible violations and track what happens next.</p>
+        <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a><a class="st-alt" href="#whats-included">Explore the service ↓</a></div>
+      </div>
+      <aside class="am-example" aria-label="Illustrative example">
+      <div class="am-caption"><i></i>Catalog review<span>Example</span></div>
+      <strong class="am-name">A changed product page</strong>
+      <ol class="am-data"><li><span>Original pack</span><b>12 items</b></li><li><span>Live listing</span><b>6 items</b></li><li><span>Evidence</span><b>Package photos</b></li></ol>
+      <div class="am-note">Confirm the ASIN and request a catalog correction.</div>
+    </aside>
+    </div>
+  </section>
+  <nav class="am-nav" aria-label="On this page">
+    <div class="am-wrap">
+      <span>On this page</span>
+      <a href="#whats-included">Services</a>
+      <a href="#process">Approach</a>
+      <a href="#faq">FAQs</a>
+      <a href="/marketplace-agency-pricing">Pricing →</a>
+    </div>
+  </nav>
+  <section class="am-wrap am-scope" id="whats-included">
+    <div class="am-copy" id="why-protection">
+      <span class="st-kicker">Brand protection</span>
+      <h2>Identify the issue before filing a report.</h2>
+      <p>Another seller on a listing, a changed product title and a suspected counterfeit each call for a different response. We help your team document the facts and choose a suitable reporting channel.</p>
+      <a class="am-link" href="/case-studies">See client results →</a>
+    </div>
+    <ul class="am-work">
+          <li><h3>Brand Registry access</h3><p>We review enrollment, account roles and permissions, then identify which protection tools your team can use.</p></li>
+          <li><h3>Offer monitoring</h3><p>We record the seller, offer and affected products. An unfamiliar reseller alone does not establish infringement.</p></li>
+          <li><h3>Catalog corrections</h3><p>We compare listing edits with approved product information and assemble supporting records for catalog support.</p></li>
+          <li><h3>Account Health</h3><p>We monitor policy notices, document previous reports and refer unresolved rights questions to your legal team.</p></li>
+    </ul>
+  </section>
+  <section class="am-wrap am-process" id="process">
+    <div class="am-copy">
+      <span class="st-kicker">How we decide</span>
+      <h2>Did the product page change?</h2>
+      <p>A listing can lose conversion after a variation changes or an inaccurate photo appears. We check the catalog history alongside offer activity.</p>
+    </div>
+    <ol class="am-phases">
+          <li><h3>Capture the change</h3><p>We save the ASIN, date, affected content and relevant seller information.</p></li>
+          <li><h3>Choose the right channel</h3><p>We route factual catalog errors to support and substantiated rights complaints to the appropriate rights-owner tool.</p></li>
+          <li><h3>Verify the resolution</h3><p>We check the live page, track case replies and agree on which changes require escalation.</p></li>
+    </ol>
+  </section>
+  <section class="am-wrap am-questions" id="faq">
+    <div class="am-copy">
+      <span class="st-kicker">Before you start</span>
+      <h2>Brand protection FAQs</h2>
+      <a class="am-link" href="/about#contact-form">Ask our team →</a>
+    </div>
     <div>
-      <span class="st-kicker">Amazon brand protection</span>
-      <h1>Keep control of <em>your brand on Amazon.</em></h1>
-      <p>We help Brand Registry owners document suspected misuse, report eligible violations and track what happens next.</p>
-      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="/about#contact-form">Contact our team</a></div>
+        <details><summary>How do I respond to a suspected listing hijacker?</summary><p>First confirm what the seller is doing. An unauthorized reseller offering genuine goods is not automatically infringing your rights. For suspected infringement, gather evidence and use the reporting channel appropriate to your rights. Amazon decides the outcome.</p></details>
+        <details><summary>What is Project Zero?</summary><p>Project Zero gives eligible rights owners tools for addressing counterfeits. Amazon determines eligibility and sets limits on how those tools may be used.</p></details>
+        <details><summary>Can you help if my account is suspended?</summary><p>Yes. A suspension requires a separate review of the notice, available appeal route and evidence.</p></details>
+        <details><summary>How do I prevent suspension?</summary><p>Monitor Account Health, investigate policy notices promptly and keep product sourcing and authenticity records current. These measures can reduce risk but cannot eliminate it.</p></details>
     </div>
-    <div class="st-panel st-steps"><span class="st-kicker">Our approach</span><strong>Where we start</strong><ol><li>Check listing changes</li><li>Gather evidence of misuse</li><li>Track each case to resolution</li></ol><a class="st-go" href="/case-studies">See client results →</a></div>
-  </div>
-</section>
-
-    <div class="stats-band">
-      <div class="container">
-        <div class="stats-inner">
-          <div class="stat-item">
-            <div class="stat-number">$150M+</div>
-            <div class="stat-label">Sales Managed</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">200+</div>
-            <div class="stat-label">Brands Supported</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">90%</div>
-            <div class="stat-label">Client Retention</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">45%</div>
-            <div class="stat-label">Avg. ACOS Drop in 90 Days</div>
-          </div>
-        </div>
+  </section>
+  <section class="am-wrap am-resources">
+    <h2>Related services and guides</h2>
+    <div>
+        <a href="/blog/what-is-amazon-brand-registry">Brand Registry basics <span aria-hidden="true">→</span></a>
+        <a href="/amazon-account-suspension-reinstatement">Account reinstatement <span aria-hidden="true">→</span></a>
+        <a href="/amazon-account-management-services">Account health management <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="am-close">
+    <div class="am-wrap">
+      <div>
+        <span class="st-kicker">Free 30-minute strategy call</span>
+        <h2>What changed on your listing?</h2>
+        <p>Bring a public ASIN and a description of the issue. Our team can help distinguish a catalog correction from a rights complaint.</p>
+      </div>
+      <div class="am-next">
+        <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+        <a class="am-link" href="/about#contact-form" data-modal-trigger="audit">Request an account review →</a>
       </div>
     </div>
-
-    <section class="service-detail-section" id="why-protection" aria-label="Why brand protection">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">Why Brand Protection</p>
-          <h2 class="section-title">Unauthorized Offers and Drifted Listings<br>Tax Every Paid Click.</h2>
-          <p class="section-sub wide">
-            Registry enrollment and channel strategy sit next to <a href="/amazon-marketing" style="color:var(--blue);">Amazon marketing</a>. This page is the protection operating work.
-          </p>
-        </div>
-        <div class="why-grid reveal">
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
-    <path d="m9 12 2 2 4-4"/>
-  </svg></div>
-            <h3>Brand Registry First</h3>
-            <p>Report a Violation, Project Zero, and Transparency only work when Registry is live. Enrollment is the gate, not a side task.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="10"/>
-    <path d="m4.9 4.9 14.2 14.2"/>
-  </svg></div>
-            <h3>Hijackers and Unauthorized Sellers</h3>
-            <p>We document offers that break MAP or authenticity, then use the Registry tools Amazon actually honors. Not mass emails that go nowhere.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-    <circle cx="12" cy="12" r="3"/>
-  </svg></div>
-            <h3>Listing Control</h3>
-            <p>Title and image hijacks get caught early. Detail pages that drift away from your brand assets get pulled back.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
-  </svg></div>
-            <h3>Account Health Watch</h3>
-            <p>Policy warnings and complaint spikes are suspension risk. Monitoring here is cheaper than a reinstatement later.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-    <circle cx="9" cy="7" r="4"/>
-    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-  </svg></div>
-            <h3>When You Need an Appeal Specialist</h3>
-            <p>Some cases need a focused Plan of Action. That work lives on <a href="/amazon-account-suspension-reinstatement" style="color:var(--blue);">account suspension reinstatement</a>.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-    <polyline points="2 17 12 22 22 17"/>
-    <polyline points="2 12 12 17 22 12"/>
-  </svg></div>
-            <h3>Tied to the Rest of the Channel</h3>
-            <p>Protection without healthy listings and ads is half a fix. Same team as <a href="/amazon-account-management-services" style="color:var(--blue);">account management</a>.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="service-detail-section alt" id="whats-included" aria-label="What is included">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">What's Included</p>
-          <h2 class="section-title">Amazon Brand Protection Services.</h2>
-          <p class="section-sub">SellTru runs Brand Registry tools for brands that already sell, or are ready to enroll. 90% retention. Amazon Ads Partner Network member. Flat retainers from $3K.</p>
-        </div>
-        <div class="services-cards-grid">
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
-  </svg></div>
-            <h3>Brand Registry Setup</h3>
-            <p>Enrollment support and tool access: Report a Violation, Project Zero where eligible, and Transparency when it fits the SKU.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="10"/>
-    <path d="m4.9 4.9 14.2 14.2"/>
-  </svg></div>
-            <h3>Unauthorized Seller Removal</h3>
-            <p>Evidence packs and Registry filings against hijackers and counterfeit offers. Follow-through until the offer is gone or Amazon closes the case.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 20h9"/>
-    <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506L3 20l.859-3.513a2 2 0 0 1 .506-.854z"/>
-  </svg></div>
-            <h3>Listing Integrity</h3>
-            <p>Watch for title, image, and bullet changes that dilute the brand. Restore approved assets when Amazon allows it.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
-  </svg></div>
-            <h3>Health Monitoring</h3>
-            <p>Policy notices, IP complaints, and review manipulation signals reviewed on a cadence with the account plan.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-    <polyline points="14 2 14 8 20 8"/>
-    <line x1="16" y1="13" x2="8" y2="13"/>
-    <line x1="16" y1="17" x2="8" y2="17"/>
-    <line x1="10" y1="9" x2="8" y2="9"/>
-  </svg></div>
-            <h3>MAP and Evidence</h3>
-            <p>Documented screenshots and offer history so filings are not guesswork. We do not invent claims Amazon will reject.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
-    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-    <path d="M12 11h4"/>
-    <path d="M12 16h4"/>
-    <path d="M8 11h.01"/>
-    <path d="M8 16h.01"/>
-  </svg></div>
-            <h3>Flat Retainer Pricing</h3>
-            <p>Scoped inside the account retainer or as a protection pass. Models are on the <a href="/marketplace-agency-pricing" style="color:var(--blue);">pricing guide</a>.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="process-section" aria-label="Process">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag light">Getting Started</p>
-          <h2 class="section-title light">Here's How Brand<br>Protection Starts.</h2>
-          <p class="section-sub light">Registry status first. Then the offer map. Then filings that Amazon will actually read.</p>
-        </div>
-        <div class="process-grid">
-          <div class="process-connector" aria-hidden="true"></div>
-          <div class="process-step reveal">
-            <div class="process-num">01</div>
-            <h3>Registry and Offer Audit</h3>
-            <p>Confirm Brand Registry, map unauthorized offers, and list listing integrity issues.</p>
-          </div>
-          <div class="process-step reveal">
-            <div class="process-num">02</div>
-            <h3>File and Follow</h3>
-            <p>Submit evidence through Registry tools. Track cases until closed or escalated.</p>
-          </div>
-          <div class="process-step reveal">
-            <div class="process-num">03</div>
-            <h3>Monitor Health</h3>
-            <p>Ongoing watch on offers, listing edits, and policy signals tied to the account plan.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq-section" id="faq" aria-label="Amazon brand protection FAQ">
-      <div class="container">
-        <div class="faq-layout">
-          <div class="faq-intro reveal">
-            <p class="section-tag">Common Questions</p>
-            <h2 class="section-title">Brand Protection FAQ.</h2>
-            <p>Registry, hijackers, and what we will not promise. Suspension appeals sit on <a href="/amazon-account-suspension-reinstatement" style="color:var(--blue);">reinstatement</a>.</p>
-            <a class="btn btn-primary" href="/about#contact-form" data-modal-trigger="audit">Get a Free Audit</a>
-          </div>
-          <div class="faq-list reveal">
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Do I need Brand Registry?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Yes for almost all protection tools. Without Registry you cannot use Report a Violation or Project Zero the way brand owners expect.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Can you guarantee a hijacker is removed?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>No. Amazon decides. We build complete filings and follow up. Outcomes vary by evidence and Amazon's queue.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Is this the same as reinstatement?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>No. Protection tries to keep you out of trouble. Reinstatement is for after a suspension. Different page, different process.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Do you handle counterfeit cases?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Yes when you have Brand Registry and clear evidence. Counterfeit claims without proof get rejected and can hurt the account.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>MAP enforcement?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>We document offers and use the channels Amazon provides. We are not a law firm and do not send cease-and-desist letters as counsel.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Pricing?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Flat retainers from $3K when bundled with account management. A narrower protection scope can be quoted on the audit.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-section" aria-label="Amazon brand protection audit CTA">
-      <div class="container">
-        <h2>If Unauthorized Offers Are Diluting<br>the Brand, Start With the Audit.</h2>
-        <p>We check Registry, the offer map, and listing integrity before we talk about a retainer. No pitch decks. No obligation.</p>
-        <div class="cta-buttons">
-          <a class="btn btn-primary btn-lg" href="/about#contact-form" data-modal-trigger="audit">Get Your Free Audit</a>
-          <a class="btn btn-outline-white btn-lg" href="tel:+19548692034">Call (954) 869-2034</a>
-        </div>
-        <p style="margin-top:18px; font-size:15px; color:rgba(255,255,255,0.55);">
-          Prefer a call on the calendar?
-          <a href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=amazon-brand-protection-services" target="_blank" rel="noopener" style="color:var(--white); font-weight:700; text-decoration:underline;">Book a free 30-minute strategy call</a>
-        </p>
-      </div>
-    </section>
-
-  </main>
+  </section>
+</main>
 
 <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

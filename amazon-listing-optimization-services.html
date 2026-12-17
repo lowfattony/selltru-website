@@ -23,17 +23,6 @@
   <meta property="og:image" content="https://selltru.com/img/og-image.png">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.revealed { opacity: 1; transform: none; }
-    .amazon-accent { color: var(--orange); }
-
-    .why-icon svg, .smc-icon svg { width: 22px; height: 22px; display: block; }
-    .why-icon.blue { color: var(--blue); }
-    .why-icon.orange { color: var(--orange); }
-    .why-icon.green { color: var(--blue); }
-    .smc-icon { color: var(--blue); display: flex; align-items: center; }
-  </style>
   <script src="/js/components.js" defer></script>
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -71,7 +60,7 @@
       "name": "What is listing optimization?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Listing optimization gets a product indexed for the right searches and chosen when a shopper arrives. The work covers the title, bullets, backend search terms, images, A+ content, and the variation family. It is not a keyword list pasted into a title."
+        "text": "Listing optimization covers search relevance and the buying decision. It includes titles, bullets, product attributes, backend terms, image direction and supporting A+ content."
       }
     },
     {
@@ -79,7 +68,7 @@
       "name": "How long until rankings change?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Indexing can move within days of a published edit. Conversion usually needs a few weeks of traffic on the new page. A fair read on organic sales is 60 to 90 days, after Amazon has reindexed the listing and seen sales on the new terms. We do not judge a rewrite on day three."
+        "text": "Timing varies by product, search demand and traffic. We check publication first, then review conversion and organic visibility over a meaningful sales period. Rankings are never guaranteed."
       }
     },
     {
@@ -87,15 +76,15 @@
       "name": "Do you write backend search terms?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. We use the byte limit without repeating words already in the title or bullets, we leave competitor brand names out, and we fill the other backend fields the category shows. Backend terms let a query index without forcing awkward wording into the bullets."
+        "text": "Yes. We select relevant search terms within current limits, remove unnecessary repetition and check the catalog fields that affect shopper filters."
       }
     },
     {
       "@type": "Question",
-      "name": "Fiverr vs agency: which should I hire?",
+      "name": "When should I hire an agency instead of a freelance writer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A Fiverr freelancer is a reasonable way to rewrite one title when someone on your team can check the draft against real search terms. An agency is the right scope when the listing has to match the ad account, the images, and A+ content across a catalog. If you only need the one title, say so. We will not build a retainer around it."
+        "text": "For a single copy change, a freelance writer may be enough. A managed engagement makes sense when you need research, creative direction, publishing and measurement coordinated with advertising."
       }
     },
     {
@@ -103,7 +92,7 @@
       "name": "Can AI optimize listings?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "AI is useful for sorting Business Reports into a traffic problem, a conversion problem, or a positioning problem. It is a weak way to rewrite a listing with no account data. A person chooses the change and publishes it. Where Manage Your Experiments is available, we test the title or the main image."
+        "text": "AI helps group search terms, reviews and performance reports. Our team verifies product claims and marketplace rules and decides which changes to publish."
       }
     },
     {
@@ -111,7 +100,7 @@
       "name": "Does it lower ACOS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A page that converts can hold rank on a lower bid, and it stops you paying for clicks the page cannot close. Across accounts we manage, average ACOS reduction in the first 90 days is 45%. That average includes ads, listings, and inventory. A single rewrite is not a promise of that number."
+        "text": "An increase in conversion can reduce advertising cost of sales if bids and selling prices stay steady. Competition and traffic mix can also affect ACoS."
       }
     }
   ]
@@ -145,6 +134,7 @@
 </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/amazon.css">
 </head>
 <body>
 
@@ -153,309 +143,104 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
-  <main>
-
-    <section class="st-hero">
-  <div class="st-layout">
+  <main class="am-service">
+  <section class="st-hero">
+    <div class="st-layout">
+      <div>
+        <a class="st-kicker" href="/amazon-marketing">Amazon listing optimization</a>
+        <h1>Turn more visits <em>into orders.</em></h1>
+        <p>We use AI to group search terms and customer questions. Our team rewrites titles, bullets and image briefs around what shoppers need to know.</p>
+        <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a><a class="st-alt" href="/#audit">Free AI listing audit</a></div>
+      </div>
+      <aside class="am-example" aria-label="Illustrative example">
+      <div class="am-caption"><i></i>Listing rewrite<span>Example</span></div>
+      <strong class="am-name">Make the size obvious</strong>
+      <div class="am-rewrite"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><linearGradient id="fabric"><stop stop-color="#123e90"/><stop stop-color="#468cff" offset=".32"/><stop stop-color="#1452d7" offset=".75"/><stop stop-color="#073c96" offset="1"/></linearGradient></defs><rect x="29" y="3" width="42" height="21" rx="7" fill="#13315b"/><path fill="url(#fabric)" d="M31 21H69Q69 26 78 34Q82 38 82 46V103Q82 113 72 113H28Q18 113 18 103V46Q18 38 23 34Q31 26 31 21"/><rect x="18" y="51" width="64" height="37" fill="#143990"/><path d="M27 75Q39 65 50 75T73 75M27 66Q39 56 50 66T73 66" stroke="#d6ebff" fill="none" stroke-width="3"/></svg><div><span>Before</span><s>Premium travel bottle</s><span>Revised title</span><b>24 oz insulated steel bottle with flip lid</b></div></div>
+      <div class="am-note">Put capacity, material and lid type in the title.</div>
+    </aside>
+    </div>
+  </section>
+  <nav class="am-nav" aria-label="On this page">
+    <div class="am-wrap">
+      <span>On this page</span>
+      <a href="#whats-included">Services</a>
+      <a href="#process">Approach</a>
+      <a href="#faq">FAQs</a>
+      <a href="/marketplace-agency-pricing">Pricing →</a>
+    </div>
+  </nav>
+  <section class="am-wrap am-scope" id="whats-included">
+    <div class="am-copy" id="why-listing">
+      <span class="st-kicker">Listing optimization</span>
+      <h2>Separate a traffic problem from a product page problem.</h2>
+      <p>If sessions are flat but orders fall, a keyword rewrite may miss the issue. We check price, delivery, reviews and Featured Offer changes before recommending new copy.</p>
+      <a class="am-link" href="/case-studies">See client results →</a>
+    </div>
+    <ul class="am-work">
+          <li><h3>Search intent</h3><p>We compare search terms and query performance to identify which product attributes shoppers actually use.</p></li>
+          <li><h3>Listing copy</h3><p>We write a readable title, clarify pack size and fit in the bullets, and fill relevant attributes and backend terms.</p></li>
+          <li><h3>Creative direction</h3><p>We brief the main image, supporting photos and A+ content around the questions shoppers ask before buying.</p></li>
+          <li><h3>Measurement</h3><p>We record a baseline for sessions and unit session percentage, then review changes by ASIN and traffic source.</p></li>
+    </ul>
+  </section>
+  <section class="am-wrap am-process" id="process">
+    <div class="am-copy">
+      <span class="st-kicker">How we decide</span>
+      <h2>Which detail deserves the headline?</h2>
+      <p>AI groups high-intent searches and repeated customer questions. Our team checks each product claim against your specifications before writing.</p>
+    </div>
+    <ol class="am-phases">
+          <li><h3>Choose the first ASIN</h3><p>We prioritize listings with enough traffic to evaluate a change and a clear problem to solve.</p></li>
+          <li><h3>Approve the rewrite</h3><p>Your team confirms product details, imagery and brand voice before publication.</p></li>
+          <li><h3>Read the result</h3><p>We check what actually published and use controlled experiments when available to isolate the effect.</p></li>
+    </ol>
+  </section>
+  <section class="am-wrap am-questions" id="faq">
+    <div class="am-copy">
+      <span class="st-kicker">Before you start</span>
+      <h2>Listing optimization FAQs</h2>
+      <a class="am-link" href="/about#contact-form">Ask our team →</a>
+    </div>
     <div>
-      <span class="st-kicker">Amazon listing optimization</span>
-      <h1>Turn more visits <em>into orders.</em></h1>
-      <p>We use AI to group search terms and customer questions. Our team rewrites titles, bullets and image briefs around what shoppers need to know.</p>
-      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="/#audit">Free AI listing audit</a></div>
+        <details><summary>What is listing optimization?</summary><p>Listing optimization covers search relevance and the buying decision. It includes titles, bullets, product attributes, backend terms, image direction and supporting A+ content.</p></details>
+        <details><summary>How long until rankings change?</summary><p>Timing varies by product, search demand and traffic. We check publication first, then review conversion and organic visibility over a meaningful sales period. Rankings are never guaranteed.</p></details>
+        <details><summary>Do you write backend search terms?</summary><p>Yes. We select relevant search terms within current limits, remove unnecessary repetition and check the catalog fields that affect shopper filters.</p></details>
+        <details><summary>When should I hire an agency instead of a freelance writer?</summary><p>For a single copy change, a freelance writer may be enough. A managed engagement makes sense when you need research, creative direction, publishing and measurement coordinated with advertising.</p></details>
+        <details><summary>Can AI optimize listings?</summary><p>AI helps group search terms, reviews and performance reports. Our team verifies product claims and marketplace rules and decides which changes to publish.</p></details>
+        <details><summary>Does it lower ACOS?</summary><p>An increase in conversion can reduce advertising cost of sales if bids and selling prices stay steady. Competition and traffic mix can also affect ACoS.</p></details>
     </div>
-    <div class="st-panel st-steps"><span class="st-kicker">Our approach</span><strong>Where we start</strong><ol><li>Find searches with weak sales</li><li>Identify missing product details</li><li>Test a clearer title or image</li></ol><a class="st-go" href="/case-studies">See client results →</a></div>
-  </div>
-</section>
-
-    <div class="stats-band">
-      <div class="container">
-        <div class="stats-inner">
-          <div class="stat-item">
-            <div class="stat-number">$150M+</div>
-            <div class="stat-label">Sales Managed</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">200+</div>
-            <div class="stat-label">Brands Supported</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">90%</div>
-            <div class="stat-label">Client Retention</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">45%</div>
-            <div class="stat-label">Avg. ACOS Drop in 90 Days</div>
-          </div>
-        </div>
+  </section>
+  <section class="am-wrap am-resources">
+    <h2>Related services and guides</h2>
+    <div>
+        <a href="/blog/amazon-listing-optimization-guide-2026">Listing optimization guide <span aria-hidden="true">→</span></a>
+        <a href="/amazon-a-plus-content">A+ content design <span aria-hidden="true">→</span></a>
+        <a href="/amazon-ppc-management">PPC management <span aria-hidden="true">→</span></a>
+        <a href="/amazon-account-management-services">Account management <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="am-close">
+    <div class="am-wrap">
+      <div>
+        <span class="st-kicker">Free 30-minute strategy call</span>
+        <h2>What’s missing from your listing?</h2>
+        <p>Start with a public product link. We can review the title, images and search terms with you on a free call.</p>
+      </div>
+      <div class="am-next">
+        <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+        <a class="am-link" href="/about#contact-form" data-modal-trigger="audit">Request an account review →</a>
       </div>
     </div>
-
-    <section class="service-detail-section" id="why-listing" aria-label="Why listing optimization">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">Why Listing Optimization</p>
-          <h2 class="section-title">Paid Traffic on a Weak Listing<br>Is Just Expensive Noise.</h2>
-          <p class="section-sub wide">
-            Channel ops sit on <a href="/amazon-account-management-services" style="color:var(--blue);">account management</a>. Ads sit on <a href="/amazon-ppc-management" style="color:var(--blue);">PPC management</a>. This page is the product page layer.
-          </p>
-        </div>
-        <div class="why-grid reveal">
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="11" cy="11" r="8"/>
-    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-  </svg></div>
-            <h3>Keywords That Match Intent</h3>
-            <p>Titles, bullets, and backend terms mapped to how shoppers search. We do not stuff synonyms that Amazon ignores.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-    <circle cx="8.5" cy="8.5" r="1.5"/>
-    <polyline points="21 15 16 10 5 21"/>
-  </svg></div>
-            <h3>Images That Carry Conversion</h3>
-            <p>Main image, lifestyle, and infographics built for mobile scroll. Weak images kill the click that PPC paid for.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 20h9"/>
-    <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506L3 20l.859-3.513a2 2 0 0 1 .506-.854z"/>
-  </svg></div>
-            <h3>Copy That Sells the Product</h3>
-            <p>Bullets and description written for the shopper, not for a keyword density tool. Claims stay inside what you can prove.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="3" y="3" width="18" height="18" rx="2"/>
-    <path d="M3 9h18"/>
-    <path d="M9 21V9"/>
-  </svg></div>
-            <h3>A+ Tied to the Listing</h3>
-            <p>Brand Story and comparison modules that reinforce the same offer as the bullets. Detail on <a href="/amazon-a-plus-content" style="color:var(--blue);">A+ content</a>.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <line x1="12" y1="20" x2="12" y2="10"/>
-    <line x1="18" y1="20" x2="18" y2="4"/>
-    <line x1="6" y1="20" x2="6" y2="16"/>
-  </svg></div>
-            <h3>Before and After Reads</h3>
-            <p>We track conversion rate and organic share after a rewrite. The audit names the gaps; the rewrite closes them.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-    <circle cx="9" cy="7" r="4"/>
-    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-  </svg></div>
-            <h3>Same Team as Ads</h3>
-            <p>Listing work sits with the people who run Sponsored Products. A paid click that lands on a weak page wastes spend. $150M+ managed across 200+ brands.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="service-detail-section alt" id="whats-included" aria-label="What is included">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">What's Included</p>
-          <h2 class="section-title">Amazon Listing Optimization Services.</h2>
-          <p class="section-sub">SellTru rewrites the pages that carry your spend. 90% retention. Flat retainers from $3K. Average ACOS drop of 45% in 90 days across the managed book when ads are in scope.</p>
-        </div>
-        <div class="services-cards-grid">
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="11" cy="11" r="8"/>
-    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-  </svg></div>
-            <h3>Keyword Research</h3>
-            <p>Search term reports, competitor titles, and backend term maps before a single character changes on the ASIN.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 20h9"/>
-    <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506L3 20l.859-3.513a2 2 0 0 1 .506-.854z"/>
-  </svg></div>
-            <h3>Title and Bullets</h3>
-            <p>Rewrites that lead with the benefit shoppers buy, then pack attributes Amazon indexes. No keyword salad.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-    <circle cx="8.5" cy="8.5" r="1.5"/>
-    <polyline points="21 15 16 10 5 21"/>
-  </svg></div>
-            <h3>Image Direction</h3>
-            <p>Shot lists and copy decks for main, secondary, and lifestyle frames. We coordinate with your photographer or our creative partners.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="3" y="3" width="18" height="18" rx="2"/>
-    <path d="M3 9h18"/>
-    <path d="M9 21V9"/>
-  </svg></div>
-            <h3>A+ and Brand Story</h3>
-            <p>Module plans that match the listing promise. Full A+ process lives on <a href="/amazon-a-plus-content" style="color:var(--blue);">A+ content</a>.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
-    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-    <path d="M12 11h4"/>
-    <path d="M12 16h4"/>
-    <path d="M8 11h.01"/>
-    <path d="M8 16h.01"/>
-  </svg></div>
-            <h3>Backend and Catalog Hygiene</h3>
-            <p>Search terms, subject matter, and variation structure cleaned so rank signals are not fighting each other.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="m3 11 18-5v12L3 14v-3z"/>
-    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
-  </svg></div>
-            <h3>Listing Plus PPC</h3>
-            <p>When ads are in scope, bid and listing work share one plan. See <a href="/amazon-ppc-management" style="color:var(--blue);">Amazon PPC management</a> and the <a href="/marketplace-agency-pricing" style="color:var(--blue);">pricing guide</a>.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="process-section" aria-label="Process">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag light">Getting Started</p>
-          <h2 class="section-title light">Here's How a Listing<br>Rewrite Starts.</h2>
-          <p class="section-sub light">Research first. Rewrite second. Measure after publish.</p>
-        </div>
-        <div class="process-grid">
-          <div class="process-connector" aria-hidden="true"></div>
-          <div class="process-step reveal">
-            <div class="process-num">01</div>
-            <h3>Audit the ASIN Set</h3>
-            <p>Conversion, images, title gaps, and search terms that already convert. A short written read.</p>
-          </div>
-          <div class="process-step reveal">
-            <div class="process-num">02</div>
-            <h3>Rewrite and Creative</h3>
-            <p>Titles, bullets, backend, and image direction. A+ modules when Brand Registry allows.</p>
-          </div>
-          <div class="process-step reveal">
-            <div class="process-num">03</div>
-            <h3>Publish and Measure</h3>
-            <p>Push live, watch conversion and organic share, and queue what worked to the next set.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq-section" id="faq" aria-label="Amazon listing optimization FAQ">
-      <div class="container">
-        <div class="faq-layout">
-          <div class="faq-intro reveal">
-            <p class="section-tag">Common Questions</p>
-            <h2 class="section-title">Listing Optimization FAQ.</h2>
-            <p>Keywords, freelancers, and timelines. Ongoing channel work sits on <a href="/amazon-account-management-services" style="color:var(--blue);">account management</a>.</p>
-            <a class="btn btn-primary" href="/about#contact-form" data-modal-trigger="audit">Get a Free Audit</a>
-          </div>
-          <div class="faq-list reveal">
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>What does listing optimization include?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Keyword research, title and bullet rewrites, image direction, backend terms, and A+ planning when Brand Registry is available. We do not sell a keyword report with no rewrite.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Do you guarantee rank or conversion lifts?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>No. We measure conversion and organic share after the change. Guarantees on rank are marketing, not operations.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>How long does a rewrite take?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>A focused ASIN set is usually measured in weeks, not months. Catalog size and creative lead times set the calendar.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Freelancer vs a managed team?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Freelancers often deliver copy only. We keep listings tied to ads, inventory, and account health under one retainer when you want the full channel.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Do you rewrite every ASIN?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>We prioritize by revenue and conversion gap. Low-volume long-tail SKUs wait until the core set is clean.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Pricing?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Flat monthly retainers from $3K when listing work sits inside account management, or a scoped project fee for a defined ASIN set. Quoted after the audit.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-section" aria-label="Amazon listing optimization audit CTA">
-      <div class="container">
-        <h2>If Conversion Is Soft,<br>Start With the Listing Audit.</h2>
-        <p>We look at titles, images, A+, and search terms before we talk about a retainer. No pitch decks. No obligation.</p>
-        <div class="cta-buttons">
-          <a class="btn btn-primary btn-lg" href="/about#contact-form" data-modal-trigger="audit">Get Your Free Audit</a>
-          <a class="btn btn-outline-white btn-lg" href="tel:+19548692034">Call (954) 869-2034</a>
-        </div>
-        <p style="margin-top:18px; font-size:15px; color:rgba(255,255,255,0.55);">
-          Prefer a call on the calendar?
-          <a href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=amazon-listing-optimization-services" target="_blank" rel="noopener" style="color:var(--white); font-weight:700; text-decoration:underline;">Book a free 30-minute strategy call</a>
-        </p>
-      </div>
-    </section>
-
-  </main>
+  </section>
+</main>
 
 <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

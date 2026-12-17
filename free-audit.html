@@ -5,14 +5,14 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/peptide/inter-tight-normal-400800.woff2">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Marketplace Profit Audit | SellTru</title>
-  <meta name="description" content="Get a free audit of your Amazon and Walmart ad accounts. We'll find what's wasting your budget, show you exactly how to fix it, and walk you through it.">
+  <meta name="description" content="Request a free 30-minute review of your Amazon or Walmart account. Examine ad spend, listing quality and inventory with the SellTru team.">
   <meta name="robots" content="noindex, follow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
   <!-- OpenAI Ads Pixel -->
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
-    oaiq("init", { pixelId: "UeyzoKe3VtFvfSMqVPUoaN", debug: true });
+    oaiq("init", { pixelId: "UeyzoKe3VtFvfSMqVPUoaN", debug: false });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z5ZERMY21K"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-Z5ZERMY21K");</script>
@@ -26,358 +26,215 @@
     })(window, document, "clarity", "script", "wmzqznte2l");
   </script>
 
-  <style>
-    /* ── Reset ─────────────────────────────────────────────── */
-    *,::before,::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{font-family:'Inter',-apple-system,sans-serif;background:#fff;color:#1E293B;line-height:1.6;-webkit-font-smoothing:antialiased}
-    img{max-width:100%;height:auto;display:block}
-    a{color:inherit;text-decoration:none}
-    ul{list-style:none}
-    button{cursor:pointer;font-family:inherit}
 
-    /* ── Site Variables (matching selltru.com) ─────────────── */
-    :root{
-      --navy:#0D1B2A;
-      --navy-light:#162235;
-      --navy-mid:#1D3045;
-      --orange:#FF6B35;
-      --orange-hover:#E55A28;
-      --white:#FFFFFF;
-      --off-white:#F8FAFC;
-      --gray-100:#F1F5F9;
-      --gray-200:#E2E8F0;
-      --gray-400:#94A3B8;
-      --gray-600:#475569;
-      --text:#1E293B;
-      --text-light:#64748B;
-      --font-head:'Plus Jakarta Sans',-apple-system,sans-serif;
-      --font-body:'Inter',-apple-system,sans-serif;
-      --radius-sm:10px;
-      --radius:14px;
-      --radius-lg:20px;
-      --radius-xl:28px;
-      --shadow-md:0 8px 20px -3px rgba(0,0,0,0.12);
-    }
-
-    /* ── Slim Logo Bar ──────────────────────────────────────── */
-
-    /* ── Hero ───────────────────────────────────────────────── */
-
-    /* Video placeholder */
-
-    /* ── Marquee Logos ──────────────────────────────────────── */
-    .lp-marquee{
-      background:var(--navy-light);
-      border-top:1px solid rgba(255,255,255,0.07);
-      border-bottom:1px solid rgba(255,255,255,0.07);
-      padding:28px 0;overflow:hidden;
-    }
-    .lp-marquee-inner{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent 0,black 120px,black calc(100% - 120px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,black 120px,black calc(100% - 120px),transparent 100%)}
-    .lp-marquee-track{display:flex;align-items:center;width:max-content;animation:marquee-scroll 36s linear infinite}
-    .lp-marquee-track:hover{animation-play-state:paused}
-    @keyframes marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-    .lp-m-item{
-      display:inline-flex;align-items:center;padding:0 52px;white-space:nowrap;
-    }
-    .lp-m-logo{height:44px;width:auto;max-width:400px;object-fit:contain;opacity:0.6;filter:brightness(0) invert(1);transition:opacity 0.25s}
-    .lp-m-logo:hover{opacity:0.9}
-    .lp-m-logo-lg{height:60px!important}
-
-    /* ── How It Works ───────────────────────────────────────── */
-    .lp-hiw{background:var(--off-white);padding:96px 40px;text-align:center}
-    .lp-section-tag{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
-    .lp-section-title{
-      font-family:var(--font-head);font-size:clamp(32px,4vw,56px);font-weight:800;
-      color:var(--navy);letter-spacing:-1px;line-height:1.1;margin-bottom:14px;
-    }
-    .lp-section-title span{color:var(--orange)}
-    .lp-section-sub{font-size:19px;color:var(--text-light);line-height:1.75;max-width:640px;margin:0 auto 64px}
-    .lp-hiw-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-    .lp-step{
-      background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);
-      padding:52px 44px;text-align:center;transition:transform 0.25s,box-shadow 0.25s;
-    }
-    .lp-step:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
-    .lp-step-icon{
-      width:64px;height:64px;border-radius:var(--radius-sm);
-      display:flex;align-items:center;justify-content:center;
-      margin:0 auto 24px;background:rgba(255,107,53,0.1);
-    }
-    .lp-step-icon svg{width:32px;height:32px;fill:var(--orange)}
-    .lp-step-num{
-      font-family:var(--font-head);font-size:13px;font-weight:800;
-      letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:10px;
-    }
-    .lp-step-title{font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--navy);margin-bottom:14px;line-height:1.2}
-    .lp-step p{font-size:17px;color:var(--text-light);line-height:1.75}
-
-    /* ── Results ────────────────────────────────────────────── */
-    .lp-results{background:#fff;padding:80px 24px}
-    .lp-results-inner{max-width:1440px;margin:0 auto}
-    .lp-results-hdr{text-align:center;margin-bottom:52px}
-    .lp-proof-masonry{columns:2;column-gap:16px;margin-bottom:16px}
-    .lp-proof-img{break-inside:avoid;display:block;border-radius:var(--radius);overflow:hidden;border:1px solid var(--gray-200);background:var(--gray-100);margin-bottom:16px}
-    .lp-proof-img:last-child{margin-bottom:0}
-    .lp-proof-img img{width:100%;height:auto;display:block;border-radius:var(--radius)}
-
-    /* ── Inline Form Section ────────────────────────────────── */
-    .lp-inline-form{
-      background:var(--navy);padding:80px 24px;
-    }
-    .lp-inline-form-hdr{text-align:center;margin-bottom:40px}
-    .lp-inline-form-hdr h2{
-      font-family:var(--font-head);font-size:clamp(26px,4vw,44px);font-weight:800;
-      color:#fff;letter-spacing:-1px;line-height:1.1;margin-bottom:12px;
-    }
-    .lp-inline-form-hdr h2 span{color:var(--orange)}
-    .lp-inline-form-hdr p{font-size:17px;color:rgba(255,255,255,0.5);max-width:500px;margin:0 auto}
-    .lp-form-card{
-      background:#0f0f0f;border-radius:var(--radius-xl);
-      padding:44px 48px;max-width:720px;margin:0 auto;
-      box-shadow:0 32px 64px rgba(0,0,0,0.4);
-    }
-    .lp-progress-bar{height:4px;background:rgba(255,255,255,0.1);border-radius:100px;overflow:hidden;margin-bottom:10px}
-    .lp-progress-fill{height:100%;background:var(--orange);border-radius:100px;transition:width 0.4s ease}
-    .lp-step-label{
-      font-family:var(--font-head);font-size:11px;font-weight:700;
-      color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:24px;
-    }
-    .lp-step-panel{display:none}
-    .lp-step-panel.active{display:block}
-    .lp-fields-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .lp-field{margin-bottom:14px}
-    .lp-field label{
-      display:block;font-family:var(--font-head);font-size:11px;font-weight:700;
-      color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;
-    }
-    .lp-field label .req{color:var(--orange)}
-    .lp-input,.lp-select{
-      width:100%;background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.12);
-      border-radius:8px;padding:12px 14px;font-size:15px;font-family:var(--font-body);
-      color:#fff;outline:none;appearance:none;transition:border-color 0.2s,background 0.2s;
-    }
-    .lp-input::placeholder{color:rgba(255,255,255,0.25)}
-    .lp-input:focus,.lp-select:focus{border-color:var(--orange);background:rgba(255,255,255,0.12)}
-    .lp-select{
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%2394A3B8' d='M5 6L0 0h10z'/%3E%3C/svg%3E");
-      background-repeat:no-repeat;background-position:right 14px center;
-      background-color:rgba(255,255,255,0.08);cursor:pointer;
-    }
-    .lp-select option{background:#0D1B2A;color:#fff}
-    .lp-submit-btn{
-      width:100%;background:var(--orange);color:#fff;border:none;border-radius:100px;
-      padding:17px 24px;margin-top:6px;font-family:var(--font-head);font-size:17px;font-weight:800;
-      letter-spacing:1px;text-transform:uppercase;cursor:pointer;
-      transition:background 0.2s,transform 0.15s,box-shadow 0.2s;
-      box-shadow:0 6px 20px rgba(255,107,53,0.4);
-    }
-    .lp-submit-btn:hover{background:var(--orange-hover);transform:translateY(-1px);box-shadow:0 10px 28px rgba(255,107,53,0.5)}
-    .lp-submit-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
-    .lp-btn-row{display:grid;grid-template-columns:1fr 1.8fr;gap:12px;margin-top:6px}
-    .lp-back-btn{
-      background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.2);
-      border-radius:100px;padding:17px 24px;font-family:var(--font-head);font-size:15px;font-weight:700;
-      letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;
-      transition:border-color 0.2s,background 0.2s;
-    }
-    .lp-back-btn:hover{border-color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.06)}
-    .lp-success{text-align:center;padding:48px 20px;display:none}
-    .lp-success h3{font-family:var(--font-head);font-size:26px;font-weight:800;color:#fff;margin-bottom:10px}
-    .lp-success p{font-size:15px;color:rgba(255,255,255,0.45);line-height:1.7}
-    .lp-form-note{text-align:center;font-size:12px;color:rgba(255,255,255,0.2);margin-top:14px}
-
-    /* ── Footer ─────────────────────────────────────────────── */
-
-    /* ════════════════════════════════════════════════════════════
-       POPUP MODAL
-       ════════════════════════════════════════════════════════════ */
-    .modal-overlay{
-      position:fixed;inset:0;
-      background:rgba(0,0,0,0.72);
-      z-index:9999;
-      display:flex;align-items:center;justify-content:center;
-      padding:16px;
-      animation:fadeInOverlay 0.2s ease;
-    }
-    .modal-overlay.hidden{display:none}
-    @keyframes fadeInOverlay{from{opacity:0}to{opacity:1}}
-
-    .modal-box{
-      background:#fff;
-      border-radius:16px;
-      padding:20px;
-      max-width:560px;width:100%;
-      position:relative;
-      box-shadow:0 32px 80px rgba(0,0,0,0.45);
-      animation:slideUpModal 0.25s ease;
-    }
-    @keyframes slideUpModal{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-
-    .modal-close{
-      position:absolute;top:10px;right:10px;
-      width:32px;height:32px;border-radius:50%;
-      background:#fff;border:1.5px solid #e2e8f0;
-      color:#1e293b;font-size:16px;font-weight:700;
-      display:flex;align-items:center;justify-content:center;
-      cursor:pointer;z-index:1;line-height:1;
-      transition:background 0.15s,border-color 0.15s;
-    }
-    .modal-close:hover{background:#f1f5f9;border-color:#94a3b8}
-
-    .modal-card{
-      background:#0f0f0f;
-      border-radius:10px;
-      padding:36px 40px;
-    }
-
-    /* Progress bar */
-    .modal-progress-bar{
-      height:4px;background:rgba(255,255,255,0.1);
-      border-radius:100px;overflow:hidden;margin-bottom:10px;
-    }
-    .modal-progress-fill{
-      height:100%;background:var(--orange);
-      border-radius:100px;transition:width 0.4s ease;
-    }
-    .modal-step-label{
-      font-family:var(--font-head);font-size:11px;font-weight:700;
-      color:rgba(255,255,255,0.3);text-transform:uppercase;
-      letter-spacing:1.5px;margin-bottom:24px;
-    }
-
-    /* Fields */
-    .modal-step{display:none}
-    .modal-step.active{display:block}
-
-    .modal-fields-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:0}
-    .modal-field{margin-bottom:14px}
-    .modal-field label{
-      display:block;font-family:var(--font-head);font-size:11px;font-weight:700;
-      color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;
-    }
-    .modal-field label .req{color:var(--orange)}
-    .modal-input,.modal-select{
-      width:100%;background:rgba(255,255,255,0.08);
-      border:1.5px solid rgba(255,255,255,0.12);
-      border-radius:8px;padding:12px 14px;
-      font-size:15px;font-family:var(--font-body);
-      color:#fff;outline:none;appearance:none;
-      transition:border-color 0.2s,background 0.2s;
-    }
-    .modal-input::placeholder{color:rgba(255,255,255,0.25)}
-    .modal-input:focus,.modal-select:focus{border-color:var(--orange);background:rgba(255,255,255,0.12)}
-    .modal-select{
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%2394A3B8' d='M5 6L0 0h10z'/%3E%3C/svg%3E");
-      background-repeat:no-repeat;background-position:right 14px center;
-      background-color:rgba(255,255,255,0.08);cursor:pointer;
-    }
-    .modal-select option{background:#0D1B2A;color:#fff}
-
-    /* CTA button — pill shape matching Trivium */
-    .modal-cta-btn{
-      width:100%;background:var(--orange);color:#fff;
-      border:none;border-radius:100px;
-      padding:17px 24px;margin-top:6px;
-      font-family:var(--font-head);font-size:17px;font-weight:800;
-      letter-spacing:1px;text-transform:uppercase;cursor:pointer;
-      transition:background 0.2s,transform 0.15s,box-shadow 0.2s;
-      box-shadow:0 6px 20px rgba(255,107,53,0.4);
-    }
-    .modal-cta-btn:hover{background:var(--orange-hover);transform:translateY(-1px);box-shadow:0 10px 28px rgba(255,107,53,0.5)}
-    .modal-cta-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
-
-    /* Back + Submit row for step 2 */
-    .modal-btn-row{display:grid;grid-template-columns:1fr 1.8fr;gap:12px;margin-top:6px}
-    .modal-back-btn{
-      background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.2);
-      border-radius:100px;padding:17px 24px;
-      font-family:var(--font-head);font-size:15px;font-weight:700;
-      letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;
-      transition:border-color 0.2s,background 0.2s;
-    }
-    .modal-back-btn:hover{border-color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.06)}
-
-    /* Success state */
-    .modal-success{
-      text-align:center;padding:48px 20px;display:none;
-    }
-    .modal-success h3{
-      font-family:var(--font-head);font-size:26px;font-weight:800;
-      color:#fff;margin-bottom:10px;
-    }
-    .modal-success p{font-size:15px;color:rgba(255,255,255,0.45);line-height:1.7}
-
-    .modal-form-note{
-      text-align:center;font-size:12px;color:rgba(255,255,255,0.2);margin-top:14px;
-    }
-
-    .modal-box-calendly{max-width:680px !important}
-    .modal-success .calendly-inline-widget,
-    .lp-success .calendly-inline-widget{margin-top:16px;border-radius:8px;overflow:hidden}
-
-    /* ── Responsive ─────────────────────────────────────────── */
-    @media(min-width:1100px){
-      .lp-proof-masonry{columns:3}
-    }
-        @media(max-width:768px){
-      .lp-hiw-grid{grid-template-columns:1fr}
-      .lp-hiw{padding:52px 20px}
-      .lp-step{padding:36px 28px}
-      .lp-proof-masonry{columns:1}
-      .lp-results{padding:52px 16px}
-      .lp-results-hdr{margin-bottom:32px}
-      .lp-section-sub{margin-bottom:36px}
-      .lp-inline-form{padding:52px 20px}
-      .lp-marquee{padding:18px 0}
-      .lp-fields-row{grid-template-columns:1fr}
-      .lp-form-card{padding:28px 22px}
-      .lp-btn-row{grid-template-columns:1fr 1fr}
-      .modal-fields-row{grid-template-columns:1fr}
-      .modal-card{padding:28px 22px}
-      .modal-btn-row{grid-template-columns:1fr 1fr}
-    }
-    @media(max-width:480px){
-      .modal-card{padding:24px 18px}
-    }
-  </style>
-  <script src="/js/calendly-loader.js"></script>
+  <script src="/js/calendly-loader.js" defer></script>
   <script src="/js/lead-tracking.js" defer></script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/conversion.css">
+  <script src="/js/conversion.js" defer></script>
 </head>
-<body>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       POPUP MODAL — Opens when any CTA button is clicked
-       ═══════════════════════════════════════════════════════════ -->
-  <div id="audit-modal" role="dialog" aria-modal="true" aria-label="Free account review" class="modal-overlay hidden" onclick="if(event.target===this)closeAuditModal()">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeAuditModal()" aria-label="Close">&times;</button>
-      <div class="modal-card">
-
-        <div class="modal-progress-bar">
-          <div class="modal-progress-fill" id="modal-progress" style="width:40%"></div>
+<body class="cv cv-free-audit">
+  <a class="st-skip" href="#st-content">Skip to content</a>
+<header class="st-head" id="st-top">
+  <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
+  <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
+  <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
+</header>
+  <main id="st-content" tabindex="-1">
+    <section class="cv-sky cv-audit">
+      <div class="cv-wrap">
+        <div>
+          <span class="st-kicker">Free marketplace audit</span>
+          <h1>Where is your ad spend <em>falling short?</em></h1>
+          <p>Bring one Amazon or Walmart product to a free 30-minute review. Our team will help you decide whether to adjust bids, improve the listing or address a stock issue first.</p>
+          <div class="st-actions">
+            <a class="st-action" href="#lp-inline-form" data-open-review>Request a review →</a>
+            <a class="st-alt" href="/#audit">Try the AI listing audit</a>
+          </div>
         </div>
-        <div class="modal-step-label" id="modal-step-label">Step 1 of 2 &mdash; Your Info</div>
+        <aside class="cv-example">
+          <span class="st-kicker">Example review</span>
+          <h2>Can this product afford a $2 click?</h2>
+          <dl>
+            <div><dt>Profit per order before ads</dt><dd>$15</dd></div>
+            <div><dt>Orders per 100 clicks</dt><dd>10</dd></div>
+            <div><dt>Break-even cost per click</dt><dd>$1.50</dd></div>
+          </dl>
+          <p>At $2 a click, those 10 orders cost $200 in ads and earn $150 before ads. We’d look for ways to close the $50 gap before spending more.</p>
+          <a class="cv-help" href="/amazon-ppc-management#st-bid">Try your numbers →</a>
+        </aside>
+      </div>
+    </section>
+    <div class="cv-wrap cv-logos" aria-label="SellTru clients">
+      <span>Brands we’ve worked with</span>
+      <img width="370" height="132" loading="lazy" class="lp-m-logo" src="/img/brand-marks/vital.webp" alt="Vital">
+      <img width="417" height="131" loading="lazy" class="lp-m-logo" src="/img/clients/processed/door-daddy.webp" alt="Door Daddy">
+      <img width="1861" height="250" loading="lazy" class="lp-m-logo" src="/img/brand-marks/applied-vision-sports.webp" alt="Applied Vision Sports">
+      <img width="770" height="275" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/brand-marks/nuts-on-the-run.webp" alt="Nuts on the Run">
+      <img width="1534" height="548" loading="lazy" class="lp-m-logo" src="/img/brand-marks/veeboards.webp" alt="Veeboards">
+      <img width="527" height="173" loading="lazy" class="lp-m-logo" src="/img/clients/processed/nds-logo.webp" alt="NDS">
+    </div>
+    <section class="cv-wrap cv-process">
+      <span class="st-kicker">During the review</span>
+      <h2>Three questions guide the call</h2>
+      <div class="cv-trio">
+        <article>
+          <span class="cv-index">01</span>
+          <h3>Which clicks pay off?</h3>
+          <p>We compare what each order earns with what it costs to win. If you share a search term report, we can look for expensive queries that rarely convert.</p>
+        </article>
+        <article>
+          <span class="cv-index">02</span>
+          <h3>Where do shoppers hesitate?</h3>
+          <p>We read the listing as a shopper would. Can someone tell the size, pack count and fit from the first image and title?</p>
+        </article>
+        <article>
+          <span class="cv-index">03</span>
+          <h3>What should change first?</h3>
+          <p>A bid increase makes little sense if stock runs out next week. We check your constraints and agree on one test and a measure of success.</p>
+        </article>
+      </div>
+    </section>
+    <section class="cv-proof">
+      <div class="cv-wrap">
+        <div class="cv-row">
+          <div>
+            <span class="st-kicker">Client results</span>
+            <h2>Two different paths to growth</h2>
+          </div>
+          <a class="cv-help" href="/case-studies">All case studies →</a>
+        </div>
+        <div class="cv-pair">
+          <a href="/case-studies#amazon-peak">
+            <div>
+              <span class="st-kicker">Amazon</span>
+              <h3>$617K in 30 days</h3>
+              <p>We moved budget to searches that generated orders and updated product pages.</p>
+              <span class="cv-help">Read the Amazon story →</span>
+            </div>
+            <img src="/img/amazon-marketing-report.webp" loading="lazy" width="780" height="546" alt="Seller Central report showing sales up 39% year over year">
+          </a>
+          <a href="/case-studies#walmart-scale">
+            <div>
+              <span class="st-kicker">Walmart</span>
+              <h3>$1K to $150K a month</h3>
+              <p>We rebuilt item pages for Walmart search and switched to faster fulfillment.</p>
+              <span class="cv-help">Read the Walmart story →</span>
+            </div>
+            <img src="/img/walmart-marketing-report.webp" loading="lazy" width="780" height="546" alt="Seller Center report showing sales above $125K on the way to $150K a month">
+          </a>
+        </div>
+      </div>
+    </section>
+    <section id="lp-inline-form" class="cv-wrap cv-review">
+      <div>
+        <span class="st-kicker">Get started</span>
+        <h2>Which product should we look at first?</h2>
+        <p>After you send your details, you can select a time to talk. Bring a public listing link. Keep account passwords private.</p>
+        <p>Prefer to start with an email? The <a class="cv-help" href="/#audit">AI listing audit</a> reviews your public product copy without a call.</p>
+      </div>
+      <div class="cv-paper cv-request" data-review="lp">
+        <h2 id="lp-title">Request a free review</h2>
+        <div class="cv-progress"><span></span></div>
+        <p class="cv-note" role="status" id="lp-step-label">Step 1 of 2 · Contact details</p>
+        <form id="lp-form" novalidate data-clarity-mask="true">
+          <div class="lp-step-panel active" id="lp-step-1">
+            <div class="lp-fields-row">
+              <div class="lp-field">
+                <label for="lp-fname">First name <span class="req">*</span></label>
+                <input class="lp-input" type="text" id="lp-fname" name="first-name" placeholder="Jane" required autocomplete="given-name">
+              </div>
+              <div class="lp-field">
+                <label for="lp-lname">Last name <span class="req">*</span></label>
+                <input class="lp-input" type="text" id="lp-lname" name="last-name" placeholder="Smith" required autocomplete="family-name">
+              </div>
+            </div>
+            <div class="lp-field">
+              <label for="lp-email">Work email <span class="req">*</span></label>
+              <input class="lp-input" type="email" id="lp-email" name="email" placeholder="you@company.com" required autocomplete="email">
+            </div>
+            <div class="lp-field">
+              <label for="lp-phone">Phone (optional)</label>
+              <input class="lp-input" type="tel" id="lp-phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel">
+            </div>
+            <button type="button" class="lp-submit-btn" id="lp-next-btn">Continue to brand details →</button>
+          </div>
 
-        <form id="modal-form" novalidate>
+          <div class="lp-step-panel" id="lp-step-2">
+            <div class="lp-field">
+              <label for="lp-company">Brand name <span class="req">*</span></label>
+              <input class="lp-input" type="text" id="lp-company" name="company" placeholder="Your Brand LLC" required autocomplete="organization">
+            </div>
+            <div class="lp-field">
+              <label for="lp-marketplace">Marketplace <span class="req">*</span></label>
+              <select class="lp-select" id="lp-marketplace" name="marketplace" required>
+                <option value="" disabled selected>Select marketplace…</option>
+                <option value="amazon">Amazon only</option>
+                <option value="walmart">Walmart.com only</option>
+                <option value="both">Both Amazon and Walmart.com</option>
+              </select>
+            </div>
+            <div class="lp-field">
+              <label for="lp-revenue">Annual marketplace revenue <span class="req">*</span></label>
+              <select class="lp-select" id="lp-revenue" name="revenue" required>
+                <option value="" disabled selected>Select range…</option>
+                <option value="under-250k">Under $250K</option>
+                  <option value="250k-1m">$250K to $1M</option>
+                <option value="1m-5m">$1M to $5M</option>
+                <option value="5m-20m">$5M to $20M</option>
+                <option value="over-20m">Over $20M</option>
+              </select>
+            </div>
+            <div class="lp-field">
+              <label for="lp-adspend">Monthly ad spend <span class="cv-optional">(optional)</span></label>
+              <select class="lp-select" id="lp-adspend" name="adspend">
+                <option value="" disabled selected>Select range…</option>
+                <option value="under-2k">Under $2K/mo</option>
+                <option value="2k-10k">$2K to $10K/mo</option>
+                <option value="10k-50k">$10K to $50K/mo</option>
+                <option value="50k-plus">$50K+/mo</option>
+              </select>
+            </div>
+            <div class="lp-btn-row">
+              <button type="button" class="lp-back-btn" id="lp-back-btn">Back</button>
+              <button type="submit" class="lp-submit-btn" id="lp-submit-btn">Request my review</button>
+            </div>
+          </div>
+        </form>
+        <p id="lp-error" role="alert"></p>
+        <p class="cv-note" id="lp-form-note">We use your details to follow up about your review.</p>
+        <div id="lp-success" tabindex="-1" hidden>
+          <h3>We received your request.</h3>
+          <p>Choose a time for your 30-minute call with our team.</p>
+          <a class="st-action" href="/audit-thanks#cv-dock">Schedule the review →</a>
+        </div>
+      </div>
+    </section>
+    <dialog id="audit-modal" aria-labelledby="modal-title">
+      <button class="cv-close" aria-label="Close" type="button">×</button>
+      <div class="cv-paper cv-request" data-review="modal">
+        <h2 id="modal-title">Request a free review</h2>
+        <div class="cv-progress"><span></span></div>
+        <p class="cv-note" role="status" id="modal-step-label">Step 1 of 2 · Contact details</p>
+        <form id="modal-form" novalidate data-clarity-mask="true">
 
           <!-- Step 1: Contact Info -->
           <div class="modal-step active" id="modal-step-1">
             <div class="modal-fields-row">
               <div class="modal-field">
-                <label for="m-fname">First Name <span class="req">*</span></label>
-                <input class="modal-input" type="text" id="m-fname" name="first-name" placeholder="Enter your name" required autocomplete="given-name">
+                <label for="m-fname">First name <span class="req">*</span></label>
+                <input class="modal-input" type="text" id="m-fname" name="first-name" placeholder="Jane" required autocomplete="given-name">
               </div>
               <div class="modal-field">
-                <label for="m-lname">Last Name <span class="req">*</span></label>
-                <input class="modal-input" type="text" id="m-lname" name="last-name" placeholder="Enter your last name" required autocomplete="family-name">
+                <label for="m-lname">Last name <span class="req">*</span></label>
+                <input class="modal-input" type="text" id="m-lname" name="last-name" placeholder="Smith" required autocomplete="family-name">
               </div>
             </div>
             <div class="modal-field">
-              <label for="m-email">Email Address <span class="req">*</span></label>
-              <input class="modal-input" type="email" id="m-email" name="email" placeholder="Enter your email address" required autocomplete="email">
+              <label for="m-email">Work email <span class="req">*</span></label>
+              <input class="modal-input" type="email" id="m-email" name="email" placeholder="you@company.com" required autocomplete="email">
             </div>
             <div class="modal-field">
               <label for="m-phone">Phone (optional)</label>
@@ -389,13 +246,13 @@
           <!-- Step 2: Qualifying Questions -->
           <div class="modal-step" id="modal-step-2">
             <div class="modal-field">
-              <label for="m-company">Brand Name <span class="req">*</span></label>
+              <label for="m-company">Brand name <span class="req">*</span></label>
               <input class="modal-input" type="text" id="m-company" name="company" placeholder="Your Brand LLC" required autocomplete="organization">
             </div>
             <div class="modal-field">
-              <label for="m-marketplace">Which marketplace(s) are you on? <span class="req">*</span></label>
+              <label for="m-marketplace">Marketplace <span class="req">*</span></label>
               <select class="modal-select" id="m-marketplace" name="marketplace" required>
-                <option value="" disabled selected>Select marketplace...</option>
+                <option value="" disabled selected>Select marketplace…</option>
                 <option value="amazon">Amazon only</option>
                 <option value="walmart">Walmart.com only</option>
                 <option value="both">Both Amazon and Walmart.com</option>
@@ -404,17 +261,18 @@
             <div class="modal-field">
               <label for="m-revenue">Annual marketplace revenue <span class="req">*</span></label>
               <select class="modal-select" id="m-revenue" name="revenue" required>
-                <option value="" disabled selected>Select range...</option>
-                <option value="250k-1m">$250K to $1M</option>
+                <option value="" disabled selected>Select range…</option>
+                <option value="under-250k">Under $250K</option>
+                  <option value="250k-1m">$250K to $1M</option>
                 <option value="1m-5m">$1M to $5M</option>
                 <option value="5m-20m">$5M to $20M</option>
                 <option value="over-20m">Over $20M</option>
               </select>
             </div>
             <div class="modal-field">
-              <label for="m-adspend">Monthly ad spend <span style="opacity:.65;font-weight:400;text-transform:none">(optional)</span></label>
+              <label for="m-adspend">Monthly ad spend <span class="cv-optional">(optional)</span></label>
               <select class="modal-select" id="m-adspend" name="adspend">
-                <option value="" disabled selected>Select range...</option>
+                <option value="" disabled selected>Select range…</option>
                 <option value="under-2k">Under $2K/mo</option>
                 <option value="2k-10k">$2K to $10K/mo</option>
                 <option value="10k-50k">$10K to $50K/mo</option>
@@ -428,229 +286,19 @@
           </div>
 
         </form>
-
-        <!-- Success State -->
-        <div class="modal-success" id="modal-success">
-          <h3>Application received.</h3>
-          <p>Book a call now while you're here &mdash; no waiting, no back-and-forth.</p>
-          <div class="calendly-inline-widget" data-url="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1" style="min-width:280px;height:700px;"></div>
+        <p id="modal-error" role="alert"></p>
+        <p class="cv-note" id="modal-form-note">We use your details to follow up about your review.</p>
+        <div id="modal-success" tabindex="-1" hidden>
+          <h3>We received your request.</h3>
+          <p>Choose a time for your 30-minute call with our team.</p>
+          <a class="st-action" href="/audit-thanks#cv-dock">Schedule the review →</a>
         </div>
-
-        <p class="modal-form-note" id="modal-form-note">No spam. No pitch calls. We review every application personally.</p>
       </div>
-    </div>
-  </div>
-
-  <!-- SLIM LOGO BAR -->
-  <a class="st-skip" href="#st-content">Skip to content</a>
-<header class="st-head" id="st-top">
-  <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
-  <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
-  <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
-</header>
-<div id="st-content" tabindex="-1"></div>
-
-  <!-- HERO -->
-  <section class="st-hero">
-  <div class="st-layout">
-    <div>
-      <span class="st-kicker">Free account review</span>
-      <h1>Where is your account <em>losing money?</em></h1>
-      <p>Apply for a review with our Amazon and Walmart team. We’ll look for wasted spend, weak listings and stock issues, then walk you through what to tackle first.</p>
-      <div class="st-actions"><button class="st-action" onclick="openAuditModal()">Apply for a free review →</button><a class="st-alt" href="/#audit">Try the AI listing audit</a></div>
-    </div>
-    <div class="st-panel st-steps"><span class="st-kicker">Our approach</span><strong>Where we start</strong><ol><li>Choose a priority product</li><li>Review the numbers together</li><li>Decide what to change first</li></ol><a class="st-go" href="/case-studies">See client results →</a></div>
-  </div>
-</section>
-
-  <!-- SCROLLING LOGOS -->
-  <div class="lp-marquee">
-    <div class="lp-marquee-inner">
-      <div class="lp-marquee-track">
-        <div class="lp-m-item"><img width="442" height="158" loading="lazy" class="lp-m-logo" src="/img/clients/processed/attackletics.webp" alt="Attackletics"></div>
-        <div class="lp-m-item"><img width="417" height="131" loading="lazy" class="lp-m-logo" src="/img/clients/processed/door-daddy.webp" alt="Door Daddy"></div>
-        <div class="lp-m-item"><img width="1861" height="250" loading="lazy" class="lp-m-logo" src="/img/brand-marks/applied-vision-sports.webp" alt="Applied Vision Sports"></div>
-        <div class="lp-m-item"><img width="770" height="275" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/brand-marks/nuts-on-the-run.webp" alt="Nuts on the Run"></div>
-        <div class="lp-m-item"><img width="1534" height="548" loading="lazy" class="lp-m-logo" src="/img/brand-marks/veeboards.webp" alt="Veeboards"></div>
-        <div class="lp-m-item"><img width="527" height="173" loading="lazy" class="lp-m-logo" src="/img/clients/processed/nds-logo.webp" alt="NDS"></div>
-        <div class="lp-m-item"><img width="240" height="86" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/clients/processed/light.bio.webp" alt="Light.bio"></div>
-        <div class="lp-m-item"><img width="2209" height="789" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/brand-marks/helmet-logo-750x750.webp" alt="Helmet Brand"></div>
-        <div class="lp-m-item"><img width="1296" height="463" loading="lazy" class="lp-m-logo" src="/img/brand-marks/WATER_BORN_FB_PROFILE_01.webp" alt="Water Born"></div>
-        <div class="lp-m-item"><img width="713" height="234" loading="lazy" class="lp-m-logo" src="/img/brand-marks/primal1.webp" alt="Primal Prelude"></div>
-        <div class="lp-m-item"><img width="249" height="89" loading="lazy" class="lp-m-logo" src="/img/clients/processed/sol717.webp" alt="Sol 717"></div>
-        <div class="lp-m-item"><img width="730" height="261" loading="lazy" class="lp-m-logo" src="/img/brand-marks/vital.webp" alt="Vital+"></div>
-        <!-- Duplicate for seamless loop -->
-        <div class="lp-m-item"><img width="442" height="158" loading="lazy" class="lp-m-logo" src="/img/clients/processed/attackletics.webp" alt="Attackletics"></div>
-        <div class="lp-m-item"><img width="417" height="131" loading="lazy" class="lp-m-logo" src="/img/clients/processed/door-daddy.webp" alt="Door Daddy"></div>
-        <div class="lp-m-item"><img width="1861" height="250" loading="lazy" class="lp-m-logo" src="/img/brand-marks/applied-vision-sports.webp" alt="Applied Vision Sports"></div>
-        <div class="lp-m-item"><img width="770" height="275" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/brand-marks/nuts-on-the-run.webp" alt="Nuts on the Run"></div>
-        <div class="lp-m-item"><img width="1534" height="548" loading="lazy" class="lp-m-logo" src="/img/brand-marks/veeboards.webp" alt="Veeboards"></div>
-        <div class="lp-m-item"><img width="527" height="173" loading="lazy" class="lp-m-logo" src="/img/clients/processed/nds-logo.webp" alt="NDS"></div>
-        <div class="lp-m-item"><img width="240" height="86" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/clients/processed/light.bio.webp" alt="Light.bio"></div>
-        <div class="lp-m-item"><img width="2209" height="789" loading="lazy" class="lp-m-logo lp-m-logo-lg" src="/img/brand-marks/helmet-logo-750x750.webp" alt="Helmet Brand"></div>
-        <div class="lp-m-item"><img width="1296" height="463" loading="lazy" class="lp-m-logo" src="/img/brand-marks/WATER_BORN_FB_PROFILE_01.webp" alt="Water Born"></div>
-        <div class="lp-m-item"><img width="713" height="234" loading="lazy" class="lp-m-logo" src="/img/brand-marks/primal1.webp" alt="Primal Prelude"></div>
-        <div class="lp-m-item"><img width="249" height="89" loading="lazy" class="lp-m-logo" src="/img/clients/processed/sol717.webp" alt="Sol 717"></div>
-        <div class="lp-m-item"><img width="730" height="261" loading="lazy" class="lp-m-logo" src="/img/brand-marks/vital.webp" alt="Vital+"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- HOW IT WORKS -->
-  <section class="lp-hiw">
-    <div class="lp-section-tag">The Process</div>
-    <h2 class="lp-section-title">How It <span>Works</span></h2>
-    <div class="lp-hiw-grid">
-      <div class="lp-step">
-        <div class="lp-step-icon">
-          <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
-        </div>
-        <div class="lp-step-num">Step 1</div>
-        <div class="lp-step-title">Book Your Free Audit</div>
-        <p>Apply for a 45-minute strategy session designed for established Amazon and Walmart brands. We ask you for the essentials so we can focus on what matters. From there, we prepare a data-backed review of your ad accounts before you even get on the call.</p>
-      </div>
-      <div class="lp-step">
-        <div class="lp-step-icon">
-          <svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
-        </div>
-        <div class="lp-step-num">Step 2</div>
-        <div class="lp-step-title">Review the biggest costs</div>
-        <p>You get a detailed growth roadmap showing how to increase conversion rates, improve ROAS, and scale profitably on Amazon and Walmart. Clear priorities, campaign fixes, and execution guidance your team can act on, built from managing 50+ marketplace brands.</p>
-      </div>
-      <div class="lp-step">
-        <div class="lp-step-icon">
-          <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z"/></svg>
-        </div>
-        <div class="lp-step-num">Step 3</div>
-        <div class="lp-step-title">Choose the first change to test</div>
-        <p>By scaling only what is already proven, your Amazon and Walmart accounts reward you with better traffic, higher conversion, and compounding results. Most brands see meaningful performance lifts within 90 days while you regain time, confidence, and control over the business.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- REAL RESULTS -->
-  <section class="lp-results">
-    <div class="lp-results-inner">
-      <div class="lp-results-hdr">
-        <div class="lp-section-tag">Real Results</div>
-        <h2 class="lp-section-title">Real Results From <span>Real Brand Owners</span></h2>
-        <p class="lp-section-sub" style="margin:0 auto">These are screenshots from actual client accounts. No stock images, no made-up numbers.</p>
-      </div>
-
-      <div class="lp-proof-masonry">
-        <div class="lp-proof-img"><img width="938" height="1677" loading="lazy" src="/img/proof/donovan-scale.webp" alt="Client Slack — $17K day, Donovan Lagarde praising the team"></div>
-        <div class="lp-proof-img"><img width="1022" height="1538" loading="lazy" src="/img/proof/first100k.webp" alt="Client Slack — Chris celebrating first $100K month"></div>
-        <div class="lp-proof-img"><img width="1089" height="1445" loading="lazy" src="/img/proof/rodger.webp" alt="Client message — results from Selltru campaigns"></div>
-        <div class="lp-proof-img"><img width="1485" height="1059" loading="lazy" src="/img/proof/sp.webp" alt="Client review — Selltru SP campaigns, performance and ROI improve every month"></div>
-        <div class="lp-proof-img"><img width="1486" height="1058" loading="lazy" src="/img/proof/thanks.webp" alt="Client message — Prime Sale amazing job"></div>
-        <div class="lp-proof-img"><img width="1486" height="1058" loading="lazy" src="/img/proof/selltru-dsp-client-review.webp" alt="Client review — Selltru DSP team most knowledgeable and experienced in Amazon space"></div>
-        <div class="lp-proof-img"><img width="1486" height="1059" loading="lazy" src="/img/proof/nootropics.webp" alt="Client message — 100% profit growth, 75% conversion growth, 115% sales growth in under 1 week"></div>
-      </div>
-
-      <div class="lp-proof-masonry">
-        <div class="lp-proof-img"><img width="1179" height="2451" loading="lazy" src="/img/proof/amazon-dsp-39-yoy-growth.webp" alt="Amazon Seller Central — $617.5K product sales in 30 days, up 39% year over year"></div>
-        <div class="lp-proof-img"><img width="1179" height="2420" loading="lazy" src="/img/proof/660938818_1286417760101598_758258788650045617_n.webp" alt="Amazon Seller Central — $4.762M product sales over 12 months, up 47%"></div>
-        <div class="lp-proof-img"><img width="1280" height="363" loading="lazy" src="/img/proof/5-11.webp" alt="Amazon sales snapshot — $1,181,827 in ordered product sales over 12 months"></div>
-        <div class="lp-proof-img"><img width="1280" height="493" loading="lazy" src="/img/proof/12acos.webp" alt="Amazon PPC dashboard — $169,242 in sales at 12.18% ACOS"></div>
-        <div class="lp-proof-img"><img width="1100" height="2240" loading="lazy" src="/img/proof/667299012_1291597772916930_7187615870286680459_n.webp" alt="Amazon Seller Central — $3.365M product sales over 12 months, up 40%"></div>
-        <div class="lp-proof-img"><img width="526" height="1079" loading="lazy" src="/img/proof/668584847_1288717626538278_4964078251286251879_n.webp" alt="Amazon Seller Central — $534.2K product sales in 30 days, up 39% year over year"></div>
-        <div class="lp-proof-img"><img width="1100" height="2260" loading="lazy" src="/img/proof/amazon-310k-sales-76-yoy.webp" alt="Amazon Seller Central — $310.3K product sales in 30 days, up 76% year over year"></div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- INLINE FORM -->
-  <section class="lp-inline-form" id="lp-inline-form">
-    <div class="lp-inline-form-hdr">
-      <h2>Apply for Your <span>Free Audit</span> Today</h2>
-      <p>We only accept 3 new brands per month. If the timing is right, let us take a look.</p>
-    </div>
-    <div class="lp-form-card">
-      <div class="lp-progress-bar">
-        <div class="lp-progress-fill" id="lp-progress" style="width:40%"></div>
-      </div>
-      <div class="lp-step-label" id="lp-step-label">Step 1 of 2 &mdash; Your Info</div>
-
-      <form id="lp-form" novalidate>
-        <div class="lp-step-panel active" id="lp-step-1">
-          <div class="lp-fields-row">
-            <div class="lp-field">
-              <label for="lp-fname">First Name <span class="req">*</span></label>
-              <input class="lp-input" type="text" id="lp-fname" name="first-name" placeholder="Enter your name" required autocomplete="given-name">
-            </div>
-            <div class="lp-field">
-              <label for="lp-lname">Last Name <span class="req">*</span></label>
-              <input class="lp-input" type="text" id="lp-lname" name="last-name" placeholder="Enter your last name" required autocomplete="family-name">
-            </div>
-          </div>
-          <div class="lp-field">
-            <label for="lp-email">Email Address <span class="req">*</span></label>
-            <input class="lp-input" type="email" id="lp-email" name="email" placeholder="Enter your email address" required autocomplete="email">
-          </div>
-          <div class="lp-field">
-            <label for="lp-phone">Phone (optional)</label>
-            <input class="lp-input" type="tel" id="lp-phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel">
-          </div>
-          <button type="button" class="lp-submit-btn" id="lp-next-btn">Continue to brand details →</button>
-        </div>
-
-        <div class="lp-step-panel" id="lp-step-2">
-          <div class="lp-field">
-            <label for="lp-company">Brand Name <span class="req">*</span></label>
-            <input class="lp-input" type="text" id="lp-company" name="company" placeholder="Your Brand LLC" required autocomplete="organization">
-          </div>
-          <div class="lp-field">
-            <label for="lp-marketplace">Which marketplace(s) are you on? <span class="req">*</span></label>
-            <select class="lp-select" id="lp-marketplace" name="marketplace" required>
-              <option value="" disabled selected>Select marketplace...</option>
-              <option value="amazon">Amazon only</option>
-              <option value="walmart">Walmart.com only</option>
-              <option value="both">Both Amazon and Walmart.com</option>
-            </select>
-          </div>
-          <div class="lp-field">
-            <label for="lp-revenue">Annual marketplace revenue <span class="req">*</span></label>
-            <select class="lp-select" id="lp-revenue" name="revenue" required>
-              <option value="" disabled selected>Select range...</option>
-              <option value="250k-1m">$250K to $1M</option>
-              <option value="1m-5m">$1M to $5M</option>
-              <option value="5m-20m">$5M to $20M</option>
-              <option value="over-20m">Over $20M</option>
-            </select>
-          </div>
-          <div class="lp-field">
-            <label for="lp-adspend">Monthly ad spend <span style="opacity:.65;font-weight:400;text-transform:none">(optional)</span></label>
-            <select class="lp-select" id="lp-adspend" name="adspend">
-              <option value="" disabled selected>Select range...</option>
-              <option value="under-2k">Under $2K/mo</option>
-              <option value="2k-10k">$2K to $10K/mo</option>
-              <option value="10k-50k">$10K to $50K/mo</option>
-              <option value="50k-plus">$50K+/mo</option>
-            </select>
-          </div>
-          <div class="lp-btn-row">
-            <button type="button" class="lp-back-btn" id="lp-back-btn">Back</button>
-            <button type="submit" class="lp-submit-btn" id="lp-submit-btn">Request my review</button>
-          </div>
-        </div>
-      </form>
-
-      <div class="lp-success" id="lp-success">
-        <h3>Application received.</h3>
-        <p>Book a call now while you're here &mdash; no waiting, no back-and-forth.</p>
-        <div class="calendly-inline-widget" data-url="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1" style="min-width:280px;height:700px;"></div>
-      </div>
-
-      <p class="lp-form-note" id="lp-form-note">No spam. No pitch calls. We review every application personally.</p>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
+    </dialog>
+  </main>
   <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>
@@ -674,198 +322,5 @@
   <div class="st-bottom"><span>© 2026 SellTru</span><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About us</a><a href="/">Home</a></div>
   <small>Amazon, Amazon Ads, and all related logos are trademarks of Amazon.com, Inc., or its affiliates.</small>
 </footer>
-
-  <script>
-    /* ── Modal open / close ────────────────────────────────── */
-    function openAuditModal() {
-      var m = document.getElementById('audit-modal');
-      m.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      // Reset to step 1 each time it opens
-      resetModal();
-      document.getElementById('m-fname').focus();
-    }
-    document.getElementById('audit-modal').addEventListener('keydown', function (event) {
-      if (event.key !== 'Tab') return;
-      const controls = [...this.querySelectorAll('input,select,button,a[href],iframe')]
-        .filter(el => el.offsetWidth && !el.disabled && el.tabIndex >= 0);
-      const first = controls[0], last = controls[controls.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    });
-    function closeAuditModal() {
-      document.getElementById('audit-modal').classList.add('hidden');
-      document.body.style.overflow = '';
-      document.querySelector('.st-actions button').focus();
-    }
-    function resetModal() {
-      document.getElementById('modal-step-1').classList.add('active');
-      document.getElementById('modal-step-2').classList.remove('active');
-      document.getElementById('modal-success').style.display = 'none';
-      document.querySelector('.modal-box').classList.remove('modal-box-calendly');
-      document.getElementById('modal-step-label').style.display = '';
-      document.querySelector('.modal-progress-bar').style.display = '';
-      document.getElementById('modal-form').style.display = '';
-      document.getElementById('modal-form-note').style.display = '';
-      document.getElementById('modal-progress').style.width = '40%';
-      document.getElementById('modal-step-label').textContent = 'Step 1 of 2 — Your Info';
-      // Clear fields
-      document.getElementById('modal-form').reset();
-      var btn = document.getElementById('modal-submit-btn');
-      btn.disabled = false;
-      btn.textContent = 'Request my review';
-      btn.style.background = '';
-    }
-    // Close on Escape key
-    document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape' && !document.getElementById('audit-modal').classList.contains('hidden')) closeAuditModal();
-    });
-
-    /* ── Step 1 to Step 2 ──────────────────────────────────── */
-    document.getElementById('modal-next-btn').addEventListener('click', function() {
-      var step1 = document.getElementById('modal-step-1');
-      var valid = true;
-      step1.querySelectorAll('[required]').forEach(function(f) {
-        f.style.borderColor = '';
-        if (!f.value.trim()) {
-          f.style.borderColor = '#EF4444';
-          if (valid) f.focus();
-          valid = false;
-        } else if (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value)) {
-          f.style.borderColor = '#EF4444';
-          if (valid) f.focus();
-          valid = false;
-        }
-      });
-      if (!valid) return;
-      step1.classList.remove('active');
-      document.getElementById('modal-step-2').classList.add('active');
-      document.getElementById('modal-progress').style.width = '80%';
-      document.getElementById('modal-step-label').textContent = 'Step 2 of 2 — Your Business';
-    });
-
-    /* ── Back button ───────────────────────────────────────── */
-    document.getElementById('modal-back-btn').addEventListener('click', function() {
-      document.getElementById('modal-step-2').classList.remove('active');
-      document.getElementById('modal-step-1').classList.add('active');
-      document.getElementById('modal-progress').style.width = '40%';
-      document.getElementById('modal-step-label').textContent = 'Step 1 of 2 — Your Info';
-    });
-
-    /* ── Formspree submission ────────────────────────────────── */
-    document.getElementById('modal-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      var btn = document.getElementById('modal-submit-btn');
-      // Validate step 2 fields
-      var step2 = document.getElementById('modal-step-2');
-      var valid = true;
-      step2.querySelectorAll('[required]').forEach(function(f) {
-        f.style.borderColor = '';
-        if (!f.value.trim()) {
-          f.style.borderColor = '#EF4444';
-          if (valid) f.focus();
-          valid = false;
-        }
-      });
-      if (!valid) return;
-      btn.disabled = true;
-      btn.textContent = 'Submitting...';
-      var data = {source: 'Free account review'};
-      new FormData(this).forEach(function(v, k) {
-        if ((k.charAt(0) === '_' && k !== '_gotcha') || k === 'source') return;
-        if (v) data[k] = v;
-      });
-      fetch('https://formspree.io/f/xlgakqbq', {
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(data)
-      })
-      .then(function(r) {
-        if (r.ok) {
-          if (window.gtag) gtag('event','generate_lead',{event_category:'conversion',event_label:'free_audit_modal'});
-          if (window.oaiq) oaiq('measure','registration_completed',{type:'customer_action'});
-          document.getElementById('modal-form').style.display = 'none';
-          document.getElementById('modal-form-note').style.display = 'none';
-          document.getElementById('modal-step-label').style.display = 'none';
-          document.querySelector('.modal-progress-bar').style.display = 'none';
-          var success = document.getElementById('modal-success');
-          success.style.display = 'block';
-          document.querySelector('.modal-box').classList.add('modal-box-calendly');
-          document.getElementById('modal-progress').style.width = '100%';
-          window.selltruLoadCalendly(function(){if (window.Calendly && window.Calendly.initInlineWidget) { var calEl = success.querySelector('.calendly-inline-widget'); if (calEl) Calendly.initInlineWidget({ url: calEl.dataset.url, parentElement: calEl }); }});
-        } else { throw 0; }
-      })
-      .catch(function() {
-        btn.disabled = false;
-        btn.textContent = 'Error. Try Again.';
-        btn.style.background = '#EF4444';
-        setTimeout(function(){ btn.textContent='Request my review'; btn.style.background=''; btn.disabled=false; }, 4000);
-      });
-    });
-
-    /* ── Inline form: Step 1 to Step 2 ─────────────────────── */
-    document.getElementById('lp-next-btn').addEventListener('click', function() {
-      var step1 = document.getElementById('lp-step-1');
-      var valid = true;
-      step1.querySelectorAll('[required]').forEach(function(f) {
-        f.style.borderColor = '';
-        if (!f.value.trim()) { f.style.borderColor='#EF4444'; if(valid) f.focus(); valid=false; }
-        else if (f.type==='email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value)) { f.style.borderColor='#EF4444'; if(valid) f.focus(); valid=false; }
-      });
-      if (!valid) return;
-      step1.classList.remove('active');
-      document.getElementById('lp-step-2').classList.add('active');
-      document.getElementById('lp-progress').style.width = '80%';
-      document.getElementById('lp-step-label').textContent = 'Step 2 of 2 — Your Business';
-    });
-
-    /* ── Inline form: Back ──────────────────────────────────── */
-    document.getElementById('lp-back-btn').addEventListener('click', function() {
-      document.getElementById('lp-step-2').classList.remove('active');
-      document.getElementById('lp-step-1').classList.add('active');
-      document.getElementById('lp-progress').style.width = '40%';
-      document.getElementById('lp-step-label').textContent = 'Step 1 of 2 — Your Info';
-    });
-
-    /* ── Inline form: Submit ────────────────────────────────── */
-    document.getElementById('lp-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      var btn = document.getElementById('lp-submit-btn');
-      var step2 = document.getElementById('lp-step-2');
-      var valid = true;
-      step2.querySelectorAll('[required]').forEach(function(f) {
-        f.style.borderColor = '';
-        if (!f.value.trim()) { f.style.borderColor='#EF4444'; if(valid) f.focus(); valid=false; }
-      });
-      if (!valid) return;
-      btn.disabled = true; btn.textContent = 'Submitting...';
-      var data = {source: 'Free account review'};
-      new FormData(this).forEach(function(v,k){ if((k.charAt(0)==='_'&&k!=='_gotcha')||k==='source')return; if(v) data[k]=v; });
-      fetch('https://formspree.io/f/xlgakqbq',{
-        method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(data)
-      }).then(function(r){
-        if(r.ok){
-          if(window.gtag) gtag('event','generate_lead',{event_category:'conversion',event_label:'lp_inline_form'});
-          if(window.oaiq) oaiq('measure','registration_completed',{type:'customer_action'});
-          document.getElementById('lp-form').style.display='none';
-          document.getElementById('lp-form-note').style.display='none';
-          document.getElementById('lp-step-label').style.display='none';
-          document.querySelector('.lp-progress-bar').style.display='none';
-          document.getElementById('lp-success').style.display='block';
-          document.getElementById('lp-progress').style.width='100%';
-          window.selltruLoadCalendly(function(){if (window.Calendly && window.Calendly.initInlineWidget) { var lpCalEl = document.querySelector('#lp-success .calendly-inline-widget'); if (lpCalEl) Calendly.initInlineWidget({ url: lpCalEl.dataset.url, parentElement: lpCalEl }); }});
-        } else { throw 0; }
-      }).catch(function(){
-        btn.disabled=false; btn.textContent='Error. Try Again.'; btn.style.background='#EF4444';
-        setTimeout(function(){btn.textContent='Request my review';btn.style.background='';btn.disabled=false;},4000);
-      });
-    });
-  </script>
 </body>
 </html>

@@ -35,215 +35,14 @@
   }
   </script>
 
-  <style>
-    .cs-shot { margin-top: 28px; }
-    .cs-shot img { width: 100%; height: auto; max-width: 460px; border-radius: 14px; border: 1px solid #E2E8F0; display: block; }
-    .cs-shot-caption { font-size: 13px; color: #64748B; margin-top: 8px; }
-    .proof-wall { padding: 96px 0; background: #F8FAFC; }
-    .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
-    .proof-grid img { width: 100%; height: auto; border-radius: 12px; border: 1px solid #E2E8F0; display: block; background: #fff; }
-    @media (max-width: 860px) { .proof-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 560px) { .proof-grid { grid-template-columns: 1fr; } }
-
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.revealed { opacity: 1; transform: none; }
-
-    /* Stats bar */
-    .cs-stats-bar {
-      background: var(--navy);
-      padding: 52px 0;
-    }
-    .cs-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-      text-align: center;
-    }
-    .cs-stat {
-      padding: 0 24px;
-      border-right: 1px solid rgba(255,255,255,0.1);
-    }
-    .cs-stat:last-child { border-right: none; }
-    .cs-stat-number {
-      font-family: var(--font-head);
-      font-size: clamp(28px, 3.5vw, 40px);
-      font-weight: 800;
-      color: #FF6B35;
-      line-height: 1.1;
-      margin-bottom: 6px;
-    }
-    .cs-stat-label {
-      font-size: 14px;
-      color: rgba(255,255,255,0.65);
-      line-height: 1.4;
-    }
-
-    /* Case study cards */
-    .cs-section {
-      padding: 96px 0;
-      border-bottom: 1px solid var(--gray-200);
-    }
-    .cs-section:last-child { border-bottom: none; }
-    .cs-section.alt { background: #F8F9FB; }
-
-    .cs-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 72px;
-      align-items: center;
-    }
-    .cs-inner.reverse { direction: rtl; }
-    .cs-inner.reverse > * { direction: ltr; }
-
-    .cs-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
-    .cs-platform {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 12px;
-      border-radius: 20px;
-    }
-    .cs-platform.amazon { background: rgba(26,86,219,0.1); color: var(--blue); }
-    .cs-platform.walmart { background: rgba(0,113,206,0.1); color: #0071CE; }
-    .cs-platform.both { background: rgba(255,107,53,0.1); color: #FF6B35; }
-    .cs-category {
-      font-size: 12px;
-      color: var(--text-light);
-      font-weight: 500;
-    }
-
-    .cs-content h2 {
-      font-family: var(--font-head);
-      font-size: clamp(22px, 2.8vw, 30px);
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.25;
-      margin-bottom: 16px;
-    }
-    .cs-content p {
-      font-size: 15px;
-      color: var(--text);
-      line-height: 1.8;
-      margin-bottom: 14px;
-    }
-    .cs-content h3 {
-      font-family: var(--font-head);
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--text-light);
-      margin: 24px 0 10px;
-    }
-    .cs-content ul {
-      padding-left: 0;
-      list-style: none;
-      margin-bottom: 0;
-    }
-    .cs-content ul li {
-      font-size: 15px;
-      color: var(--text);
-      line-height: 1.7;
-      padding: 6px 0 6px 22px;
-      position: relative;
-      border-bottom: 1px solid var(--gray-200);
-    }
-    .cs-content ul li:last-child { border-bottom: none; }
-    .cs-content ul li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      color: #FF6B35;
-      font-weight: 700;
-    }
-
-    /* Results panel */
-    .cs-results {
-      background: var(--navy);
-      border-radius: 20px;
-      padding: 40px 36px;
-    }
-    .cs-results-title {
-      font-family: var(--font-head);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: rgba(255,255,255,0.5);
-      margin-bottom: 28px;
-    }
-    .cs-result-item {
-      padding: 20px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-    .cs-result-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .cs-result-number {
-      font-family: var(--font-head);
-      font-size: clamp(30px, 3.5vw, 42px);
-      font-weight: 800;
-      color: #FF6B35;
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-    .cs-result-desc {
-      font-size: 14px;
-      color: rgba(255,255,255,0.65);
-      line-height: 1.5;
-    }
-    .cs-result-context {
-      font-size: 12px;
-      color: rgba(255,255,255,0.35);
-      margin-top: 3px;
-    }
-
-    /* Walmart case study uses blue accent */
-    .cs-results.cs-walmart { background: #003087; }
-    .cs-results.cs-walmart .cs-result-number { color: #4DA6FF; }
-
-    /* CTA section */
-    .cs-cta {
-      background: linear-gradient(135deg, #0D1B2A 0%, #1A3A5C 100%);
-      padding: 96px 0;
-      text-align: center;
-    }
-    .cs-cta h2 {
-      font-family: var(--font-head);
-      font-size: clamp(26px, 3.5vw, 40px);
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 16px;
-      line-height: 1.2;
-    }
-    .cs-cta p {
-      font-size: 17px;
-      color: rgba(255,255,255,0.65);
-      max-width: 520px;
-      margin: 0 auto 36px;
-      line-height: 1.7;
-    }
-
-    @media (max-width: 860px) {
-      .cs-inner { grid-template-columns: 1fr; gap: 40px; }
-      .cs-inner.reverse { direction: ltr; }
-      .cs-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 0; }
-      .cs-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 28px; }
-      .cs-stat:nth-child(2n) { border-right: none; }
-      .cs-stat:nth-last-child(-n+2) { border-bottom: none; }
-    }
-    @media (max-width: 500px) {
-      .cs-stats-grid { grid-template-columns: 1fr; }
-      .cs-stat { border-right: none; }
-    }
-      @media(max-width:600px){ .cs-section { padding: 48px 0 56px; } .cs-cta { padding: 48px 0 56px; } }
-  </style>
-  <script src="/js/components.js" defer></script>
+<script src="/js/components.js" defer></script>
   <!-- OpenAI Ads Pixel -->
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
     oaiq("init", { pixelId: "UeyzoKe3VtFvfSMqVPUoaN" });
   </script>
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/marketplace.css">
   <script src="/js/site.js" defer></script>
 </head>
 <body>
@@ -253,257 +52,129 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies" aria-current="page">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
 
 
-  <main>
-
-    <!-- ===== PAGE HERO ===== -->
+  <main class="mk case-studies">
     <section class="st-hero">
-  <div class="st-layout">
-    <div>
-      <span class="st-kicker">Client results</span>
-      <h1>See what changed <em>behind the numbers.</em></h1>
-      <p>Follow three accounts from the first warning sign to the changes our team made. See the sales reports and messages from clients.</p>
-      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="/services">Explore services</a></div>
-    </div>
-    <div class="st-panel"><span class="st-kicker">Choose a case study</span>
-  <a class="st-row" href="#amazon-peak"><b>$617K</b>Amazon sales in 30 days</a>
-  <a class="st-row" href="#walmart-scale"><b>150×</b>Monthly Walmart revenue</a>
-  <a class="st-row" href="#acos-reduction"><b>43%</b>ACoS, down from 49%</a></div>
-  </div>
-</section>
-
-    <!-- ===== STATS BAR ===== -->
-    <div class="cs-stats-bar" aria-label="Agency results summary">
-      <div class="container">
-        <div class="cs-stats-grid">
-          <div class="cs-stat reveal">
-            <div class="cs-stat-number">$150M+</div>
-            <div class="cs-stat-label">Total marketplace sales managed</div>
-          </div>
-          <div class="cs-stat reveal">
-            <div class="cs-stat-number">150+</div>
-            <div class="cs-stat-label">Amazon brands served</div>
-          </div>
-          <div class="cs-stat reveal">
-            <div class="cs-stat-number">60+</div>
-            <div class="cs-stat-label">Walmart brands managed</div>
-          </div>
-          <div class="cs-stat reveal">
-            <div class="cs-stat-number">7+ yrs</div>
-            <div class="cs-stat-label">Marketplace PPC experience</div>
+      <div class="st-layout">
+        <div>
+          <span class="st-kicker">Client case studies</span>
+          <h1>What changed <em>behind the numbers?</em></h1>
+          <p>See how three brands tackled wasted ad spend, a slow Walmart launch and rising advertising costs. Follow the decisions and inspect the original sales reports.</p>
+          <div class="st-actions">
+            <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+            <a class="st-alt" href="/services">Explore services</a>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- ===== CASE STUDY 1: WALMART SCALE ===== -->
-    <section class="cs-section" id="walmart-scale" aria-label="Walmart case study">
-      <div class="container">
-        <div class="cs-inner">
-          <div class="cs-content reveal">
-            <div class="cs-meta">
-              <span class="cs-platform walmart">Walmart.com</span>
-              <span class="cs-category">Consumer Goods Brand</span>
-            </div>
-            <h2>From $1K to $150K a month on Walmart</h2>
-            <p>This brand was doing well on Amazon. They had been on Walmart for over a year but treated it as an afterthought — a copy-paste of their Amazon listings with zero strategy behind it. Monthly Walmart revenue: around $1,000.</p>
-            <p>Most brands in this position assume Walmart just doesn't work for them. That's rarely true. What usually doesn't work is the approach.</p>
-            <h3>What we did</h3>
-            <ul>
-              <li>Secured a dedicated Walmart account manager to unlock platform-level support unavailable to most sellers</li>
-              <li>Rebuilt all listings natively for Walmart's search algorithm — not copied from Amazon</li>
-              <li>Imported Shopify reviews to Walmart product pages to establish social proof immediately</li>
-              <li>Set up Walmart Fulfillment Services (WFS) to qualify for two-day shipping badges and Buy Box priority</li>
-              <li>Launched Walmart Connect Ads in months 3 and 4 to accelerate organic rank, then pulled back as organic took hold</li>
-            </ul>
-          </div>
-          <div class="cs-shot reveal">
-              <img src="/img/proof/walmart/walmart-six-figure-revenue.webp" alt="Walmart Seller Center — $125,442 in item sales over 30 days, up 1,228% vs the previous period" width="1320" height="2868" loading="lazy">
-              <div class="cs-shot-caption">Walmart Seller Center during the ramp — $125,442 in 30 days, up 1,228% over the previous period.</div>
-            </div>
-          <div class="cs-results cs-walmart reveal">
-            <div class="cs-results-title">Results — 8 Months</div>
-            <div class="cs-result-item">
-              <div class="cs-result-number">$150K</div>
-              <div class="cs-result-desc">Monthly Walmart revenue</div>
-              <div class="cs-result-context">Up from $1,000/month at start</div>
-            </div>
-            <div class="cs-result-item">
-              <div class="cs-result-number">150×</div>
-              <div class="cs-result-desc">Revenue growth in 8 months</div>
-              <div class="cs-result-context">No paid ads in final months</div>
-            </div>
-            <div class="cs-result-item">
-              <div class="cs-result-number">$0</div>
-              <div class="cs-result-desc">Ad spend during peak months</div>
-              <div class="cs-result-context">Organic rank carried the channel</div>
-            </div>
-          </div>
+        <div class="mk-jump">
+          <span class="st-kicker">Choose a result</span>
+          <a href="#amazon-peak"><b>$617K</b><span>Amazon sales in 30 days</span></a>
+          <a href="#walmart-scale"><b>150×</b><span>Monthly Walmart revenue</span></a>
+          <a href="#acos-reduction"><b>+18%</b><span>Sales with lower ad costs per sale</span></a>
         </div>
       </div>
     </section>
-
-    <!-- ===== CASE STUDY 2: AMAZON PEAK MONTH ===== -->
-    <section class="cs-section alt" id="amazon-peak" aria-label="Amazon peak revenue case study">
-      <div class="container">
-        <div class="cs-inner reverse">
-          <div class="cs-content reveal">
-            <div class="cs-meta">
-              <span class="cs-platform amazon">Amazon</span>
-              <span class="cs-category">Established Consumer Brand</span>
-            </div>
-            <h2>$617,000 in a Single Month on Amazon</h2>
-            <p>This was a brand that had been on Amazon for several years but had never broken through to consistent high-revenue months. Their account had layers of campaigns built up over time by multiple people, with no clear structure tying it together. Good products. Unrealized potential.</p>
-            <p>When we audited the account, we found significant wasted spend in campaigns that had never converted, and strong-performing keywords buried in campaigns with budgets too low to do anything meaningful.</p>
-            <h3>What we did</h3>
-            <ul>
-              <li>Full campaign restructure — organized by SKU with branded, non-branded, and auto campaigns separated</li>
-              <li>Identified top-converting keywords and shifted budget toward them with properly segmented match types</li>
-              <li>Cut wasted spend in auto campaigns that had been running without negative keyword harvesting</li>
-              <li>Launched Sponsored Brands campaigns targeting category-level keywords to capture upper-funnel traffic</li>
-              <li>Optimized listing copy and A+ content to improve conversion rate on traffic already arriving</li>
-            </ul>
-          </div>
-          <div class="cs-shot reveal">
-              <img src="/img/proof/amazon-dsp-39-yoy-growth.webp" alt="Amazon Seller Central — $617.5K product sales in 30 days, up 39% year over year" width="1179" height="2451" loading="lazy">
-              <div class="cs-shot-caption">Seller Central snapshot from the account — $617.5K in 30 days, +39% YoY.</div>
-            </div>
-          <div class="cs-results reveal">
-            <div class="cs-results-title">Results</div>
-            <div class="cs-result-item">
-              <div class="cs-result-number">$617K</div>
-              <div class="cs-result-desc">Revenue in a single month</div>
-              <div class="cs-result-context">Amazon Seller Central verified</div>
-            </div>
-            <div class="cs-result-item">
-              <div class="cs-result-number">Full</div>
-              <div class="cs-result-desc">Account restructure completed</div>
-              <div class="cs-result-context">Within first 30 days of engagement</div>
-            </div>
-            <div class="cs-result-item">
-              <div class="cs-result-number">SP + SB</div>
-              <div class="cs-result-desc">Both ad types optimized</div>
-              <div class="cs-result-context">Sponsored Products and Sponsored Brands</div>
-            </div>
-          </div>
+    <section class="mk-white" id="amazon-peak">
+      <div class="mk-wrap mk-section mk-duo mk-story">
+        <div>
+          <span class="st-kicker">Amazon · Consumer goods</span>
+        <h2>$617K in 30 days on Amazon</h2>
+          <p>Years of campaign changes left the brand’s most profitable searches short of budget. Other keywords kept spending without an order.</p>
+          <ol class="mk-sequence">
+          <li><h3>Rebuild by product</h3><p>We separated automatic, branded and non-branded campaigns by SKU so we could see which searches paid off.</p></li>
+          <li><h3>Move spend to proven searches</h3><p>We added negative keywords to stop wasted clicks and gave converting terms dedicated budgets. Sponsored Brands ads tested wider category searches.</p></li>
+          <li><h3>Improve what shoppers saw</h3><p>We rewrote listing copy and A+ content. Seller Central showed 39% higher sales than the same period a year earlier.</p></li>
+        </ol>
+          <a class="mk-link" href="/amazon-ppc-management">Explore Amazon PPC management<span aria-hidden="true"> →</span></a>
         </div>
+        <figure class="mk-report">
+        <span class="st-kicker">Amazon · 30-day snapshot</span>
+        <strong>$617.5K</strong>
+        <p>Seller Central · Up 39% year over year</p>
+        <a href="/img/proof/amazon-dsp-39-yoy-growth.webp" data-mk-report>
+          <img loading="lazy" width="780" height="546" src="/img/amazon-marketing-report.webp" alt="Amazon sales over 30 days">
+          <span>View full sales report →</span>
+        </a>
+      </figure>
       </div>
     </section>
-
-    <!-- ===== CASE STUDY 3: ACOS IMPROVEMENT ===== -->
-    <section class="cs-section" id="acos-reduction" aria-label="ACoS reduction case study">
-      <div class="container">
-        <div class="cs-inner">
-          <div class="cs-content reveal">
-            <div class="cs-meta">
-              <span class="cs-platform amazon">Amazon</span>
-              <span class="cs-category">Health &amp; Wellness Brand</span>
-            </div>
-            <h2>ACoS From 49% to 43% — While Sales Grew 18%</h2>
-            <p>This brand came to us with Amazon ads that were generating sales but bleeding margin. Their ACoS was sitting at 49% — well above the threshold where most products can be profitable after COGS and fees. The instinct is to just cut budgets. That's almost never the right move.</p>
-            <p>The real problem was structural. Branded, non-branded, and auto campaigns were all mixed together in the same campaigns. There was no way to read the data accurately, let alone optimize it.</p>
-            <h3>What we did</h3>
-            <ul>
-              <li>Rebuilt campaign structure from scratch — organized by individual SKU within the first few days</li>
-              <li>Separated exact match, phrase match, and broad match into their own campaigns for clean bid control</li>
-              <li>Harvested converting search terms from auto campaigns and promoted them to manual with correct bids</li>
-              <li>Identified and cut keywords with high spend and zero conversions over a 60-day window</li>
-              <li>Preserved and increased budget on what was already working — not a full reset</li>
-            </ul>
-          </div>
-          <div class="cs-results reveal">
-            <div class="cs-results-title">Results — Month 1</div>
-            <div class="cs-result-item">
-              <div class="cs-result-number">49%→43%</div>
-              <div class="cs-result-desc">ACoS reduction in 30 days</div>
-              <div class="cs-result-context">Without cutting sales volume</div>
-            </div>
-            <div class="cs-result-item">
-              <div class="cs-result-number">+18%</div>
-              <div class="cs-result-desc">Sales growth that same month</div>
-              <div class="cs-result-context">Lower ACoS and more revenue simultaneously</div>
-            </div>
-            <div class="cs-result-item">
-              <div class="cs-result-number">30 days</div>
-              <div class="cs-result-desc">Time to measurable results</div>
-              <div class="cs-result-context">Full restructure done in days 1–3</div>
-            </div>
-          </div>
+    <section class="mk-pale" id="walmart-scale">
+      <div class="mk-wrap mk-section mk-duo mk-story">
+        <div>
+          <span class="st-kicker">Walmart · Consumer goods</span>
+        <h2>From $1K to $150K a month on Walmart</h2>
+          <p>The brand had copied its Amazon catalog to Walmart. After a year, the channel was still generating about $1,000 a month.</p>
+          <ol class="mk-sequence">
+          <li><h3>Rebuild the item pages</h3><p>We worked with a Walmart account manager, rewrote listings around Walmart search and brought over eligible Shopify reviews.</p></li>
+          <li><h3>Make delivery competitive</h3><p>We enrolled products in Walmart Fulfillment Services to offer two-day shipping and improve the brand’s chances of winning the Buy Box.</p></li>
+          <li><h3>Use ads to launch, then ease back</h3><p>We ran Walmart Connect ads in months three and four. As organic orders grew, the brand reached $150K in monthly revenue by month eight, with no ad spend in the peak months.</p></li>
+        </ol>
+          <a class="mk-link" href="/walmart-marketing">Explore Walmart management<span aria-hidden="true"> →</span></a>
         </div>
+        <figure class="mk-report">
+        <span class="st-kicker">Walmart · 30-day snapshot</span>
+        <strong>$125,442</strong>
+        <p>Seller Center · During the eight-month expansion</p>
+        <a href="/img/proof/walmart/walmart-six-figure-revenue.webp" data-mk-report>
+          <img loading="lazy" width="780" height="546" src="/img/walmart-marketing-report.webp" alt="Walmart sales over 30 days">
+          <span>View full sales report →</span>
+        </a>
+      </figure>
       </div>
     </section>
-
-    <!-- ===== HOW WE WORK ===== -->
-    <section style="background:#F8F9FB; padding:96px 0;" aria-label="How SellTru works">
-      <div class="container">
-        <div class="section-header center reveal" style="margin-bottom:56px;">
-          <p class="section-tag">Our Process</p>
-          <h2 class="section-title">The Same Playbook, Every Time</h2>
-          <p class="section-sub">Every account we take over goes through the same first-30-days process. The details vary. The discipline doesn't.</p>
+    <section class="mk-white" id="acos-reduction">
+      <div class="mk-wrap mk-section mk-duo mk-story">
+        <div>
+          <span class="st-kicker">Amazon · Advertising</span>
+        <h2>Sales rose 18% as ACoS fell six points</h2>
+          <p>The brand spent 49 cents on ads for every dollar in ad-attributed sales. Mixing branded, generic and automatic targeting made it difficult to see which clicks were worth keeping.</p>
+          <ol class="mk-sequence">
+          <li><h3>Separate the bids</h3><p>In the first three days we split exact, phrase and broad match campaigns. We moved converting searches from automatic to manual targeting.</p></li>
+          <li><h3>Protect what worked</h3><p>We reviewed 60 days of search terms and cut high-spend keywords without orders. We kept funding the campaigns that generated sales.</p></li>
+          <li><h3>Check both outcomes</h3><p>After 30 days, advertising cost of sales fell from 49% to 43%. The brand also sold 18% more over the same month.</p></li>
+        </ol>
+          <a class="mk-link" href="/amazon-tacos-calculator">Check your own advertising costs<span aria-hidden="true"> →</span></a>
         </div>
-        <div class="cs-process-grid reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;">
-          <div class="cs-process-card" style="background:#fff;border:1px solid var(--gray-200);border-radius:14px;padding:28px 24px;">
-            <div style="font-family:var(--font-head);font-size:28px;font-weight:800;color:#FF6B35;margin-bottom:12px;">01</div>
-            <div style="font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">Audit</div>
-            <p style="font-size:14px;color:var(--text);line-height:1.7;margin:0;">We pull the full account history — change logs, campaign structure, keyword coverage, wasted spend. We don't guess. We read the data.</p>
-          </div>
-          <div class="cs-process-card" style="background:#fff;border:1px solid var(--gray-200);border-radius:14px;padding:28px 24px;">
-            <div style="font-family:var(--font-head);font-size:28px;font-weight:800;color:#FF6B35;margin-bottom:12px;">02</div>
-            <div style="font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">Restructure</div>
-            <p style="font-size:14px;color:var(--text);line-height:1.7;margin:0;">We fix the foundation. Campaigns organized by SKU. Match types separated. Budget reallocated to what's working.</p>
-          </div>
-          <div class="cs-process-card" style="background:#fff;border:1px solid var(--gray-200);border-radius:14px;padding:28px 24px;">
-            <div style="font-family:var(--font-head);font-size:28px;font-weight:800;color:#FF6B35;margin-bottom:12px;">03</div>
-            <div style="font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">Optimize</div>
-            <p style="font-size:14px;color:var(--text);line-height:1.7;margin:0;">Ongoing bid management, keyword harvesting, negative keyword pruning, budget pacing. We're in the account multiple times a week.</p>
-          </div>
-          <div class="cs-process-card" style="background:#fff;border:1px solid var(--gray-200);border-radius:14px;padding:28px 24px;">
-            <div style="font-family:var(--font-head);font-size:28px;font-weight:800;color:#FF6B35;margin-bottom:12px;">04</div>
-            <div style="font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">Expand</div>
-            <p style="font-size:14px;color:var(--text);line-height:1.7;margin:0;">Once Amazon is dialed in, we look at Walmart. For most brands doing $1M+ on Amazon, Walmart is the fastest channel to add incremental revenue.</p>
-          </div>
-        </div>
+        <figure class="mk-comparison mk-navy">
+          <span class="st-kicker">Advertising cost of sales</span>
+          <strong>49% → 43%</strong>
+          <div><span>Before</span><b>49%</b><i></i></div>
+          <div><span>After 30 days</span><b>43%</b><i></i></div>
+          <figcaption>For every $100 of ad-attributed sales, the cost of advertising fell from $49 to $43.</figcaption>
+        </figure>
       </div>
     </section>
-
-    <!-- ===== CTA ===== -->
-        <!-- ===== PROOF WALL ===== -->
-    <section class="proof-wall" aria-label="Client messages and reviews">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">In Their Words</p>
-          <h2 class="section-title">Straight From Client Slack Channels</h2>
-          <p class="section-sub">Not polished marketing quotes — real messages and reviews from the brands we manage, exactly as they were sent.</p>
+    <section class="mk-pale">
+      <div class="mk-wrap mk-section">
+        <div class="mk-intro">
+          <div><span class="st-kicker">Client feedback</span>
+        <h2>In our clients’ words</h2></div>
+          <p>Open the original messages and reviews below. Each reflects an individual account, and outcomes vary by brand, budget and timing.</p>
         </div>
-        <div class="proof-grid reveal">
-          <img src="/img/proof/donovan-scale.webp" alt="Client Slack — $17K day, Donovan Lagarde praising the team" width="941" height="1672" loading="lazy">
-          <img src="/img/proof/first100k.webp" alt="Client Slack — Chris celebrating first $100K month" width="941" height="1672" loading="lazy">
-          <img src="/img/proof/nootropics.webp" alt="Client message — 100% profit growth, 75% conversion growth, 115% sales growth in under 1 week" width="1486" height="1059" loading="lazy">
-          <img src="/img/proof/thanks.webp" alt="Client message — Prime Sale amazing job" width="1486" height="1058" loading="lazy">
-          <img src="/img/proof/sp.webp" alt="Client review — Selltru SP campaigns, performance and ROI improve every month" width="1485" height="1059" loading="lazy">
-          <img src="/img/proof/selltru-dsp-client-review.webp" alt="Client review — Selltru DSP team most knowledgeable and experienced in Amazon space" width="1486" height="1058" loading="lazy">
+        <div class="mk-feedback">
+          <a href="/img/proof/first100k.webp" data-mk-report><span>Sales milestone</span><b>Our first $100K</b><small>Read original →</small></a>
+          <a href="/img/proof/sp.webp" data-mk-report><span>Sponsored Products</span><b>Campaign performance and communication</b><small>Read original →</small></a>
+          <a href="/img/proof/selltru-dsp-client-review.webp" data-mk-report><span>Amazon DSP</span><b>Audience research and targeting</b><small>Read original →</small></a>
+          <a href="/img/proof/donovan-scale.webp" data-mk-report><span>Daily sales</span><b>A $17K day</b><small>Read original →</small></a>
+          <a href="/img/proof/nootropics.webp" data-mk-report><span>Listing improvements</span><b>Profit and conversion growth</b><small>Read original →</small></a>
+          <a href="/img/proof/thanks.webp" data-mk-report><span>Account management</span><b>Feedback on weekly reporting</b><small>Read original →</small></a>
         </div>
       </div>
-    </section>
-
-<section class="cs-cta" aria-label="Get a free audit">
-      <div class="container">
-        <p class="section-tag light" style="margin-bottom:14px;text-align:center;">Free Audit</p>
-        <h2>Want to Know What's Costing You on Amazon or Walmart?</h2>
-        <p>We audit accounts every week. We'll tell you exactly what we find — campaign structure, wasted spend, missed keywords, listing gaps. No pitch, no pressure. Just a real look from someone who has seen thousands of accounts.</p>
-        <a href="/about#contact-form" class="btn btn-primary" style="font-size:16px;padding:16px 36px;">Request Your Free Audit →</a>
+    </section>    <section class="mk-close">
+      <div class="mk-wrap">
+        <div><span class="st-kicker">Free account review</span><h2>Which result matters most to your brand?</h2><p>Bring one priority product and your biggest question. We’ll identify what to check first and how to measure the impact.</p></div>
+        <div><a class="st-action" data-modal-trigger="audit" href="/about#contact-form">Request an account review →</a>
+        <a class="mk-link" href="https://calendly.com/andrewd3/30min">Book a 30-minute call →</a></div>
       </div>
     </section>
-
   </main>
   <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

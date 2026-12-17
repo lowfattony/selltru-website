@@ -23,20 +23,6 @@
   <meta property="og:image" content="https://selltru.com/img/og-image.png">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.revealed { opacity: 1; transform: none; }
-    .amazon-accent { color: var(--orange); }
-
-    .why-icon svg, .smc-icon svg { width: 22px; height: 22px; display: block; }
-    .why-icon.blue { color: var(--blue); }
-    .why-icon.orange { color: var(--orange); }
-    .why-icon.green { color: var(--blue); }
-    .smc-icon { color: var(--blue); display: flex; align-items: center; }
-    .section-sub a { color: var(--blue); font-weight: 600; }
-    .page-hero a.link-on-dark { color: var(--white); font-weight: 700; }
-    .page-hero .trust-badge-wmt .trust-badge-text { color: var(--white); }
-  </style>
   <script src="/js/components.js" defer></script>
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -74,7 +60,7 @@
       "name": "What is A+ content?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Amazon A+ content, formerly Enhanced Brand Content, is the image and copy modules on a Brand Registry listing. They sit below the bullets and above the reviews. Basic modules cover lifestyle photos, feature callouts, comparison charts, and a brand story. Premium adds video, a larger hero, and hotspots. It is not a second title, and it is not indexed the way the title and bullets are."
+        "text": "A+ content adds visuals, comparison charts and explanatory copy to eligible Amazon product pages. It usually appears below the main product information."
       }
     },
     {
@@ -82,7 +68,7 @@
       "name": "Do I need Brand Registry?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. A+ content is only available to brands enrolled in Brand Registry. Registry is also what unlocks the Brand Store, Sponsored Brands, and Manage Your Experiments. If you are not enrolled, that is the first step. The Brand Registry guide is the walkthrough."
+        "text": "For most brand owners selling through Seller Central, Brand Registry provides access. Amazon also offers access to certain other eligible accounts. We confirm availability in your account."
       }
     },
     {
@@ -90,7 +76,7 @@
       "name": "What are A+ requirements?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You need Brand Registry, images that stay legible on a phone, and copy that follows Amazon's content rules: no off-Amazon links, no unsupported health claims, and no low-quality or wrong-size images. Those are the rejection reasons the A+ guide lists. Approval is typically two to seven business days, sometimes within 48 hours. We do not reprint a pixel spec here, because the submission screen is the current one."
+        "text": "Amazon sets image dimensions and copy limits for each module. We check readability, rights to the assets, product accuracy and restrictions on promotions, links and claims."
       }
     },
     {
@@ -98,7 +84,7 @@
       "name": "How much does A+ design cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We do not publish a separate design price. A+ work is scoped on the same flat retainer as the rest of the listing, or as a one-time pass if that is all you need. Say which one on the audit. Ad spend is paid to Amazon and is separate. Retainer models are on the pricing guide."
+        "text": "A+ can be included in a listing engagement or scoped separately. The number of distinct product families, available photography and design requirements affect the estimate."
       }
     },
     {
@@ -106,15 +92,15 @@
       "name": "How long does it take?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The design is part of the listing pass, then Amazon reviews the submission. The A+ guide says that review is typically two to seven business days, and it often comes back faster. A rejection for a claim or an image size adds a round trip. We do not promise a same-day publish."
+        "text": "Timing depends on the assets and approval rounds. Once we submit the modules, Amazon controls moderation and may request changes before publication."
       }
     },
     {
       "@type": "Question",
-      "name": "Premium A+ eligibility?",
+      "name": "How do I know if I qualify for Premium A+?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Amazon decides which brands can publish Premium modules. We check that in the account instead of guessing a sales threshold the public guide does not list. When Premium is available, it is most useful on listings that already have traffic and on products that need to be shown in use. When it is not available, we build Basic A+ and do not pretend a video module will submit."
+        "text": "Amazon determines eligibility. We check the Premium option in your A+ Content Manager before proposing interactive modules."
       }
     }
   ]
@@ -148,6 +134,7 @@
 </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/amazon.css">
 </head>
 <body>
 
@@ -156,320 +143,104 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
-  <main>
-
-    <!-- ===== PAGE HERO (amazon-marketing pattern) ===== -->
-    <section class="st-hero">
-  <div class="st-layout">
+  <main class="am-service">
+  <section class="st-hero">
+    <div class="st-layout">
+      <div>
+        <a class="st-kicker" href="/amazon-marketing">Amazon A+ content</a>
+        <h1>Answer the question <em>behind the click.</em></h1>
+        <p>We turn shopper questions into A+ content that explains fit, use and differences between products before buyers leave the page.</p>
+        <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a><a class="st-alt" href="/#audit">Free AI listing audit</a></div>
+      </div>
+      <aside class="am-example" aria-label="Illustrative example">
+      <div class="am-caption"><i></i>A+ comparison<span>Example</span></div>
+      <strong class="am-name">Will my laptop fit?</strong>
+      <div class="am-products"><div><div class="am-illustration"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><linearGradient id="fabric0"><stop stop-color="#123e90"/><stop stop-color="#468cff" offset=".32"/><stop stop-color="#1452d7" offset=".75"/><stop stop-color="#073c96" offset="1"/></linearGradient></defs><path fill="none" stroke="#0e305e" stroke-width="6" d="M39 24V15Q39 6 50 6T61 15V24"/><rect x="11" y="15" width="78" height="97" rx="26" fill="url(#fabric0)"/><path fill="none" stroke="#0e305e" stroke-width="2" d="M18 55V40Q18 21 46 21H56Q83 21 83 40V55"/><rect x="17" y="58" width="66" height="46" rx="13" fill="#193e9c"/><rect x="20" y="60" width="60" height="40" rx="11" fill="url(#fabric0)"/><path stroke="#b7dcff" stroke-width="2" d="M23 70H78"/><path stroke="white" stroke-width="3" d="M39 43L48 32 58 43M51 38L56 33 65 43" fill="none"/><path stroke="#ffba37" stroke-width="4" d="M72 70V80"/></svg></div><b>Daypack</b><span>13″ laptop</span></div><div><div class="am-illustration"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><linearGradient id="fabric1"><stop stop-color="#123e90"/><stop stop-color="#468cff" offset=".32"/><stop stop-color="#1452d7" offset=".75"/><stop stop-color="#073c96" offset="1"/></linearGradient></defs><path fill="none" stroke="#0e305e" stroke-width="6" d="M39 24V15Q39 6 50 6T61 15V24"/><rect x="11" y="15" width="78" height="97" rx="26" fill="url(#fabric1)"/><path fill="none" stroke="#0e305e" stroke-width="2" d="M18 55V40Q18 21 46 21H56Q83 21 83 40V55"/><rect x="17" y="58" width="66" height="46" rx="13" fill="#193e9c"/><rect x="20" y="60" width="60" height="40" rx="11" fill="url(#fabric1)"/><path stroke="#b7dcff" stroke-width="2" d="M23 70H78"/><path stroke="white" stroke-width="3" d="M39 43L48 32 58 43M51 38L56 33 65 43" fill="none"/><path stroke="#ffba37" stroke-width="4" d="M72 70V80"/></svg></div><b>Commuter</b><span>15″ laptop</span></div><div><div class="am-illustration"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><linearGradient id="fabric2"><stop stop-color="#123e90"/><stop stop-color="#468cff" offset=".32"/><stop stop-color="#1452d7" offset=".75"/><stop stop-color="#073c96" offset="1"/></linearGradient></defs><path fill="none" stroke="#0e305e" stroke-width="6" d="M39 24V15Q39 6 50 6T61 15V24"/><rect x="11" y="15" width="78" height="97" rx="26" fill="url(#fabric2)"/><path fill="none" stroke="#0e305e" stroke-width="2" d="M18 55V40Q18 21 46 21H56Q83 21 83 40V55"/><rect x="17" y="58" width="66" height="46" rx="13" fill="#193e9c"/><rect x="20" y="60" width="60" height="40" rx="11" fill="url(#fabric2)"/><path stroke="#b7dcff" stroke-width="2" d="M23 70H78"/><path stroke="white" stroke-width="3" d="M39 43L48 32 58 43M51 38L56 33 65 43" fill="none"/><path stroke="#ffba37" stroke-width="4" d="M72 70V80"/></svg></div><b>Weekender</b><span>17″ laptop</span></div></div>
+      <div class="am-note">Show the fit of each model side by side.</div>
+    </aside>
+    </div>
+  </section>
+  <nav class="am-nav" aria-label="On this page">
+    <div class="am-wrap">
+      <span>On this page</span>
+      <a href="#whats-included">Services</a>
+      <a href="#process">Approach</a>
+      <a href="#faq">FAQs</a>
+      <a href="/marketplace-agency-pricing">Pricing →</a>
+    </div>
+  </nav>
+  <section class="am-wrap am-scope" id="whats-included">
+    <div class="am-copy" id="why-a-plus">
+      <span class="st-kicker">A+ content</span>
+      <h2>Show shoppers what the bullets leave out.</h2>
+      <p>If reviews keep asking whether a bag fits a laptop, another paragraph about premium fabric won’t help. A dimensioned photo and a model comparison can settle the question in seconds.</p>
+      <a class="am-link" href="/case-studies">See client results →</a>
+    </div>
+    <ul class="am-work">
+          <li><h3>Eligibility check</h3><p>We check Brand Registry access and the Basic or Premium modules available for each ASIN.</p></li>
+          <li><h3>Content plan</h3><p>Our team groups questions by theme, then matches each theme to an image, comparison table or short explanation.</p></li>
+          <li><h3>Design for small screens</h3><p>We check cropping, type size and contrast in the mobile preview. Critical details stay readable without pinching to zoom.</p></li>
+          <li><h3>Submission and testing</h3><p>We submit the modules, respond to moderation feedback and set up a test in Manage Your Experiments when the listing qualifies.</p></li>
+    </ul>
+  </section>
+  <section class="am-wrap am-process" id="process">
+    <div class="am-copy">
+      <span class="st-kicker">How we decide</span>
+      <h2>Which module should come first?</h2>
+      <p>AI groups repeated questions from reviews. Our team verifies the answers against your specifications and puts the most important choice first.</p>
+    </div>
+    <ol class="am-phases">
+          <li><h3>Pick one product family</h3><p>We compare its detail pages, reviews and search terms to identify where shoppers hesitate.</p></li>
+          <li><h3>Approve the creative</h3><p>You review the copy, artwork and comparison claims for accuracy before we submit.</p></li>
+          <li><h3>Measure the change</h3><p>We compare conversion and traffic after publication and flag price or promotion changes that could affect the result.</p></li>
+    </ol>
+  </section>
+  <section class="am-wrap am-questions" id="faq">
+    <div class="am-copy">
+      <span class="st-kicker">Before you start</span>
+      <h2>A+ content FAQs</h2>
+      <a class="am-link" href="/about#contact-form">Ask our team →</a>
+    </div>
     <div>
-      <span class="st-kicker">Amazon A+ content</span>
-      <h1>Answer the question <em>behind the click.</em></h1>
-      <p>We turn shopper questions into A+ content that explains fit, use and differences between products before buyers leave the page.</p>
-      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="/#audit">Free AI listing audit</a></div>
+        <details><summary>What is A+ content?</summary><p>A+ content adds visuals, comparison charts and explanatory copy to eligible Amazon product pages. It usually appears below the main product information.</p></details>
+        <details><summary>Do I need Brand Registry?</summary><p>For most brand owners selling through Seller Central, Brand Registry provides access. Amazon also offers access to certain other eligible accounts. We confirm availability in your account.</p></details>
+        <details><summary>What are A+ requirements?</summary><p>Amazon sets image dimensions and copy limits for each module. We check readability, rights to the assets, product accuracy and restrictions on promotions, links and claims.</p></details>
+        <details><summary>How much does A+ design cost?</summary><p>A+ can be included in a listing engagement or scoped separately. The number of distinct product families, available photography and design requirements affect the estimate.</p></details>
+        <details><summary>How long does it take?</summary><p>Timing depends on the assets and approval rounds. Once we submit the modules, Amazon controls moderation and may request changes before publication.</p></details>
+        <details><summary>How do I know if I qualify for Premium A+?</summary><p>Amazon determines eligibility. We check the Premium option in your A+ Content Manager before proposing interactive modules.</p></details>
     </div>
-    <div class="st-panel st-steps"><span class="st-kicker">Our approach</span><strong>Where we start</strong><ol><li>Review recurring objections</li><li>Map each answer to a module</li><li>Test the page on a phone</li></ol><a class="st-go" href="/case-studies">See client results →</a></div>
-  </div>
-</section>
-
-    <!-- ===== STATS BAND ===== -->
-    <div class="stats-band">
-      <div class="container">
-        <div class="stats-inner">
-          <div class="stat-item">
-            <div class="stat-number">$150M+</div>
-            <div class="stat-label">Sales Managed</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">200+</div>
-            <div class="stat-label">Brands Supported</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">90%</div>
-            <div class="stat-label">Client Retention</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">45%</div>
-            <div class="stat-label">Avg. ACOS Drop in 90 Days</div>
-          </div>
-        </div>
+  </section>
+  <section class="am-wrap am-resources">
+    <h2>Related services and guides</h2>
+    <div>
+        <a href="/blog/amazon-a-plus-content-guide">A+ content guide <span aria-hidden="true">→</span></a>
+        <a href="/amazon-brand-store-design-services">Brand Store design <span aria-hidden="true">→</span></a>
+        <a href="/amazon-listing-optimization-services">Listing optimization <span aria-hidden="true">→</span></a>
+        <a href="/walmart-a-plus-content">Enhanced content for Walmart <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="am-close">
+    <div class="am-wrap">
+      <div>
+        <span class="st-kicker">Free 30-minute strategy call</span>
+        <h2>Which product needs a better explanation?</h2>
+        <p>Bring a product link and the question your team answers most often. We’ll discuss which image or module could answer it.</p>
+      </div>
+      <div class="am-next">
+        <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+        <a class="am-link" href="/about#contact-form" data-modal-trigger="audit">Request an account review →</a>
       </div>
     </div>
-
-    <!-- ===== WHY A+ ===== -->
-    <section class="service-detail-section" id="why-a-plus" aria-label="Why Amazon A+ content matters">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">Why A+ Content</p>
-          <h2 class="section-title">A Paid Click That Lands on Empty<br>Modules Is a Click You Already Paid For.</h2>
-          <p class="section-sub wide">
-            Titles, bullets, images, and backend terms belong with the rest of the listing on <a href="/amazon-listing-optimization-services" style="color:var(--blue);">Amazon listing optimization services</a>. A+ is the block that answers the objection the bullets did not have room for.
-          </p>
-          <p class="section-sub wide">
-            Brands that also sell on Walmart.com need the Walmart version of this work. That is Brand Highlights and rich media on <a href="/walmart-a-plus-content">Walmart A+ content services</a>, not a paste of Amazon modules into Seller Center.
-          </p>
-        </div>
-        <div class="why-grid reveal">
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-  </svg></div>
-            <h3>Built From Reviews, Not Templates</h3>
-            <p>The module list comes from Amazon reviews and Q&amp;A objections, not from a folder of lifestyle photos.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
-    <path d="m9 12 2 2 4-4"/>
-  </svg></div>
-            <h3>Brand Registry First</h3>
-            <p>A+ is only available to Brand Registry brands. We clear Registry before we design modules you cannot submit.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-    <line x1="12" y1="18" x2="12.01" y2="18"/>
-  </svg></div>
-            <h3>Phone-First Design</h3>
-            <p>Most of the scroll happens on a phone. Type and layouts that only work on a desktop mock fail the visit.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-    <polyline points="2 17 12 22 22 17"/>
-    <polyline points="2 12 12 17 22 12"/>
-  </svg></div>
-            <h3>Basic and Premium, When Eligible</h3>
-            <p>We check Premium eligibility in the account. When it is not available, we ship Basic and do not pretend a video module will submit.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="m3 11 18-5v12L3 14v-3z"/>
-    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
-  </svg></div>
-            <h3>Paired With the Ads</h3>
-            <p>A+ does not fix a traffic problem. One team owns the listing, the modules, and the PPC so the click and the page tell the same story.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/>
-    <path d="M8.5 2h7"/>
-    <path d="M7 16h10"/>
-  </svg></div>
-            <h3>Tested When You Can</h3>
-            <p>Where Manage Your Experiments is available, we test a module against the live version instead of debating the draft in email.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== WHAT'S INCLUDED ===== -->
-    <section class="service-detail-section alt" id="whats-included" aria-label="What is included">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">What's Included</p>
-          <h2 class="section-title">Amazon A+ Content Services.</h2>
-          <p class="section-sub">SellTru builds Basic and Premium A+ for Brand Registry brands on the same team that writes the listing and runs the ads. We are an Amazon Ads Partner Network member, with $150M+ in marketplace sales managed across 200+ brands, 90% retention, a 45% average ACOS drop in 90 days, and Upwork Top Rated Plus. The how-to is the <a href="/blog/amazon-a-plus-content-guide" style="color:var(--blue);">A+ content guide</a>. This page is the service.</p>
-        </div>
-        <div class="services-cards-grid">
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-    <circle cx="8.5" cy="8.5" r="1.5"/>
-    <polyline points="21 15 16 10 5 21"/>
-  </svg></div>
-            <h3>Basic A+ Modules</h3>
-            <p>Lifestyle photos, feature callouts, comparison charts, and brand story modules that sit below the bullets and above the reviews.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
-    <path d="M20 3v4"/>
-    <path d="M22 5h-4"/>
-  </svg></div>
-            <h3>Premium A+ When Eligible</h3>
-            <p>Video, larger hero, and hotspot modules when Amazon unlocks them for the brand. Checked in the account before production.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="11" cy="11" r="8"/>
-    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-  </svg></div>
-            <h3>Registry and Requirements Check</h3>
-            <p>Brand Registry, phone-legible images, and copy that follows Amazon content rules. Cleared before design starts.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/>
-    <path d="m14.5 12.5 2-2"/>
-    <path d="m11.5 9.5 2-2"/>
-    <path d="m8.5 6.5 2-2"/>
-    <path d="m17.5 15.5 2-2"/>
-  </svg></div>
-            <h3>Module Strategy</h3>
-            <p>Comparison, brand story, and lifestyle frames with one job each. If a module does not answer a hesitation, it comes out.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/>
-    <path d="M8.5 2h7"/>
-    <path d="M7 16h10"/>
-  </svg></div>
-            <h3>Manage Your Experiments</h3>
-            <p>A/B a module or hero against the live version when the account has it. A person still chooses the winner.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
-    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-    <path d="M12 11h4"/>
-    <path d="M12 16h4"/>
-    <path d="M8 11h.01"/>
-    <path d="M8 16h.01"/>
-  </svg></div>
-            <h3>Flat Retainer Pricing</h3>
-            <p>Scoped with the listing. Flat monthly retainer, or a one-time pass if that is all you need. Models are on the <a href="/marketplace-agency-pricing" style="color:var(--blue);">marketplace agency pricing</a> guide.</p>
-          </div>
-        </div>
-        <p class="section-sub" style="margin:40px auto 0; text-align:center; max-width:720px;">Amazon's own figures say basic A+ can increase sales by up to 8% and Premium A+ by up to 20%. Those are Amazon's numbers, not a SellTru case study, and they are a ceiling, not a quote for your ASIN. The store link inside A+ should land on a page that continues the same story. That destination is the <a href="/amazon-brand-store-design-services" style="color:var(--blue);">brand store</a>.</p>
-      </div>
-    </section>
-
-    <!-- ===== PROCESS ===== -->
-    <section class="process-section" aria-label="A+ content process">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag light">Getting Started</p>
-          <h2 class="section-title light">Here's How We Build<br>Amazon A+ Content.</h2>
-          <p class="section-sub light">Design follows the listing pass. We clear Brand Registry and Premium eligibility before production. We do not promise same-day publish.</p>
-        </div>
-        <div class="process-grid">
-          <div class="process-connector" aria-hidden="true"></div>
-          <div class="process-step reveal">
-            <div class="process-num">01</div>
-            <h3>Audit Reviews &amp; Registry</h3>
-            <p>We read the reviews and Q&amp;A, check Brand Registry and Premium eligibility, and confirm the ASIN can receive modules before any design work starts.</p>
-          </div>
-          <div class="process-step reveal">
-            <div class="process-num">02</div>
-            <h3>Design Phone-First Modules</h3>
-            <p>Modules extend the title and bullets. Comparison, story, and lifestyle frames answer real objections. Type that only works on desktop gets cut.</p>
-          </div>
-          <div class="process-step reveal">
-            <div class="process-num">03</div>
-            <h3>Submit, Fix &amp; Align</h3>
-            <p>Submit through Brand Registry tools, fix what Amazon rejects for claims or image rules, then keep ads and content aligned. Experiments when available.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== FAQ ===== -->
-    <section class="faq-section" id="faq" aria-label="Amazon A+ frequently asked questions">
-      <div class="container">
-        <div class="faq-layout">
-          <div class="faq-intro reveal">
-            <p class="section-tag">Common Questions</p>
-            <h2 class="section-title">Amazon A+ FAQ.</h2>
-            <p>Eligibility, cost, and what A+ can and cannot do. Channel strategy beyond the modules sits on <a href="/amazon-listing-optimization-services" style="color:var(--blue);">listing optimization</a>.</p>
-            <a class="btn btn-primary" href="/about#contact-form" data-modal-trigger="audit">Get a Free Audit</a>
-          </div>
-          <div class="faq-list reveal">
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>What is A+ content?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Amazon A+ content, formerly Enhanced Brand Content, is the image and copy modules on a Brand Registry listing. They sit below the bullets and above the reviews. Basic modules cover lifestyle photos, feature callouts, comparison charts, and a brand story. Premium adds video, a larger hero, and hotspots. It is not a second title, and it is not indexed the way the title and bullets are.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Do I need Brand Registry?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Yes. A+ content is only available to brands enrolled in Brand Registry. Registry is also what unlocks the Brand Store, Sponsored Brands, and Manage Your Experiments. If you are not enrolled, that is the first step. The Brand Registry guide is the walkthrough.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>What are A+ requirements?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>You need Brand Registry, images that stay legible on a phone, and copy that follows Amazon's content rules: no off-Amazon links, no unsupported health claims, and no low-quality or wrong-size images. Those are the rejection reasons the A+ guide lists. Approval is typically two to seven business days, sometimes within 48 hours. We do not reprint a pixel spec here, because the submission screen is the current one.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>How much does A+ design cost?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>We do not publish a separate design price. A+ work is scoped on the same flat retainer as the rest of the listing, or as a one-time pass if that is all you need. Say which one on the audit. Ad spend is paid to Amazon and is separate. Retainer models are on the pricing guide.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>How long does it take?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>The design is part of the listing pass, then Amazon reviews the submission. The A+ guide says that review is typically two to seven business days, and it often comes back faster. A rejection for a claim or an image size adds a round trip. We do not promise a same-day publish.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Premium A+ eligibility?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Amazon decides which brands can publish Premium modules. We check that in the account instead of guessing a sales threshold the public guide does not list. When Premium is available, it is most useful on listings that already have traffic and on products that need to be shown in use. When it is not available, we build Basic A+ and do not pretend a video module will submit.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CTA (Home pattern: two btn-lg) ===== -->
-    <section class="cta-section" aria-label="Amazon A+ audit CTA">
-      <div class="container">
-        <h2>If the Modules Are Blank or Repeat the Bullets,<br>Start With the Audit.</h2>
-        <p>We look at Brand Registry, the modules, the reviews, and whether Premium can actually be submitted before we talk about a retainer. No pitch decks. No obligation.</p>
-        <div class="cta-buttons">
-          <a class="btn btn-primary btn-lg" href="/about#contact-form" data-modal-trigger="audit">Get Your Free Audit</a>
-          <a class="btn btn-outline-white btn-lg" href="tel:+19548692034">Call (954) 869-2034</a>
-        </div>
-        <p style="margin-top:18px; font-size:15px; color:rgba(255,255,255,0.55);">
-          Prefer a call on the calendar?
-          <a href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=amazon-a-plus-content" target="_blank" rel="noopener" style="color:var(--white); font-weight:700; text-decoration:underline;">Book a free 30-minute strategy call</a>
-        </p>
-      </div>
-    </section>
-
-  </main>
+  </section>
+</main>
 
 <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

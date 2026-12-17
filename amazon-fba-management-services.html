@@ -23,17 +23,6 @@
   <meta property="og:image" content="https://selltru.com/img/og-image.png">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.revealed { opacity: 1; transform: none; }
-    .amazon-accent { color: var(--orange); }
-
-    .why-icon svg, .smc-icon svg { width: 22px; height: 22px; display: block; }
-    .why-icon.blue { color: var(--blue); }
-    .why-icon.orange { color: var(--orange); }
-    .why-icon.green { color: var(--blue); }
-    .smc-icon { color: var(--blue); display: flex; align-items: center; }
-  </style>
   <script src="/js/components.js" defer></script>
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -71,7 +60,7 @@
       "name": "What does FBA management include?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Forecasting and restock limits, inbound shipment planning, storage and aged-inventory control, stranded listing fixes, and reimbursement cases for units Amazon lost or damaged. Q4 is planned around inbound received dates. We do not run a prep center."
+        "text": "Our team handles forecasting, shipment planning, storage reviews, stranded inventory and eligible reimbursement cases in Seller Central."
       }
     },
     {
@@ -79,7 +68,7 @@
       "name": "How do you avoid stockouts?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We track weeks of cover against your real lead time, including units already in transit, and we flag an ASIN while there is still time to ship. Restock limits can block a shipment even when the goods are ready, so the plan respects the cap. Ads are pulled back when cover cannot survive a spike."
+        "text": "We compare sales velocity and safety stock against supplier and receiving timelines. We flag potential shortages early, although delays and unexpected demand can still cause stockouts."
       }
     },
     {
@@ -87,7 +76,7 @@
       "name": "Can you recover lost inventory?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We reconcile inbound shipments against what Amazon received, and we open cases for warehouse losses and damage that were not reimbursed. Stranded units, which are in the building but not buyable, get fixed so they can sell. We do not quote a recovery amount. It depends on the account."
+        "text": "We reconcile shipments and inventory records and submit eligible reimbursement requests. Amazon determines whether the claim qualifies and how it is resolved."
       }
     },
     {
@@ -95,7 +84,7 @@
       "name": "Do you handle prep?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We plan and reconcile the shipment in Seller Central. We do not operate a prep center. Labeling, polybags, and carton prep stay with your warehouse or a prep partner you choose. We specify what receiving requires so the shipment does not fail check-in."
+        "text": "We coordinate prep requirements with your warehouse or prep center. Your team or logistics partner handles physical labeling, packing and shipping."
       }
     },
     {
@@ -103,7 +92,7 @@
       "name": "What does it cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "FBA management is scoped on the same flat retainer as the rest of the account. We do not publish a separate monthly figure for it. Amazon's fulfillment and storage fees are paid to Amazon, not to SellTru. Retainer models are on the pricing guide. A one-time inventory review is something you can ask for on the audit."
+        "text": "FBA operations are scoped within account management based on catalog size and shipment volume. Amazon storage, fulfillment and inbound fees remain separate."
       }
     }
   ]
@@ -137,6 +126,7 @@
 </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/amazon.css">
 </head>
 <body>
 
@@ -145,320 +135,102 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
-  <main>
-
-    <section class="st-hero">
-  <div class="st-layout">
+  <main class="am-service">
+  <section class="st-hero">
+    <div class="st-layout">
+      <div>
+        <a class="st-kicker" href="/amazon-marketing">Amazon FBA management</a>
+        <h1>Keep bestsellers <em>ready to ship.</em></h1>
+        <p>We plan inbound shipments around sales velocity, storage fees and supplier lead times so stock decisions support your ad strategy.</p>
+        <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a><a class="st-alt" href="#whats-included">Explore the service ↓</a></div>
+      </div>
+      <aside class="am-example" aria-label="Illustrative example">
+      <div class="am-caption"><i></i>FBA forecasting<span>Example</span></div>
+      <strong class="am-name">When will stock run out?</strong>
+      <div class="am-bars"><div><span>Units on hand</span><b>20 days of cover</b><div><i style="width:67%"></i></div></div><div><span>Next delivery</span><b>28 days away</b><div><i style="width:93%"></i></div></div></div>
+      <div class="am-note">At the current sales pace, there’s an eight-day gap.</div>
+    </aside>
+    </div>
+  </section>
+  <nav class="am-nav" aria-label="On this page">
+    <div class="am-wrap">
+      <span>On this page</span>
+      <a href="#whats-included">Services</a>
+      <a href="#process">Approach</a>
+      <a href="#faq">FAQs</a>
+      <a href="/marketplace-agency-pricing">Pricing →</a>
+    </div>
+  </nav>
+  <section class="am-wrap am-scope" id="whats-included">
+    <div class="am-copy" id="why-fba">
+      <span class="st-kicker">FBA operations</span>
+      <h2>Plan around the day inventory becomes sellable.</h2>
+      <p>A shipment can reach a fulfillment center before the units are available to customers. Our team includes inbound processing and receiving delays in the reorder plan.</p>
+      <a class="am-link" href="/case-studies">See client results →</a>
+    </div>
+    <ul class="am-work">
+          <li><h3>Restock calendar</h3><p>We estimate days of cover by ASIN, adjust for promotions and compare that with supplier and receiving lead times.</p></li>
+          <li><h3>Inbound shipments</h3><p>We prepare shipment plans in Seller Central and coordinate carton details, labels and handoff dates with your warehouse.</p></li>
+          <li><h3>Storage and capacity</h3><p>We flag aging inventory, review capacity limits and compare the cost of holding, discounting or removing slow-moving units.</p></li>
+          <li><h3>Reconciliation</h3><p>We compare shipped and received quantities, check reimbursement history and document eligible claims within the relevant windows.</p></li>
+    </ul>
+  </section>
+  <section class="am-wrap am-process" id="process">
+    <div class="am-copy">
+      <span class="st-kicker">How we decide</span>
+      <h2>Can you afford a sales spike?</h2>
+      <p>AI flags an increase in daily orders. We check the next confirmed shipment and decide whether to adjust the promotion or bring the order forward.</p>
+    </div>
+    <ol class="am-phases">
+          <li><h3>Map the lead time</h3><p>We separate production, freight, prep and receiving so one delayed step is visible.</p></li>
+          <li><h3>Set reorder points</h3><p>We agree on a buffer for each priority product and review open shipments before creating another order.</p></li>
+          <li><h3>Resolve exceptions</h3><p>We reconcile shortages, look for stranded inventory and check upcoming storage charges.</p></li>
+    </ol>
+  </section>
+  <section class="am-wrap am-questions" id="faq">
+    <div class="am-copy">
+      <span class="st-kicker">Before you start</span>
+      <h2>FBA operations FAQs</h2>
+      <a class="am-link" href="/about#contact-form">Ask our team →</a>
+    </div>
     <div>
-      <span class="st-kicker">Amazon FBA management</span>
-      <h1>Keep bestsellers <em>ready to ship.</em></h1>
-      <p>We plan inbound shipments around sales velocity, storage fees and supplier lead times so stock decisions support your ad strategy.</p>
-      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="/#audit">Free AI listing audit</a></div>
+        <details><summary>What does FBA management include?</summary><p>Our team handles forecasting, shipment planning, storage reviews, stranded inventory and eligible reimbursement cases in Seller Central.</p></details>
+        <details><summary>How do you avoid stockouts?</summary><p>We compare sales velocity and safety stock against supplier and receiving timelines. We flag potential shortages early, although delays and unexpected demand can still cause stockouts.</p></details>
+        <details><summary>Can you recover lost inventory?</summary><p>We reconcile shipments and inventory records and submit eligible reimbursement requests. Amazon determines whether the claim qualifies and how it is resolved.</p></details>
+        <details><summary>Do you handle prep?</summary><p>We coordinate prep requirements with your warehouse or prep center. Your team or logistics partner handles physical labeling, packing and shipping.</p></details>
+        <details><summary>What does it cost?</summary><p>FBA operations are scoped within account management based on catalog size and shipment volume. Amazon storage, fulfillment and inbound fees remain separate.</p></details>
     </div>
-    <div class="st-panel st-steps"><span class="st-kicker">Our approach</span><strong>Where we start</strong><ol><li>Estimate days of cover</li><li>Check receiving delays</li><li>Schedule the next replenishment</li></ol><a class="st-go" href="/case-studies">See client results →</a></div>
-  </div>
-</section>
-
-    <div class="stats-band">
-      <div class="container">
-        <div class="stats-inner">
-          <div class="stat-item">
-            <div class="stat-number">$150M+</div>
-            <div class="stat-label">Sales Managed</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">200+</div>
-            <div class="stat-label">Brands Supported</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">90%</div>
-            <div class="stat-label">Client Retention</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">45%</div>
-            <div class="stat-label">Avg. ACOS Drop in 90 Days</div>
-          </div>
-        </div>
+  </section>
+  <section class="am-wrap am-resources">
+    <h2>Related services and guides</h2>
+    <div>
+        <a href="/blog/what-is-amazon-fba">FBA fundamentals <span aria-hidden="true">→</span></a>
+        <a href="/amazon-account-management-services">Amazon account management <span aria-hidden="true">→</span></a>
+        <a href="/walmart-wfs-management">Walmart fulfillment <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="am-close">
+    <div class="am-wrap">
+      <div>
+        <span class="st-kicker">Free 30-minute strategy call</span>
+        <h2>Which product runs out first?</h2>
+        <p>Bring an ASIN, its usual daily sales and your supplier lead time. We’ll work through the reorder point together.</p>
+      </div>
+      <div class="am-next">
+        <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+        <a class="am-link" href="/about#contact-form" data-modal-trigger="audit">Request an account review →</a>
       </div>
     </div>
-
-    <section class="service-detail-section" id="why-fba" aria-label="Why FBA management">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">Why FBA Management</p>
-          <h2 class="section-title">Stockouts and Storage Fees<br>Quietly Erase Ad Wins.</h2>
-          <p class="section-sub wide">
-            Channel strategy sits on <a href="/amazon-marketing" style="color:var(--blue);">Amazon marketing</a>. Day-to-day ownership sits on <a href="/amazon-account-management-services" style="color:var(--blue);">account management</a>. This page is the FBA slice.
-          </p>
-        </div>
-        <div class="why-grid reveal">
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
-    <path d="M15 18H9"/>
-    <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
-    <circle cx="17" cy="18" r="2"/>
-    <circle cx="7" cy="18" r="2"/>
-  </svg></div>
-            <h3>Restock Before the Stockout</h3>
-            <p>Forecast from velocity and lead time, not last month's gut feel. The goal is fewer dark ASINs and fewer panic shipments.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/>
-    <path d="M6 18h12"/>
-    <path d="M6 14h12"/>
-    <rect x="6" y="10" width="12" height="12"/>
-  </svg></div>
-            <h3>Storage Fees Under Control</h3>
-            <p>Aged inventory and oversized units burn margin. We flag what should leave FBA before the fee cycle hits.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M16.5 9.4 7.55 4.24"/>
-    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-    <polyline points="3.29 7 12 12 20.71 7"/>
-    <line x1="12" y1="22" x2="12" y2="12"/>
-  </svg></div>
-            <h3>Inbound Done Right</h3>
-            <p>Shipment plans, carton labels, and appointments that clear receiving. A rejected inbound is a week of lost sales.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="11" cy="11" r="8"/>
-    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-  </svg></div>
-            <h3>Stranded and Lost Units</h3>
-            <p>Reconcile stranded inventory and file reimbursements when Amazon's count is wrong. Money left on the floor stays on the floor until someone asks.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-    <line x1="16" y1="2" x2="16" y2="6"/>
-    <line x1="8" y1="2" x2="8" y2="6"/>
-    <line x1="3" y1="10" x2="21" y2="10"/>
-  </svg></div>
-            <h3>Q4 Capacity Planning</h3>
-            <p>Capacity limits and peak fees need a plan in summer, not in October. We build the calendar with the ad plan.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-    <polyline points="2 17 12 22 22 17"/>
-    <polyline points="2 12 12 17 22 12"/>
-  </svg></div>
-            <h3>FBA Plus Walmart WFS</h3>
-            <p>Brands that also sell on Walmart.com need both networks planned together. WFS detail sits on <a href="/walmart-wfs-management" style="color:var(--blue);">Walmart WFS management</a>.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="service-detail-section alt" id="whats-included" aria-label="What is included">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">What's Included</p>
-          <h2 class="section-title">Amazon FBA Management Services.</h2>
-          <p class="section-sub">SellTru plans restock and inbound for Brand Registry brands on FBA. 90% retention. Flat retainers from $3K. Amazon Ads Partner Network member.</p>
-        </div>
-        <div class="services-cards-grid">
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <line x1="12" y1="20" x2="12" y2="10"/>
-    <line x1="18" y1="20" x2="18" y2="4"/>
-    <line x1="6" y1="20" x2="6" y2="16"/>
-  </svg></div>
-            <h3>Inventory Forecasting</h3>
-            <p>Velocity, seasonality, and lead times into a restock calendar. Aligned with the PPC plan so ads do not outrun stock.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
-    <path d="M15 18H9"/>
-    <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
-    <circle cx="17" cy="18" r="2"/>
-    <circle cx="7" cy="18" r="2"/>
-  </svg></div>
-            <h3>Inbound Shipment Planning</h3>
-            <p>Create and track FBA shipments, carton compliance, and receiving issues. Escalations when a shipment stalls.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/>
-    <path d="M6 18h12"/>
-    <path d="M6 14h12"/>
-    <rect x="6" y="10" width="12" height="12"/>
-  </svg></div>
-            <h3>Storage and Aged Inventory</h3>
-            <p>Age reports, removal orders, and liquidation decisions before long-term storage fees compound.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="11" cy="11" r="8"/>
-    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-  </svg></div>
-            <h3>Reimbursements</h3>
-            <p>Stranded inventory cleanup and reimbursement claims for lost or damaged units when the evidence supports it.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-    <line x1="16" y1="2" x2="16" y2="6"/>
-    <line x1="8" y1="2" x2="8" y2="6"/>
-    <line x1="3" y1="10" x2="21" y2="10"/>
-  </svg></div>
-            <h3>Peak Season Prep</h3>
-            <p>Capacity requests, inbound timing, and SKU prioritization for Q4. Tied to the account plan, not a separate project.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
-    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-    <path d="M12 11h4"/>
-    <path d="M12 16h4"/>
-    <path d="M8 11h.01"/>
-    <path d="M8 16h.01"/>
-  </svg></div>
-            <h3>Flat Retainer Pricing</h3>
-            <p>FBA work is scoped inside the account retainer or as a focused ops pass. Models are on the <a href="/marketplace-agency-pricing" style="color:var(--blue);">pricing guide</a>.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="process-section" aria-label="Process">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag light">Getting Started</p>
-          <h2 class="section-title light">Here's How FBA<br>Management Starts.</h2>
-          <p class="section-sub light">We read velocity and aged inventory before we touch a shipment plan.</p>
-        </div>
-        <div class="process-grid">
-          <div class="process-connector" aria-hidden="true"></div>
-          <div class="process-step reveal">
-            <div class="process-num">01</div>
-            <h3>Inventory Audit</h3>
-            <p>Age, velocity, stranded units, and inbound in flight. A short list of what is burning cash.</p>
-          </div>
-          <div class="process-step reveal">
-            <div class="process-num">02</div>
-            <h3>Restock Calendar</h3>
-            <p>Lead times and capacity into a weekly plan. Aligned with ads so spend matches stock.</p>
-          </div>
-          <div class="process-step reveal">
-            <div class="process-num">03</div>
-            <h3>Operate and Recover</h3>
-            <p>Shipments, fee control, and reimbursement claims when the evidence is there.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq-section" id="faq" aria-label="Amazon FBA management FAQ">
-      <div class="container">
-        <div class="faq-layout">
-          <div class="faq-intro reveal">
-            <p class="section-tag">Common Questions</p>
-            <h2 class="section-title">FBA Management FAQ.</h2>
-            <p>Forecasting, fees, and reimbursements. Full channel ops sit on <a href="/amazon-account-management-services" style="color:var(--blue);">account management</a>.</p>
-            <a class="btn btn-primary" href="/about#contact-form" data-modal-trigger="audit">Get a Free Audit</a>
-          </div>
-          <div class="faq-list reveal">
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>What is FBA management?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>The operating work around Fulfillment by Amazon: forecasting, inbound shipments, storage fees, stranded units, and reimbursements. It is not a substitute for your 3PL's warehouse labor.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Do you create shipment plans?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Yes. We build and monitor FBA inbound shipments in Seller Central, including carton labeling guidance and receiving follow-ups.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Can you recover lost inventory?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>When Amazon's records support a reimbursement, we file it. Not every discrepancy pays out. We do not promise a recovery dollar amount up front.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>How does this work with PPC?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>The same team sees both. We do not scale a campaign into a known stockout window. That is part of account management, not a handoff email.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Do you manage WFS too?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Yes for brands on both marketplaces. Walmart Fulfillment Services has its own page at Walmart WFS management.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Pricing?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Flat monthly retainers from $3K when FBA sits inside full account management. A narrower ops scope can be quoted on the audit. Ad spend is separate.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-section" aria-label="Amazon FBA audit CTA">
-      <div class="container">
-        <h2>If Storage Fees or Stockouts<br>Are Eating the Quarter, Start With the Audit.</h2>
-        <p>We look at age, velocity, inbound, and reimbursements before we talk about a retainer. No pitch decks. No obligation.</p>
-        <div class="cta-buttons">
-          <a class="btn btn-primary btn-lg" href="/about#contact-form" data-modal-trigger="audit">Get Your Free Audit</a>
-          <a class="btn btn-outline-white btn-lg" href="tel:+19548692034">Call (954) 869-2034</a>
-        </div>
-        <p style="margin-top:18px; font-size:15px; color:rgba(255,255,255,0.55);">
-          Prefer a call on the calendar?
-          <a href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=amazon-fba-management-services" target="_blank" rel="noopener" style="color:var(--white); font-weight:700; text-decoration:underline;">Book a free 30-minute strategy call</a>
-        </p>
-      </div>
-    </section>
-
-  </main>
+  </section>
+</main>
 
 <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

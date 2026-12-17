@@ -2,12 +2,19 @@ const menu = document.querySelector('#menu'),
   nav = document.querySelector('nav');
 function toggle(open) {
   nav.classList.toggle('open', open);
+  if (open) nav.querySelector('a')?.focus();
   menu.setAttribute('aria-expanded', String(open));
 }
+document.addEventListener('focusin', (event) => {
+  if (!menu.contains(event.target) && !nav.contains(event.target)) toggle(false);
+});
 menu.onclick = () => toggle(!nav.classList.contains('open'));
 nav.onclick = () => toggle(false);
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') toggle(false);
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    toggle(false);
+    menu.focus();
+  }
 });
 const topicLink = document.querySelector('.topic-link');
 const topics = { ads: 'ad spend', listing: 'listing conversion', stock: 'inventory' };
@@ -124,7 +131,9 @@ function calculate() {
     answer.textContent = 'Enter a value in each field within the allowed range.';
     return;
   }
-  const [headline, detail] = scenarios[calculator.dataset.key].result(inputs.map((el) => el.valueAsNumber));
+  const [headline, detail] = scenarios[calculator.dataset.key].result(
+    inputs.map((el) => el.valueAsNumber),
+  );
   const strong = document.createElement('b');
   strong.textContent = headline;
   answer.replaceChildren(strong, document.createTextNode(detail));

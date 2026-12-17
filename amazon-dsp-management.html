@@ -44,53 +44,53 @@
   </script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is Amazon DSP and how does it differ from Sponsored Products?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Amazon Sponsored Products is query-based, you bid on keywords and your ad appears in search results. Amazon DSP is audience-based, it targets shoppers based on their browsing and purchase behavior, serving display and video ads both on Amazon and across the broader web. Sponsored Products captures demand. DSP builds demand and recovers shoppers who viewed but did not buy."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the minimum spend for Amazon DSP through SellTru?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "SellTru typically runs Amazon DSP starting around $5,000 per month in ad spend, significantly lower than Amazon's own managed-service minimum of $50,000 per month. We generally recommend budgeting DSP at 20 to 25 percent of your existing monthly PPC spend. The right starting point depends on your category, account size, and current PPC performance."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I know if my brand is ready for Amazon DSP?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Two practical checks we use: your products have 100 or more reviews, and your Sponsored Products campaigns are already running at a healthy ACoS with a TACoS under 20 percent. DSP amplifies a profitable foundation, it does not replace one. Brands that add DSP before their PPC is dialed in typically waste the budget."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What does SellTru actually manage in an Amazon DSP account?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We build and manage retargeting campaigns targeting shoppers who viewed your products but did not buy, competitor product viewers, and category browsers. We set up audience strategy, creative selection, bid management, frequency capping, and reporting. For brands ready to scale, we also run prospecting campaigns using Amazon's in-market and lifestyle audiences to reach new shoppers who match your buyer profile."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can SellTru manage both Amazon DSP and Sponsored Products together?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, and this is how most of our clients run it. Managing DSP and Sponsored Products together means a coordinated full-funnel strategy: PPC captures high-intent search traffic, DSP retargets viewers and builds brand awareness. Running both with one team eliminates the attribution gaps you get when two separate agencies are managing different parts of the same ad account."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Amazon DSP and how does it differ from Sponsored Products?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sponsored Products promotes individual items through keyword or product targeting. Amazon DSP buys ad placements programmatically using eligible audiences and other targeting signals."
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "Question",
+      "name": "What is the minimum spend for Amazon DSP through SellTru?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SellTru typically starts around $5,000 per month in DSP ad spend. The right test budget depends on reach, campaign duration and goals. Management fees are separate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know if my brand is ready for Amazon DSP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look for reliable conversion, sufficient stock and an established Sponsored Ads program. We also check whether the test audience is large enough to learn from."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does SellTru actually manage in an Amazon DSP account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We handle audience selection, campaign setup, creative coordination, exclusions, pacing, frequency review and reporting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can SellTru manage both Amazon DSP and Sponsored Products together?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The same team reviews Sponsored Ads and DSP so it can identify overlapping audiences, spend and attributed orders."
+      }
+    }
+  ]
+}
+</script>
 
   <script type="application/ld+json">
   {
@@ -104,67 +104,6 @@
   }
   </script>
 
-  <style>
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.revealed { opacity: 1; transform: none; }
-    .page-hero.dsp-hero {
-      background: linear-gradient(150deg, #0D1B2A 0%, #001E6C 50%, #0A2540 100%);
-    }
-    .dsp-hero .page-hero-bg {
-      background: radial-gradient(ellipse at 80% 40%, rgba(255,107,53,0.1) 0%, transparent 55%),
-                  radial-gradient(ellipse at 10% 80%, rgba(0,20,60,0.6) 0%, transparent 50%);
-    }
-    .stats-band.dsp-band {
-      background: linear-gradient(135deg, #0D1B2A 0%, #1A3355 100%);
-    }
-    .dsp-tag { color: #FF6B35; }
-
-    /* Stats grid layout */
-    .stats-grid { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 0; }
-    .stat-item { text-align: center; padding: 20px 40px; border-right: 1px solid rgba(255,255,255,0.15); }
-    .stat-item:last-child { border-right: none; }
-    .stat-number { display: block; font-family: var(--font-head); font-size: 42px; font-weight: 800; color: #fff; line-height: 1; margin-bottom: 8px; }
-    .stat-label { display: block; font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.4; }
-
-    /* Pain cards */
-    .pain-card { background: var(--white); border: 1px solid var(--gray-100); border-radius: 14px; padding: 24px 28px; }
-    .pain-card p { font-size: 15px; color: var(--text-dark); line-height: 1.7; margin: 0; }
-
-    /* Ad type grid */
-    .ad-type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
-    .ad-type-card { background: var(--white); border: 1px solid var(--gray-100); border-radius: 16px; padding: 28px 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
-    .ad-type-card .ad-icon { width: 44px; height: 44px; border-radius: 10px; background: #F1F5F9; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 20px; }
-    .ad-type-card h3 { font-family: var(--font-head); font-size: 17px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
-    .ad-type-card p { font-size: 14px; color: var(--text-light); line-height: 1.65; margin: 0; }
-
-    /* Process steps */
-    .process-steps { display: grid; gap: 20px; margin-top: 32px; }
-    .process-step { display: flex; gap: 20px; align-items: flex-start; background: var(--white); border: 1px solid var(--gray-100); border-radius: 14px; padding: 24px; text-align: left !important; }
-    .process-step p { max-width: none !important; margin: 0 !important; text-align: left !important; color: var(--text-light) !important; font-size: 14px !important; }
-    .step-num { width: 40px; height: 40px; border-radius: 50%; background: #FF6B35; color: #fff; font-family: var(--font-head); font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .step-content { text-align: left; flex: 1; min-width: 0; }
-    .step-content h4 { font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
-    .step-content p { font-size: 14px; color: var(--text-light); line-height: 1.65; margin: 0; }
-
-    /* Diff grid */
-    .diff-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 32px; }
-    .diff-card { background: var(--white); border: 1px solid var(--gray-100); border-left: 3px solid #FF6B35; border-radius: 0 14px 14px 0; padding: 22px 24px; }
-    .diff-card h4 { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
-    .diff-card p { font-size: 14px; color: var(--text-light); line-height: 1.65; margin: 0; }
-
-    /* FAQ */
-    .faq-section { background: var(--gray-50); }
-    .dsp-faq-list { margin-top: 32px; display: grid; gap: 12px; }
-    .dsp-faq-item { background: var(--white); border: 1px solid var(--gray-100); border-radius: 12px; overflow: hidden; }
-    .dsp-faq-q { width: 100%; background: none; border: none; padding: 20px 24px; text-align: left; font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--text-dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .dsp-faq-q::after { content: '+'; font-size: 20px; color: #FF6B35; flex-shrink: 0; }
-    .dsp-faq-item.open .dsp-faq-q::after { content: '−'; }
-    .dsp-faq-a { display: none; padding: 0 24px 20px; font-size: 15px; color: var(--text-light); line-height: 1.7; }
-    .dsp-faq-item.open .dsp-faq-a { display: block; }
-
-    @media(max-width:768px){ .ad-type-grid{grid-template-columns:1fr;} .diff-grid{grid-template-columns:1fr;} }
-    @media(max-width:640px){ .stats-grid{grid-template-columns:1fr!important;} .stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.15);} .stat-item:last-child{border-bottom:none;} }
-  </style>
   <script src="/js/components.js" defer></script>
   <!-- OpenAI Ads Pixel -->
   <script>
@@ -173,6 +112,7 @@
   </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/amazon.css">
 </head>
 <body>
 
@@ -180,266 +120,103 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
 
-  <main>
-
-    <!-- HERO -->
-    <section class="st-hero">
-  <div class="st-layout">
-    <div>
-      <span class="st-kicker">Amazon DSP management</span>
-      <h1>Reach shoppers <em>beyond search.</em></h1>
-      <p>We plan prospecting and remarketing separately so you can see where Amazon DSP adds customers and where it repeats existing demand.</p>
-      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="/#audit">Free AI listing audit</a></div>
+  <main class="am-service">
+  <section class="st-hero">
+    <div class="st-layout">
+      <div>
+        <a class="st-kicker" href="/amazon-marketing">Amazon DSP management</a>
+        <h1>Reach shoppers <em>beyond search.</em></h1>
+        <p>We plan prospecting and remarketing separately so you can see where Amazon DSP adds customers and where it repeats existing demand.</p>
+        <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a><a class="st-alt" href="#dsp-types">Explore the service ↓</a></div>
+      </div>
+      <aside class="am-example" aria-label="Illustrative example">
+      <div class="am-caption"><i></i>DSP planning<span>Example</span></div>
+      <strong class="am-name">Viewer audiences</strong>
+      <ol class="am-data"><li><span>Viewed 1–7 days ago</span><b>Product reminder</b></li><li><span>Viewed 8–30 days ago</span><b>Feature comparison</b></li><li><span>Already purchased</span><b>Exclude from test</b></li></ol>
+      <div class="am-note">Keep recent buyers out of the acquisition audience.</div>
+    </aside>
     </div>
-    <div class="st-panel st-steps"><span class="st-kicker">Our approach</span><strong>Where we start</strong><ol><li>Define audiences and exclusions</li><li>Check frequency and reach</li><li>Measure new-to-brand orders</li></ol><a class="st-go" href="/case-studies">See client results →</a></div>
-  </div>
-</section>
-
-    <!-- STATS BAND -->
-    <section class="stats-band dsp-band" aria-label="Amazon DSP results">
-      <div class="container">
-        <div class="stats-grid">
-          <div class="stat-item reveal">
-            <span class="stat-number">39%</span>
-            <span class="stat-label">YoY Revenue Growth, DSP + PPC Client</span>
-          </div>
-          <div class="stat-item reveal">
-            <span class="stat-number">$5K</span>
-            <span class="stat-label">Min. Monthly DSP Spend Through SellTru (vs. $50K Direct)</span>
-          </div>
-          <div class="stat-item reveal">
-            <span class="stat-number">20–25%</span>
-            <span class="stat-label">Recommended DSP Budget as % of PPC Spend</span>
-          </div>
-        </div>
+  </section>
+  <nav class="am-nav" aria-label="On this page">
+    <div class="am-wrap">
+      <span>On this page</span>
+      <a href="#dsp-types">Services</a>
+      <a href="#process">Approach</a>
+      <a href="#faq">FAQs</a>
+      <a href="/marketplace-agency-pricing">Pricing →</a>
+    </div>
+  </nav>
+  <section class="am-wrap am-scope" id="dsp-types">
+    <div class="am-copy" id="overview">
+      <span class="st-kicker">Amazon DSP</span>
+      <h2>Decide what DSP should add to search.</h2>
+      <p>Amazon DSP lets you buy ads by audience across eligible placements. We start with the extra customers you want to reach and decide how to distinguish new demand from return visits.</p>
+      <a class="am-link" href="/case-studies">See client results →</a>
+    </div>
+    <ul class="am-work">
+          <li><h3>Viewer audiences</h3><p>We separate recent product viewers from visitors who left weeks ago, then test timing and exclude recent buyers where appropriate.</p></li>
+          <li><h3>Prospecting</h3><p>We test eligible in-market or related product audiences against a specific acquisition goal and a capped budget.</p></li>
+          <li><h3>Repeat purchases</h3><p>For replenishable products, we time reminders around your observed reorder window and review frequency.</p></li>
+          <li><h3>Attribution</h3><p>We report view-through and click-through orders separately. We check overlap with Sponsored Ads before recommending more budget.</p></li>
+    </ul>
+  </section>
+  <section class="am-wrap am-process" id="process">
+    <div class="am-copy">
+      <span class="st-kicker">How we decide</span>
+      <h2>Would DSP add new demand?</h2>
+      <p>A campaign can claim an order after a shopper sees an impression and later clicks a search ad. We review both paths before assigning credit.</p>
+    </div>
+    <ol class="am-phases">
+          <li><h3>Check readiness</h3><p>We assess PPC performance, conversion, reviews and budget. If the product page needs work, that can take priority.</p></li>
+          <li><h3>Launch a focused test</h3><p>We define one audience, one objective and a comparison period, then monitor frequency and spend each week.</p></li>
+          <li><h3>Review the first 90 days</h3><p>We examine new-to-brand orders, total sales and available incrementality tests before expanding reach.</p></li>
+    </ol>
+  </section>
+  <section class="am-wrap am-questions" id="faq">
+    <div class="am-copy">
+      <span class="st-kicker">Before you start</span>
+      <h2>Amazon DSP FAQs</h2>
+      <a class="am-link" href="/about#contact-form">Ask our team →</a>
+    </div>
+    <div>
+        <details><summary>What is Amazon DSP and how does it differ from Sponsored Products?</summary><p>Sponsored Products promotes individual items through keyword or product targeting. Amazon DSP buys ad placements programmatically using eligible audiences and other targeting signals.</p></details>
+        <details><summary>What is the minimum spend for Amazon DSP through SellTru?</summary><p>SellTru typically starts around $5,000 per month in DSP ad spend. The right test budget depends on reach, campaign duration and goals. Management fees are separate.</p></details>
+        <details><summary>How do I know if my brand is ready for Amazon DSP?</summary><p>Look for reliable conversion, sufficient stock and an established Sponsored Ads program. We also check whether the test audience is large enough to learn from.</p></details>
+        <details><summary>What does SellTru actually manage in an Amazon DSP account?</summary><p>We handle audience selection, campaign setup, creative coordination, exclusions, pacing, frequency review and reporting.</p></details>
+        <details><summary>Can SellTru manage both Amazon DSP and Sponsored Products together?</summary><p>Yes. The same team reviews Sponsored Ads and DSP so it can identify overlapping audiences, spend and attributed orders.</p></details>
+    </div>
+  </section>
+  <section class="am-wrap am-resources">
+    <h2>Related services and guides</h2>
+    <div>
+        <a href="/blog/amazon-dsp-advertising-explained">DSP explained <span aria-hidden="true">→</span></a>
+        <a href="/blog/amazon-tacos-advertising">TACoS and total sales <span aria-hidden="true">→</span></a>
+        <a href="/amazon-ppc-management">Sponsored Ads management <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="am-close">
+    <div class="am-wrap">
+      <div>
+        <span class="st-kicker">Free 30-minute strategy call</span>
+        <h2>Is your account ready for DSP?</h2>
+        <p>Bring your current PPC spend and one product with reliable conversion. We’ll assess whether an audience test makes sense.</p>
       </div>
-    </section>
-
-    <!-- PROBLEM -->
-    <section class="section" style="background:var(--gray-50);" aria-label="Why brands run Amazon DSP wrong">
-      <div class="container" style="max-width:860px;">
-        <div class="section-header center reveal">
-          <p class="section-tag dsp-tag">The Real Problem</p>
-          <h2 class="section-title">Most Brands Either Skip DSP Entirely or Start It Too Early</h2>
-          <p class="section-sub">Both are expensive mistakes. DSP is an amplifier, not a rescue plan.</p>
-        </div>
-        <div style="margin-top:40px; display:grid; gap:16px;">
-          <div class="pain-card reveal">
-            <p><strong>Adding DSP before PPC is profitable.</strong> DSP amplifies what's already working. If your Sponsored Products campaigns are running at a high ACoS with duplicate keywords and no negative strategy, DSP spend on top of that is just more money going nowhere. Every brand that has run DSP at a loss did it before the PPC foundation was ready. The sequence matters: get search profitable first, then layer in audience-based spend.</p>
-          </div>
-          <div class="pain-card reveal">
-            <p><strong>Treating DSP as a replacement for Sponsored Products.</strong> They do fundamentally different things. Sponsored Products captures shoppers actively searching for what you sell. DSP reaches shoppers based on how they browse and buy, building awareness and recovering viewers who didn't convert. Running one without the other leaves money on the table. The brands that grow fastest run both as a coordinated full-funnel strategy.</p>
-          </div>
-          <div class="pain-card reveal">
-            <p><strong>No audience strategy — just retargeting product viewers with no structure.</strong> Setting up a single product viewer retargeting campaign and calling it DSP is not a strategy. The real value is in building segmented audience layers: recent viewers vs. 30-day viewers vs. competitor product viewers vs. category browsers, each with different creative, bids, and frequency caps. Without that structure, you're paying CPM rates for impressions that never convert.</p>
-          </div>
-        </div>
+      <div class="am-next">
+        <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+        <a class="am-link" href="/about#contact-form" data-modal-trigger="audit">Request an account review →</a>
       </div>
-    </section>
-
-    <!-- WHAT WE MANAGE -->
-    <section class="section" id="dsp-types" aria-label="Amazon DSP ad types we manage">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag dsp-tag">What We Manage</p>
-          <h2 class="section-title">Full Amazon DSP, Built Around Audience Strategy</h2>
-          <p class="section-sub">Every DSP format, managed together, with targeting logic that reflects how shoppers actually move through your category.</p>
-        </div>
-        <div class="ad-type-grid">
-          <div class="ad-type-card reveal">
-            <div class="ad-icon">🎯</div>
-            <h3>Product Viewer Retargeting</h3>
-            <p>The highest-return DSP use case. We build segmented retargeting audiences by recency — 7-day, 14-day, 30-day viewers — with separate bids and frequency caps for each window. Shoppers who viewed your product in the last week convert at a higher rate than 30-day viewers and deserve a different bid strategy.</p>
-          </div>
-          <div class="ad-type-card reveal">
-            <div class="ad-icon">🏆</div>
-            <h3>Competitor Conquest</h3>
-            <p>We build audiences from shoppers who viewed your competitor's product pages. These are buyers actively in your category who haven't committed yet — the most valuable new-to-brand audience available in DSP. Combined with strong creative, competitor conquest campaigns consistently generate new customers at scale.</p>
-          </div>
-          <div class="ad-type-card reveal">
-            <div class="ad-icon">📺</div>
-            <h3>Video Advertising</h3>
-            <p>Amazon DSP includes streaming TV, online video, and out-of-stream video inventory. For brands with video creative, DSP video ads reach shoppers on Amazon-owned properties and across the open web, building brand recognition alongside your retargeting and display campaigns. We handle placement strategy, frequency, and performance tracking.</p>
-          </div>
-          <div class="ad-type-card reveal">
-            <div class="ad-icon">🌐</div>
-            <h3>Prospecting Campaigns</h3>
-            <p>For brands ready to scale beyond retargeting, we run prospecting campaigns using Amazon's in-market and lifestyle audiences — pre-built segments of shoppers Amazon has flagged as actively shopping your category. Prospecting extends your reach to new-to-brand shoppers who match the profile of your best existing customers.</p>
-          </div>
-          <div class="ad-type-card reveal">
-            <div class="ad-icon">🛒</div>
-            <h3>Purchase Remarketing</h3>
-            <p>We build campaigns targeting past purchasers for repeat buy, Subscribe and Save upsell, and cross-sell to related products. For consumable brands, past-purchaser audiences are the highest-LTV segment you can target. We structure these campaigns separately with appropriate messaging and bid levels distinct from new-to-brand retargeting.</p>
-          </div>
-          <div class="ad-type-card reveal">
-            <div class="ad-icon">📊</div>
-            <h3>Reporting and Attribution</h3>
-            <p>DSP attribution works differently from PPC, and reporting is where most agencies lose clients. We provide clear monthly reporting showing ROAS, new-to-brand percentage, detail page view rate, and how DSP is contributing to total account TACoS. No black-box numbers — you see exactly what the DSP spend is producing.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESS -->
-    <section class="section" style="background:var(--gray-50);" aria-label="How SellTru manages Amazon DSP">
-      <div class="container" style="max-width:800px;">
-        <div class="section-header center reveal">
-          <p class="section-tag dsp-tag">How We Run It</p>
-          <h2 class="section-title">The 90-Day Amazon DSP Onboarding Process</h2>
-          <p class="section-sub">DSP is not a set-it-and-forget-it channel. Audience strategy is where it's won or lost, and that takes real setup time.</p>
-        </div>
-        <div class="process-steps">
-          <div class="process-step reveal">
-            <div class="step-num">1</div>
-            <div class="step-content">
-              <h4>Days 1–14: PPC and Account Audit</h4>
-              <p>Before touching DSP, we audit your existing Sponsored Products and Sponsored Brands to confirm the foundation is ready. We check ACoS, TACoS, campaign structure, keyword coverage, and wasted spend. If PPC isn't in the right shape, we fix that first. DSP on a broken PPC account makes both worse. You get a written findings doc before anything changes.</p>
-            </div>
-          </div>
-          <div class="process-step reveal">
-            <div class="step-num">2</div>
-            <div class="step-content">
-              <h4>Days 14–30: Audience Architecture Build</h4>
-              <p>We build the full audience structure — product viewer segments by recency window, competitor viewer audiences, past purchaser lists, and in-market prospecting pools where appropriate. We set frequency caps, bid floors, and creative assignments for each audience tier. Every layer gets a defined purpose: retargeting, conquest, repeat purchase, or prospecting.</p>
-            </div>
-          </div>
-          <div class="process-step reveal">
-            <div class="step-num">3</div>
-            <div class="step-content">
-              <h4>Days 30–60: Baseline and Initial Optimization</h4>
-              <p>With campaigns running, we gather impression, click, and conversion data across audience segments. Weekly: review frequency by segment, adjust bids on underperforming audiences, pull detail page view rate and new-to-brand metrics. Month-end: full ROAS and attribution report showing how DSP is affecting total account TACoS alongside PPC.</p>
-            </div>
-          </div>
-          <div class="process-step reveal">
-            <div class="step-num">4</div>
-            <div class="step-content">
-              <h4>Days 60–90 and Ongoing: Scale What Works</h4>
-              <p>By day 60 you have real audience performance data. We identify the highest-converting audience segments, shift budget toward them, and begin testing prospecting campaigns for brands where retargeting alone has been capped out. We also flag creative performance gaps — because DSP creative directly affects click-through rate, and weak creative is often the ceiling.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WHY SELLTRU -->
-    <section class="section" aria-label="Why SellTru for Amazon DSP">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag dsp-tag">Why SellTru</p>
-          <h2 class="section-title">DSP and PPC Managed Together, Not by Two Separate Teams</h2>
-          <p class="section-sub">The gap between your DSP agency and your PPC agency is where the attribution breaks. We close that gap.</p>
-        </div>
-        <div class="diff-grid">
-          <div class="diff-card reveal">
-            <h4>PPC and DSP under one roof</h4>
-            <p>Most brands running both channels use separate agencies for each. That creates reporting gaps, misaligned bidding, and no one accountable for total account performance. We manage Sponsored Products, Sponsored Brands, and DSP together, with a unified strategy and one set of numbers that reflects the whole picture.</p>
-          </div>
-          <div class="diff-card reveal">
-            <h4>DSP access at a fraction of Amazon's minimum</h4>
-            <p>Amazon's own managed DSP service requires $50,000 per month in ad spend. We run DSP for brands starting around $5,000 per month, giving you access to the same first-party audience data and placements at a spend level that actually makes sense for a $1M to $10M brand.</p>
-          </div>
-          <div class="diff-card reveal">
-            <h4>Audience strategy first, not just retargeting setup</h4>
-            <p>Most agencies set up one product viewer retargeting campaign and call it DSP. We build structured audience architecture: segmented by recency, purchase behavior, competitive exposure, and funnel stage. Each tier gets its own bid logic, frequency cap, and creative assignment. That's what separates DSP that pays off from DSP that drains budget.</p>
-          </div>
-          <div class="diff-card reveal">
-            <h4>Flat retainer, not percentage of spend</h4>
-            <p>We charge a flat monthly fee. Not a percentage of ad spend. That means our incentive is to get you the best ROAS, not to run your DSP budget up. Percentage-of-spend pricing creates a structural conflict of interest, especially in DSP where spend levels are easy to inflate without accountability.</p>
-          </div>
-          <div class="diff-card reveal">
-            <h4>Weekly management, monthly reporting</h4>
-            <p>We review every active DSP account every week — audience performance, frequency, pacing, and new-to-brand metrics. Monthly reporting is clear and shows how DSP is contributing to total account TACoS, not just isolated DSP ROAS numbers that ignore how the channels interact.</p>
-          </div>
-          <div class="diff-card reveal">
-            <h4>Honest audits before any commitment</h4>
-            <p>We audit your current PPC and DSP setup before you decide whether to work with us. If your PPC foundation isn't ready for DSP, we'll tell you that and show you what needs to be fixed first. The audit quality reflects our expertise better than any pitch would.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section faq-section" aria-label="Amazon DSP FAQ">
-      <div class="container" style="max-width:760px;">
-        <div class="section-header center reveal">
-          <p class="section-tag dsp-tag">Common Questions</p>
-          <h2 class="section-title">Amazon DSP: What Brands Ask Us</h2>
-        </div>
-        <div class="dsp-faq-list">
-          <div class="dsp-faq-item reveal open">
-            <button class="dsp-faq-q">What is Amazon DSP and how does it differ from Sponsored Products?</button>
-            <div class="dsp-faq-a">Amazon Sponsored Products is query-based — you bid on keywords and your ad appears in search results. Amazon DSP is audience-based — it targets shoppers based on their browsing and purchase behavior, serving display and video ads both on Amazon and across the broader web. Sponsored Products captures demand. DSP builds demand and recovers shoppers who viewed but did not buy.</div>
-          </div>
-          <div class="dsp-faq-item reveal open">
-            <button class="dsp-faq-q">What is the minimum spend for Amazon DSP through SellTru?</button>
-            <div class="dsp-faq-a">SellTru typically runs Amazon DSP starting around $5,000 per month in ad spend — significantly lower than Amazon's own managed-service minimum of $50,000 per month. We generally recommend budgeting DSP at 20 to 25 percent of your existing monthly PPC spend. The right starting point depends on your category, account size, and current PPC performance.</div>
-          </div>
-          <div class="dsp-faq-item reveal open">
-            <button class="dsp-faq-q">How do I know if my brand is ready for Amazon DSP?</button>
-            <div class="dsp-faq-a">Two practical checks we use: your products have 100 or more reviews, and your Sponsored Products campaigns are already running at a healthy ACoS with a TACoS under 20 percent. DSP amplifies a profitable foundation — it does not replace one. Brands that add DSP before their PPC is dialed in typically waste the budget. Get search profitable first, then layer DSP on top.</div>
-          </div>
-          <div class="dsp-faq-item reveal open">
-            <button class="dsp-faq-q">What does SellTru actually manage in an Amazon DSP account?</button>
-            <div class="dsp-faq-a">We build and manage retargeting campaigns targeting shoppers who viewed your products but did not buy, competitor product viewers, and category browsers. We handle audience architecture, creative selection, bid management, frequency capping, and reporting. For brands ready to scale, we also run prospecting campaigns using Amazon's in-market and lifestyle audiences to reach new shoppers who match your buyer profile.</div>
-          </div>
-          <div class="dsp-faq-item reveal open">
-            <button class="dsp-faq-q">Can SellTru manage both Amazon DSP and Sponsored Products together?</button>
-            <div class="dsp-faq-a">Yes, and this is how most of our clients run it. Managing DSP and Sponsored Products together means a coordinated full-funnel strategy: PPC captures high-intent search traffic, DSP retargets viewers and builds brand awareness. Running both with one team eliminates the attribution gaps you get when two separate agencies manage different parts of the same ad account.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="section" style="background:linear-gradient(135deg,#0D1B2A 0%,#001E6C 60%,#1A3A6C 100%);padding:80px 0;" aria-label="Get a free Amazon DSP audit">
-      <div class="container" style="max-width:700px;text-align:center;">
-        <p class="section-tag light" style="margin-bottom:16px;">Free Audit</p>
-        <h2 class="section-title" style="color:#fff;margin-bottom:16px;">Find Out If Your Brand Is Ready for Amazon DSP</h2>
-        <p style="color:rgba(255,255,255,0.7);font-size:17px;line-height:1.7;margin-bottom:36px;max-width:560px;margin-left:auto;margin-right:auto;">We'll audit your current PPC campaigns, confirm whether your foundation is ready for DSP, and show you exactly what an audience strategy would look like for your account. No pitch deck. No obligation.</p>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;">
-          <a class="btn btn-primary btn-lg" href="/about#contact-form" data-modal-trigger="audit">Request Your Free Amazon Audit</a>
-          <a class="btn btn-primary" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&utm_source=selltru.com&utm_medium=cta&utm_content=amazon-dsp-management" target="_blank" rel="noopener" style="margin-left:12px;">Book a free 30-minute strategy call</a>
-          <a class="btn btn-outline-white btn-lg" href="blog/amazon-dsp-advertising-explained">Read the Amazon DSP Guide</a>
-        </div>
-        <p style="margin-top:20px;color:rgba(255,255,255,0.45);font-size:13px;">For brands doing $1M+ on Amazon with an active PPC campaign</p>
-      </div>
-    </section>
-
-    <!-- INTERNAL LINKS -->
-    <section class="section" style="padding:48px 0;background:var(--gray-50);" aria-label="Related Amazon resources">
-      <div class="container" style="max-width:800px;">
-        <p style="text-align:center;font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--text-light);margin-bottom:24px;">Related Resources</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
-          <a href="blog/amazon-dsp-advertising-explained" style="background:var(--white);border:1px solid var(--gray-100);border-radius:12px;padding:20px;text-decoration:none;display:block;">
-            <p style="font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--text-dark);margin:0 0 6px;">Amazon DSP Explained →</p>
-            <p style="font-size:13px;color:var(--text-light);margin:0;">What DSP is, who it's for, and when you're ready to run it</p>
-          </a>
-          <a href="amazon-marketing" style="background:var(--white);border:1px solid var(--gray-100);border-radius:12px;padding:20px;text-decoration:none;display:block;">
-            <p style="font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--text-dark);margin:0 0 6px;">Full Marketplace Agency Services →</p>
-            <p style="font-size:13px;color:var(--text-light);margin:0;">PPC, DSP, listing optimization, and full account management</p>
-          </a>
-          <a href="marketplace-agency-pricing" style="background:var(--white);border:1px solid var(--gray-100);border-radius:12px;padding:20px;text-decoration:none;display:block;">
-            <p style="font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--text-dark);margin:0 0 6px;">Marketplace Agency Pricing →</p>
-            <p style="font-size:13px;color:var(--text-light);margin:0;">What marketplace agencies actually cost and how to evaluate them</p>
-          </a>
-          <a href="blog/amazon-tacos-advertising" style="background:var(--white);border:1px solid var(--gray-100);border-radius:12px;padding:20px;text-decoration:none;display:block;">
-            <p style="font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--text-dark);margin:0 0 6px;">Amazon TACoS Explained →</p>
-            <p style="font-size:13px;color:var(--text-light);margin:0;">The metric that tells you whether your full ad stack is working</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    </main>
+    </div>
+  </section>
+</main>
 
   <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>
@@ -463,18 +240,6 @@
   <div class="st-bottom"><span>© 2026 SellTru</span><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About us</a><a href="/">Home</a></div>
   <small>Amazon, Amazon Ads, and all related logos are trademarks of Amazon.com, Inc., or its affiliates.</small>
 </footer>
-
-  <script>
-    document.querySelectorAll('.dsp-faq-q').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var item = btn.closest('.dsp-faq-item');
-        var isOpen = item.classList.contains('open');
-        document.querySelectorAll('.dsp-faq-item.open').forEach(function(el){ el.classList.remove('open'); });
-        if (!isOpen) item.classList.add('open');
-      });
-    });
-  </script>
-
 
   <script src="/js/main.js" defer></script>
 </body>

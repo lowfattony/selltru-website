@@ -85,69 +85,7 @@
   }
   </script>
 
-  <!-- Sticky Blog CTA Bar -->
-  <style>
-    #blog-sticky-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 800;
-      background: #0D1B2A;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      transform: translateY(100%);
-      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
-      box-shadow: 0 -4px 24px rgba(0,0,0,0.35);
-    }
-    #blog-sticky-bar.bar-visible { transform: translateY(0); }
-    #blog-sticky-bar.bar-hidden { display: none; }
-    .bar-text {
-      color: rgba(255,255,255,0.85);
-      font-size: 14px;
-      font-family: 'Inter',-apple-system,sans-serif;
-      line-height: 1.4;
-    }
-    .bar-text strong { color: #fff; font-weight: 700; }
-    .bar-cta {
-      display: inline-block;
-      background: #FF6B35;
-      color: #fff;
-      font-family: 'Plus Jakarta Sans',-apple-system,sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 10px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.2s;
-      flex-shrink: 0;
-    }
-    .bar-cta:hover { background: #E55A28; }
-    .bar-dismiss {
-      background: none;
-      border: none;
-      color: rgba(255,255,255,0.45);
-      cursor: pointer;
-      font-size: 20px;
-      line-height: 1;
-      padding: 4px 6px;
-      border-radius: 4px;
-      flex-shrink: 0;
-      transition: color 0.2s;
-    }
-    .bar-dismiss:hover { color: rgba(255,255,255,0.85); }
-    @media (max-width: 600px) {
-      #blog-sticky-bar { flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
-      .bar-text { font-size: 13px; }
-    }
-    @keyframes bar-shake { 0%,100%{transform:translateX(0)} 15%,45%,75%{transform:translateX(-5px)} 30%,60%{transform:translateX(5px)} }
-    .bar-cta-shake { animation:bar-shake 0.55s ease-in-out; }
-  </style>
+
   <!-- OpenAI Ads Pixel -->
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -155,6 +93,8 @@
   </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/guides.css">
+  <script src="/js/guides.js" defer></script>
 </head>
 <body>
 
@@ -163,58 +103,37 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
-  <!-- Sticky Blog CTA Bar -->
-  <div id="blog-sticky-bar" aria-label="Free audit offer">
-    <p class="bar-text">Want a second look at your product page?</p>
-    <a class="bar-cta" href="/#audit">Free AI listing audit →</a>
-    <button class="bar-dismiss" id="bar-close" aria-label="Dismiss">&times;</button>
-  </div>
-  <script>
-    (function(){
-      var bar = document.getElementById('blog-sticky-bar');
-      if (!bar) return;
-      if (sessionStorage.getItem('bar-dismissed') === '1') { bar.classList.add('bar-hidden'); return; }
-      var shown = false;
-      function onScroll() {
-        if (!shown && window.scrollY > 300) {
-          shown = true;
-          bar.classList.add('bar-visible');
-          window.removeEventListener('scroll', onScroll);
-          setTimeout(function(){var btn=bar.querySelector('.bar-cta');if(btn){btn.classList.add('bar-cta-shake');btn.addEventListener('animationend',function(){btn.classList.remove('bar-cta-shake');},{once:true});setTimeout(function(){btn.classList.add('bar-cta-shake');btn.addEventListener('animationend',function(){btn.classList.remove('bar-cta-shake');},{once:true});},8000);}},2500);
-        }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      document.getElementById('bar-close').addEventListener('click', function() {
-        bar.classList.remove('bar-visible');
-        setTimeout(function(){ bar.classList.add('bar-hidden'); }, 350);
-        sessionStorage.setItem('bar-dismissed', '1');
-      });
-    })();
-  </script>
-
 
   <main>
-    <div class="blog-article">
+    <article class="blog-article">
       <div class="st-read" aria-hidden="true"></div>
-
-      <p class="blog-breadcrumb"><a href="/blog">← Blog</a> &nbsp;/&nbsp; Strategy</p>
-
-      <p class="section-tag" style="margin-bottom:12px;">Strategy</p>
-      <h1>Why Your Amazon Sales Dropped (And What to Fix First)</h1>
-      <div class="blog-meta">
-        <span>By Andrew Deramo</span>
-        <span class="blog-meta-dot"></span>
-        <span>April 2026</span>
-        <span class="blog-meta-dot"></span>
-        <span>6 min read</span>
+      <div class="guide-heading">
+        <nav class="guide-crumb" aria-label="Breadcrumb">
+          <a href="/blog">Field guides</a><span aria-hidden="true">/</span>Amazon operations
+        </nav>
+        <h1>Why Your Amazon Sales Dropped (And What to Fix First)</h1>
+        <p class="guide-summary">Check account health, listing availability and traffic in order, then use sales and conversion data to narrow down the cause of the drop.</p>
+        <div class="guide-byline">
+          <img src="/img/andrew-avatar.webp" width="44" height="44" alt="">
+          <a href="/about#founder-story">Andrew Deramo</a>
+          <span>April 2026</span><span>6 min read</span>
+        </div>
       </div>
-      <details class="st-toc" hidden><summary>In this guide</summary><nav aria-label="In this guide"></nav></details>
 
-      <p>You wake up Monday morning, check your dashboard, and the number is wrong. Revenue is down 30% from last week. Maybe 40%. You refresh it. Still wrong. No email from Amazon. No notification. Just a number that doesn't make sense.</p>
+      <div class="guide-layout">
+        <aside class="guide-rail" aria-label="Article navigation">
+          <details class="st-toc" hidden>
+            <summary>In this guide</summary>
+            <nav aria-label="In this guide"></nav>
+          </details>
+          <a class="guide-tool" href="/#audit">Try the AI listing audit <span aria-hidden="true">→</span></a>
+        </aside>
+        <div class="guide-copy">
+          <p>You wake up Monday morning, check your dashboard, and the number is wrong. Revenue is down 30% from last week. Maybe 40%. You refresh it. Still wrong. No email from Amazon. No notification. Just a number that doesn't make sense.</p>
 
       <p>This happens to nearly every brand that sells on Amazon long enough. The frustrating part isn't the drop — it's that Amazon gives you almost no information about why. You're left staring at a chart with a cliff and no explanation.</p>
 
@@ -326,26 +245,30 @@
 
       <p>Systematic account monitoring — running this checklist proactively, before the drop — is the difference between catching a problem in hour one versus week three. That's part of what our <a href="/amazon-account-management-services" style="color:var(--blue);">Amazon account management service</a> includes: we're watching the metrics before you have to ask.</p>
 
-      <p style="font-size:15px;color:#64748B;margin-bottom:28px;">Before hiring any agency to manage your marketplace ads: <a href="questions-to-ask-marketplace-agency" style="color:var(--blue);font-weight:600;">15 questions to ask a marketplace agency →</a></p>
-      <p style="font-size:15px;color:#64748B;margin-bottom:16px;">Have more questions about diagnosing Amazon performance issues? <a href="/questions#amazon-basics" style="color:var(--blue);font-weight:600;">See our full FAQ →</a></p>
       <p>And if your drop hits during the holidays, prevention beats diagnosis: most Q4 disasters trace back to missed deadlines you can see coming in September. Our <a href="amazon-q4-prep-checklist-2026" style="color:var(--blue);">Amazon Q4 prep checklist</a> lists every one of them.</p>
-
-      <div class="blog-cta-box">
-        <h3>Something Looks Off. Let's Diagnose It.</h3>
-        <p>Tell us what you're seeing — we'll pull up your account and walk through the actual numbers with you. Free, no pitch, no obligation.</p>
-        <a data-modal-trigger="audit" class="btn btn-primary" href="/about#contact-form">Get a Free Amazon Audit</a>
-        <a class="btn btn-primary" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&utm_source=selltru.com&utm_medium=cta&utm_content=why-amazon-sales-dropped" target="_blank" rel="noopener" style="margin-top:12px;margin-left:8px;">Book a free 30-minute strategy call</a>
+          <nav class="guide-references" aria-label="More resources"><a href="questions-to-ask-marketplace-agency">Questions to ask an agency</a> <a href="/questions#amazon-basics">More questions about Amazon selling</a></nav>
+        </div>
       </div>
-      <div style="margin-top:40px;padding:18px 22px 18px 26px;background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #10B981;border-radius:0 12px 12px 0;" class="reveal">
-        <p style="margin:0;font-size:14px;color:#64748B;line-height:1.65;">Have experience with this? The SellTru blog accepts guest posts from Amazon sellers, agency pros, and ecommerce operators. <a href="../write-for-us" style="color:#1A56DB;font-weight:600;text-decoration:none;">See our submission guidelines &rarr;</a></p>
-      </div>
-
-    </div>
+      <aside class="guide-invite" aria-label="Talk to SellTru">
+        <strong>Why did orders slow down?</strong>
+        <p>Bring a product link to a free call. Our team will look at the listing with you and help choose the first improvement to test.</p>
+        <div><a class="st-action" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=why-amazon-sales-dropped" target="_blank" rel="noopener">Book a free 30-minute call →</a>
+        <a href="/about#contact-form" data-modal-trigger="audit">Request an account review →</a></div>
+      </aside>
+      <nav class="guide-more" aria-label="Related field guides">
+        <strong>Keep reading</strong>
+        <div>
+          <a href="/blog/amazon-business-reports-ai-listing-optimization"><span>Marketplace AI</span><strong>Diagnosing listings with Business Reports and AI</strong><b aria-hidden="true">→</b></a>
+          <a href="/blog/amazon-ppc-account-audit-checklist"><span>Amazon PPC</span><strong>A step-by-step Amazon PPC audit</strong><b aria-hidden="true">→</b></a>
+        </div>
+      </nav>
+      <div class="guide-close"><a href="/blog">← All field guides</a><a href="/write-for-us">Write for SellTru</a></div>
+    </article>
   </main>
 
   <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

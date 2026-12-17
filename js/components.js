@@ -283,7 +283,7 @@ function initAuditModal() {
     '.modal-header .modal-sub{font-size:14px;color:#64748B;}',
     '.modal-progress-bar{height:4px;background:#E2E8F0;border-radius:2px;margin-bottom:6px;overflow:hidden;}',
     '.modal-progress{height:100%;background:linear-gradient(90deg,#1A56DB,#FF6B35);border-radius:2px;transition:width .4s ease;}',
-    '.modal-step-label{font-size:12px;font-weight:600;color:#94A3B8;margin-bottom:20px;text-transform:uppercase;letter-spacing:.04em;}',
+    '.modal-step-label{font-size:12px;font-weight:600;color:#475569;margin-bottom:20px;text-transform:uppercase;letter-spacing:.04em;}',
     '.modal-step{display:none;} .modal-step.active{display:block;}',
     '.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}',
     '.modal-field{margin-bottom:12px;}',
@@ -318,12 +318,13 @@ function initAuditModal() {
     '    <p class="modal-sub">Tell us where you sell. We’ll review your listings and ad spend.</p>',
     '  </div>',
     '  <div class="modal-progress-bar" id="modal-prog-bar"><div class="modal-progress" id="modal-progress" style="width:50%"></div></div>',
-    '  <p class="modal-step-label" id="modal-step-label">Step 1 of 2: Your Info</p>',
+    '  <p class="modal-step-label" id="modal-step-label" aria-live="polite">Step 1 of 2: Your Info</p>',
     '  <form id="modal-audit-form" novalidate>',
     '    <div id="modal-step-1" class="modal-step active">',
     '      <div class="modal-field"><label for="m-fname">First Name *</label><input type="text" autocomplete="given-name" id="m-fname" name="first-name" placeholder="Jane"></div>',
     '      <div class="modal-field"><label for="m-email">Work Email *</label><input type="email" autocomplete="email" id="m-email" name="email" placeholder="jane@brand.com"></div>',
     '      <p style="font-size:13px;color:#475569">Continue to share your contact details with SellTru for audit follow-up.</p>',
+    '      <p id="contact-warning" role="alert" style="font-size:14px;color:#a11d30"></p>',
     '      <button type="button" id="modal-next-btn" class="modal-submit">Continue →</button>',
     '    </div>',
     '    <div id="modal-step-2" class="modal-step">',
@@ -334,7 +335,9 @@ function initAuditModal() {
     '        <div class="modal-field"><label for="m-revenue">Annual revenue *</label><select id="m-revenue" name="revenue"><option value="" disabled selected>Select range...</option><option value="pre-launch">Pre-launch</option><option value="under-250k">Under $250K</option><option value="250k-1m">$250K – $1M</option><option value="1m-5m">$1M – $5M</option><option value="5m-20m">$5M – $20M</option><option value="over-20m">Over $20M</option></select></div>',
     '        <div class="modal-field"><label for="m-adspend">Monthly ad spend <span style="opacity:.65;font-weight:400;text-transform:none">(optional)</span></label><select id="m-adspend" name="adspend"><option value="" disabled selected>Select range...</option><option value="none">Not running ads</option><option value="under-2k">Under $2K/mo</option><option value="2k-10k">$2K – $10K/mo</option><option value="10k-50k">$10K – $50K/mo</option><option value="50k-plus">$50K+/mo</option></select></div>',
     '      </div>',
+    '      <p id="business-warning" role="alert" style="font-size:14px;color:#a11d30"></p>',
     '      <button type="submit" id="modal-submit-btn" class="modal-submit">Send My Audit Request →</button>',
+    '      <button type="button" id="modal-back" style="border:0;background:none;color:#064dcf;font-weight:600;padding:14px;cursor:pointer">← Edit contact details</button>',
     '    </div>',
     '  </form>',
     '  <div class="modal-success" id="modal-success">',
@@ -370,6 +373,7 @@ function initAuditModal() {
     if (form) {
       form.style.display = '';
       form.reset();
+      form.querySelectorAll('[role="alert"]').forEach(node => node.textContent = '');
       const submit = form.querySelector('#modal-submit-btn');
       submit.disabled = false;
       submit.textContent = 'Send My Audit Request →';
@@ -420,6 +424,15 @@ function initAuditModal() {
   });
 
   // Step 1: Next button
+  var lastContact = '';
+  document.getElementById('modal-back').onclick = function () {
+    if (document.getElementById('modal-submit-btn').disabled) return;
+    document.getElementById('modal-step-2').classList.remove('active');
+    document.getElementById('modal-step-1').classList.add('active');
+    document.getElementById('modal-progress').style.width = '50%';
+    document.getElementById('modal-step-label').textContent = 'Step 1 of 2: Your Info';
+    document.getElementById('m-fname').focus();
+  };
   document.getElementById('modal-next-btn').addEventListener('click', function() {
     var fname = document.getElementById('m-fname');
     var email = document.getElementById('m-email');
@@ -433,15 +446,19 @@ function initAuditModal() {
       if (valid) email.focus();
       valid = false;
     }
+    document.getElementById('contact-warning').textContent = valid ? '' : 'Enter your first name and a valid email address.';
     if (!valid) return;
 
-    // Silent partial lead capture: fire and forget
-    fetch('https://formspree.io/f/xlgakqbq', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ 'first-name': fname.value.trim(), email: emailVal, submission_type: 'partial', lead_stage: 'partial' })
-    });
-    window.gtag && gtag('event', 'sign_up', { event_category: 'conversion', event_label: 'modal_step1_partial' });
+    var contact = JSON.stringify([fname.value.trim(),emailVal]);
+    if (lastContact !== contact) {
+      lastContact = contact;
+      fetch('https://formspree.io/f/xlgakqbq', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ 'first-name': fname.value.trim(), email: emailVal, submission_type: 'partial', lead_stage: 'partial' })
+      }).catch(function () { if (lastContact === contact) lastContact = ''; });
+      window.gtag && gtag('event', 'sign_up', { event_category: 'conversion', event_label: 'modal_step1_partial' });
+    }
 
     document.getElementById('modal-step-1').classList.remove('active');
     document.getElementById('modal-step-2').classList.add('active');
@@ -467,6 +484,7 @@ function initAuditModal() {
     if (!company.value.trim())  { company.style.borderColor    = '#EF4444'; if (valid) company.focus();     valid = false; }
     if (!marketplace.value)     { marketplace.style.borderColor = '#EF4444'; if (valid) marketplace.focus(); valid = false; }
     if (!revenue.value)         { revenue.style.borderColor    = '#EF4444'; if (valid) revenue.focus();     valid = false; }
+    document.getElementById('business-warning').textContent = valid ? '' : 'Enter your brand, marketplace and annual revenue.';
     if (!valid) return;
 
     var btn = document.getElementById('modal-submit-btn');

@@ -23,17 +23,6 @@
   <meta property="og:image" content="https://selltru.com/img/og-image.png">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.revealed { opacity: 1; transform: none; }
-    .amazon-accent { color: var(--orange); }
-
-    .why-icon svg, .smc-icon svg { width: 22px; height: 22px; display: block; }
-    .why-icon.blue { color: var(--blue); }
-    .why-icon.orange { color: var(--orange); }
-    .why-icon.green { color: var(--blue); }
-    .smc-icon { color: var(--blue); display: flex; align-items: center; }
-  </style>
   <script src="/js/components.js" defer></script>
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -71,7 +60,7 @@
       "name": "Do you guarantee reinstatement?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Amazon decides whether the account or the ASIN sells again. We read the notice, build the Plan of Action and the evidence, submit or prepare the submission in the account you own, and follow Amazon's replies. A guarantee would be a claim we cannot keep. We also do not publish a success rate."
+        "text": "No. Amazon makes the decision. We can assess your options, organize evidence and prepare a response, but we cannot promise reinstatement."
       }
     },
     {
@@ -79,7 +68,7 @@
       "name": "What is a Plan of Action?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A Plan of Action is the short appeal Amazon expects. It states the root cause of the violation, the corrective actions you have already taken, and the controls that should stop the same issue from happening again. It has to match the notice on your account. A generic letter that could be sent for any seller is not a plan."
+        "text": "A Plan of Action describes what caused a violation, what you have done to correct it and how you will prevent it happening again. Each action needs supporting evidence."
       }
     },
     {
@@ -87,7 +76,7 @@
       "name": "Can you help after Amazon rejected an appeal?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, when the rejection still leaves a real route. We read Amazon's reply and the appeal you already sent before we write anything new. If the message says there is no further path, or the facts do not support another filing, we will tell you that instead of sending the same letter again."
+        "text": "We review the original appeal, the reason for rejection and the options still available. If Amazon requests a specific record, that request takes priority over a rewritten narrative."
       }
     },
     {
@@ -95,7 +84,7 @@
       "name": "How long does Amazon take?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We do not know, and we do not publish a number of days. Amazon replies on its own schedule. We track the case and answer if they ask for more documents. A timeline on a sales page would be a guess, and we will not make one."
+        "text": "Amazon controls the review timeline. We track the case and help you respond when Amazon requests more information."
       }
     },
     {
@@ -103,7 +92,7 @@
       "name": "What does it cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We do not publish a case fee. Scope depends on whether the notice covers one ASIN or the whole account, and on what Amazon has already rejected. Ongoing management retainers are described on the pricing guide. This project is quoted after we read the notice. The audit call is free."
+        "text": "The scope depends on the products affected, the reason for the action and previous appeals. We review those factors before quoting a fee."
       }
     },
     {
@@ -111,7 +100,7 @@
       "name": "Do you handle ASIN suspensions and full account suspensions?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. They are different jobs. An ASIN or listing suspension needs the complaint and the documents for that product. A full account suspension needs the performance notification for the selling account. We do not use one template for both."
+        "text": "Yes. A product-level notice usually concerns the records for one ASIN. An account-wide review may also require evidence of changes to broader procedures."
       }
     }
   ]
@@ -145,6 +134,7 @@
 </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/amazon.css">
 </head>
 <body>
 
@@ -153,312 +143,103 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
-  <main>
-
-    <section class="st-hero">
-  <div class="st-layout">
+  <main class="am-service">
+  <section class="st-hero">
+    <div class="st-layout">
+      <div>
+        <a class="st-kicker" href="/amazon-marketing">Amazon reinstatement</a>
+        <h1>Understand the notice. <em>Plan your appeal.</em></h1>
+        <p>Our team reviews Amazon’s notice, identifies the policy issue and helps assemble a documented response. Amazon makes the final decision.</p>
+        <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a><a class="st-alt" href="#whats-included">Explore the service ↓</a></div>
+      </div>
+      <aside class="am-example" aria-label="Illustrative example">
+      <div class="am-caption"><i></i>Appeal review<span>Example</span></div>
+      <strong class="am-name">A shortage complaint</strong>
+      <ol class="am-data"><li><span>Root cause</span><b>Incorrect pack count</b></li><li><span>Corrective action</span><b>Inspect affected stock</b></li><li><span>Prevention</span><b>Add a packing check</b></li></ol>
+      <div class="am-note">Document completed actions before submitting.</div>
+    </aside>
+    </div>
+  </section>
+  <nav class="am-nav" aria-label="On this page">
+    <div class="am-wrap">
+      <span>On this page</span>
+      <a href="#whats-included">Services</a>
+      <a href="#process">Approach</a>
+      <a href="#faq">FAQs</a>
+      <a href="/marketplace-agency-pricing">Pricing →</a>
+    </div>
+  </nav>
+  <section class="am-wrap am-scope" id="whats-included">
+    <div class="am-copy" id="why-reinstatement">
+      <span class="st-kicker">Account appeals</span>
+      <h2>Build the response around the notice.</h2>
+      <p>A product complaint and an account deactivation can require different documentation. We start by reading what Amazon requested and reviewing any replies you already received.</p>
+      <a class="am-link" href="/case-studies">See client results →</a>
+    </div>
+    <ul class="am-work">
+          <li><h3>Notice review</h3><p>We identify the affected ASINs, the cited policy and the response options available in Account Health.</p></li>
+          <li><h3>Document review</h3><p>We match original invoices, shipment records and other requested documents to the products and dates in the notice.</p></li>
+          <li><h3>Appeal preparation</h3><p>If Amazon requests a Plan of Action, we explain the root cause, completed corrective steps and procedures that reduce the risk of recurrence.</p></li>
+          <li><h3>Follow-up</h3><p>We track the case, review Amazon’s replies and help answer requests for specific additional information.</p></li>
+    </ul>
+  </section>
+  <section class="am-wrap am-process" id="process">
+    <div class="am-copy">
+      <span class="st-kicker">How we decide</span>
+      <h2>Is another appeal the right move?</h2>
+      <p>A second submission helps only if it answers the outstanding question. We compare the rejection with the first appeal before suggesting what to send.</p>
+    </div>
+    <ol class="am-phases">
+          <li><h3>Read the case history</h3><p>We identify whether the issue affects a single listing, a group of products or the whole selling account.</p></li>
+          <li><h3>Close evidence gaps</h3><p>Your team verifies each fact and supplies authentic records. We flag any claim the records cannot support.</p></li>
+          <li><h3>Review the response together</h3><p>You confirm the final version and submission route. We track the outcome and recommend preventive checks.</p></li>
+    </ol>
+  </section>
+  <section class="am-wrap am-questions" id="faq">
+    <div class="am-copy">
+      <span class="st-kicker">Before you start</span>
+      <h2>Account appeals FAQs</h2>
+      <a class="am-link" href="/about#contact-form">Ask our team →</a>
+    </div>
     <div>
-      <span class="st-kicker">Amazon reinstatement</span>
-      <h1>Understand the notice. <em>Plan your appeal.</em></h1>
-      <p>Our team reviews Amazon’s notice, identifies the policy issue and helps assemble a documented response. Amazon makes the final decision.</p>
-      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="/about#contact-form">Contact our team</a></div>
+        <details><summary>Do you guarantee reinstatement?</summary><p>No. Amazon makes the decision. We can assess your options, organize evidence and prepare a response, but we cannot promise reinstatement.</p></details>
+        <details><summary>What is a Plan of Action?</summary><p>A Plan of Action describes what caused a violation, what you have done to correct it and how you will prevent it happening again. Each action needs supporting evidence.</p></details>
+        <details><summary>Can you help after Amazon rejected an appeal?</summary><p>We review the original appeal, the reason for rejection and the options still available. If Amazon requests a specific record, that request takes priority over a rewritten narrative.</p></details>
+        <details><summary>How long does Amazon take?</summary><p>Amazon controls the review timeline. We track the case and help you respond when Amazon requests more information.</p></details>
+        <details><summary>What does it cost?</summary><p>The scope depends on the products affected, the reason for the action and previous appeals. We review those factors before quoting a fee.</p></details>
+        <details><summary>Do you handle ASIN suspensions and full account suspensions?</summary><p>Yes. A product-level notice usually concerns the records for one ASIN. An account-wide review may also require evidence of changes to broader procedures.</p></details>
     </div>
-    <div class="st-panel st-steps"><span class="st-kicker">Our approach</span><strong>Where we start</strong><ol><li>Match the notice to the policy</li><li>Document corrective action</li><li>Organize supporting records</li></ol><a class="st-go" href="/case-studies">See client results →</a></div>
-  </div>
-</section>
-
-    <div class="stats-band">
-      <div class="container">
-        <div class="stats-inner">
-          <div class="stat-item">
-            <div class="stat-number">$150M+</div>
-            <div class="stat-label">Sales Managed</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">200+</div>
-            <div class="stat-label">Brands Supported</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">90%</div>
-            <div class="stat-label">Client Retention</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">45%</div>
-            <div class="stat-label">Avg. ACOS Drop in 90 Days</div>
-          </div>
-        </div>
+  </section>
+  <section class="am-wrap am-resources">
+    <h2>Related services and guides</h2>
+    <div>
+        <a href="/amazon-brand-protection-services">Brand protection <span aria-hidden="true">→</span></a>
+        <a href="/amazon-account-management-services">Account health management <span aria-hidden="true">→</span></a>
+        <a href="/blog/what-is-amazon-brand-registry">Brand Registry guide <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="am-close">
+    <div class="am-wrap">
+      <div>
+        <span class="st-kicker">Free 30-minute strategy call</span>
+        <h2>What did Amazon ask you to provide?</h2>
+        <p>Start with the notice type and date. Please keep customer details, invoices and credentials out of the booking form.</p>
+      </div>
+      <div class="am-next">
+        <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+        <a class="am-link" href="/about#contact-form" data-modal-trigger="audit">Request an account review →</a>
       </div>
     </div>
-
-    <section class="service-detail-section" id="why-reinstatement" aria-label="Why reinstatement help">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">Why Reinstatement Help</p>
-          <h2 class="section-title">A Rejected Appeal Usually Means<br>the Root Cause Was Not Proven.</h2>
-          <p class="section-sub wide">
-            Prevention and ongoing health sit on <a href="/amazon-brand-protection-services" style="color:var(--blue);">brand protection</a> and <a href="/amazon-account-management-services" style="color:var(--blue);">account management</a>. This page is the appeal work.
-          </p>
-        </div>
-        <div class="why-grid reveal">
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
-    <path d="M12 9v4"/>
-    <path d="M12 17h.01"/>
-  </svg></div>
-            <h3>Read the Notice First</h3>
-            <p>The suspension reason in Seller Central is the brief. A Plan of Action that ignores it gets rejected. We start with Amazon's words, not a template.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-    <polyline points="14 2 14 8 20 8"/>
-    <line x1="16" y1="13" x2="8" y2="13"/>
-    <line x1="16" y1="17" x2="8" y2="17"/>
-    <line x1="10" y1="9" x2="8" y2="9"/>
-  </svg></div>
-            <h3>Plan of Action That Matches Evidence</h3>
-            <p>Root cause, correction, and prevention. Each claim points to a document or system change you can show.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
-    <path d="M21 3v5h-5"/>
-    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
-    <path d="M8 16H3v5"/>
-  </svg></div>
-            <h3>Listing vs Account Suspension</h3>
-            <p>A single ASIN takedown is not the same as a full account suspension. The appeal path and urgency differ. We sort that on day one.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-  </svg></div>
-            <h3>Follow Amazon's Replies</h3>
-            <p>Additional information requests need a tight turnaround. We draft responses that answer the question asked, not a new essay.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="10"/>
-    <path d="m4.9 4.9 14.2 14.2"/>
-  </svg></div>
-            <h3>What We Will Not Promise</h3>
-            <p>No reinstatement guarantees. No fake invoices. No review manipulation as a fix. If we cannot help, we say so on the audit.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
-    <path d="m9 12 2 2 4-4"/>
-  </svg></div>
-            <h3>Prevention Afterward</h3>
-            <p>Once reinstated, health monitoring and process changes matter. That ongoing work sits with <a href="/amazon-account-management-services" style="color:var(--blue);">account management</a> and <a href="/amazon-brand-protection-services" style="color:var(--blue);">brand protection</a>.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="service-detail-section alt" id="whats-included" aria-label="What is included">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">What's Included</p>
-          <h2 class="section-title">Amazon Account Reinstatement Service.</h2>
-          <p class="section-sub">SellTru drafts Plans of Action for Seller Central suspensions and serious listing removals. Amazon Ads Partner Network member. 90% retention on managed brands. We do not sell guarantees.</p>
-        </div>
-        <div class="services-cards-grid">
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="11" cy="11" r="8"/>
-    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-  </svg></div>
-            <h3>Notice Diagnosis</h3>
-            <p>Parse the suspension or deactivation notice, related performance notifications, and which ASINs or policies are in scope.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-    <polyline points="14 2 14 8 20 8"/>
-    <line x1="16" y1="13" x2="8" y2="13"/>
-    <line x1="16" y1="17" x2="8" y2="17"/>
-    <line x1="10" y1="9" x2="8" y2="9"/>
-  </svg></div>
-            <h3>Plan of Action Drafting</h3>
-            <p>Root cause, corrective actions, and preventive controls written in Amazon's expected structure, with evidence attached.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
-    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-    <path d="M12 11h4"/>
-    <path d="M12 16h4"/>
-    <path d="M8 11h.01"/>
-    <path d="M8 16h.01"/>
-  </svg></div>
-            <h3>Evidence Pack</h3>
-            <p>Invoices, SOPs, screenshots, and supplier letters organized so a reviewer can verify each claim without hunting.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-  </svg></div>
-            <h3>Appeal Follow-Up</h3>
-            <p>Respond to Amazon's additional information requests and track case IDs until a decision lands.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
-    <path d="M12 9v4"/>
-    <path d="M12 17h.01"/>
-  </svg></div>
-            <h3>Listing Suspensions</h3>
-            <p>ASIN-level removals and policy warnings handled with the same evidence standard, scoped to the listing when the account is otherwise healthy.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-    <circle cx="9" cy="7" r="4"/>
-    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-  </svg></div>
-            <h3>Scoped Pricing</h3>
-            <p>Often a defined project fee, sometimes tied into a retainer after reinstatement. Quoted on the audit. See the <a href="/marketplace-agency-pricing" style="color:var(--blue);">pricing guide</a> for retainer models.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="process-section" aria-label="Process">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag light">Getting Started</p>
-          <h2 class="section-title light">Here's How a<br>Reinstatement Starts.</h2>
-          <p class="section-sub light">Diagnosis before drafting. Evidence before submit. Follow-up until Amazon answers.</p>
-        </div>
-        <div class="process-grid">
-          <div class="process-connector" aria-hidden="true"></div>
-          <div class="process-step reveal">
-            <div class="process-num">01</div>
-            <h3>Notice Diagnosis</h3>
-            <p>Pull every related notification and define the exact policy and ASINs in scope.</p>
-          </div>
-          <div class="process-step reveal">
-            <div class="process-num">02</div>
-            <h3>Plan and Evidence</h3>
-            <p>Write the Plan of Action and assemble proof for each corrective and preventive step.</p>
-          </div>
-          <div class="process-step reveal">
-            <div class="process-num">03</div>
-            <h3>Submit and Respond</h3>
-            <p>File the appeal, answer Amazon's questions, and decide next steps if rejected.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq-section" id="faq" aria-label="Amazon account reinstatement FAQ">
-      <div class="container">
-        <div class="faq-layout">
-          <div class="faq-intro reveal">
-            <p class="section-tag">Common Questions</p>
-            <h2 class="section-title">Reinstatement FAQ.</h2>
-            <p>Guarantees, timelines, and what we decline. Ongoing ops sit on <a href="/amazon-account-management-services" style="color:var(--blue);">account management</a>.</p>
-            <a class="btn btn-primary" href="/about#contact-form" data-modal-trigger="audit">Get a Free Audit</a>
-          </div>
-          <div class="faq-list reveal">
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Do you guarantee reinstatement?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>No. Anyone who guarantees it is selling hope. We build a complete Plan of Action and follow Amazon's process. Amazon decides.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>How long does an appeal take?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>It varies by queue and reason. Some decisions return in days. Others take weeks. We do not invent a timeline Amazon did not publish.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Account suspension vs listing suspension?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Account suspension blocks selling. Listing suspension hits one or more ASINs while the account may still operate. Different evidence and urgency.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Can you help after a rejected appeal?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Often yes, if there is new evidence or a clearer root cause. Repeating the same letter without changes usually fails again.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Will you take over the account afterward?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>If you want ongoing management, yes, under a separate retainer. Reinstatement alone does not require a long-term contract.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>What cases do you decline?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Fraud, review manipulation schemes, and fabricated documents. We will not file those. Better to hear that on the audit than after a ban.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-section" aria-label="Amazon reinstatement audit CTA">
-      <div class="container">
-        <h2>If the Account Is Suspended,<br>Start With a Clear Read of the Notice.</h2>
-        <p>Send the suspension notice on the audit form. We will say whether we can help before any fee. No pitch decks. No reinstatement guarantee.</p>
-        <div class="cta-buttons">
-          <a class="btn btn-primary btn-lg" href="/about#contact-form" data-modal-trigger="audit">Get Your Free Audit</a>
-          <a class="btn btn-outline-white btn-lg" href="tel:+19548692034">Call (954) 869-2034</a>
-        </div>
-        <p style="margin-top:18px; font-size:15px; color:rgba(255,255,255,0.55);">
-          Prefer a call on the calendar?
-          <a href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=amazon-account-suspension-reinstatement" target="_blank" rel="noopener" style="color:var(--white); font-weight:700; text-decoration:underline;">Book a free 30-minute strategy call</a>
-        </p>
-      </div>
-    </section>
-
-  </main>
+  </section>
+</main>
 
 <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

@@ -90,69 +90,7 @@
   }
   </script>
 
-  <!-- Sticky Blog CTA Bar -->
-  <style>
-    #blog-sticky-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 800;
-      background: #0D1B2A;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      transform: translateY(100%);
-      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
-      box-shadow: 0 -4px 24px rgba(0,0,0,0.35);
-    }
-    #blog-sticky-bar.bar-visible { transform: translateY(0); }
-    #blog-sticky-bar.bar-hidden { display: none; }
-    .bar-text {
-      color: rgba(255,255,255,0.85);
-      font-size: 14px;
-      font-family: 'Inter',-apple-system,sans-serif;
-      line-height: 1.4;
-    }
-    .bar-text strong { color: #fff; font-weight: 700; }
-    .bar-cta {
-      display: inline-block;
-      background: #FF6B35;
-      color: #fff;
-      font-family: 'Plus Jakarta Sans',-apple-system,sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 10px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.2s;
-      flex-shrink: 0;
-    }
-    .bar-cta:hover { background: #E55A28; }
-    .bar-dismiss {
-      background: none;
-      border: none;
-      color: rgba(255,255,255,0.45);
-      cursor: pointer;
-      font-size: 20px;
-      line-height: 1;
-      padding: 4px 6px;
-      border-radius: 4px;
-      flex-shrink: 0;
-      transition: color 0.2s;
-    }
-    .bar-dismiss:hover { color: rgba(255,255,255,0.85); }
-    @media (max-width: 600px) {
-      #blog-sticky-bar { flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
-      .bar-text { font-size: 13px; }
-    }
-    @keyframes bar-shake { 0%,100%{transform:translateX(0)} 15%,45%,75%{transform:translateX(-5px)} 30%,60%{transform:translateX(5px)} }
-    .bar-cta-shake { animation:bar-shake 0.55s ease-in-out; }
-  </style>
+
   <!-- OpenAI Ads Pixel -->
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -160,6 +98,8 @@
   </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/guides.css">
+  <script src="/js/guides.js" defer></script>
 </head>
 <body>
 
@@ -168,66 +108,43 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
-  <!-- Sticky Blog CTA Bar -->
-  <div id="blog-sticky-bar" aria-label="Free audit offer">
-    <p class="bar-text">Want a second look at your product page?</p>
-    <a class="bar-cta" href="/#audit">Free AI listing audit →</a>
-    <button class="bar-dismiss" id="bar-close" aria-label="Dismiss">&times;</button>
-  </div>
-  <script>
-    (function(){
-      var bar = document.getElementById('blog-sticky-bar');
-      if (!bar) return;
-      if (sessionStorage.getItem('bar-dismissed') === '1') { bar.classList.add('bar-hidden'); return; }
-      var shown = false;
-      function onScroll() {
-        if (!shown && window.scrollY > 300) {
-          shown = true;
-          bar.classList.add('bar-visible');
-          window.removeEventListener('scroll', onScroll);
-          setTimeout(function(){var btn=bar.querySelector('.bar-cta');if(btn){btn.classList.add('bar-cta-shake');btn.addEventListener('animationend',function(){btn.classList.remove('bar-cta-shake');},{once:true});setTimeout(function(){btn.classList.add('bar-cta-shake');btn.addEventListener('animationend',function(){btn.classList.remove('bar-cta-shake');},{once:true});},8000);}},2500);
-        }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      document.getElementById('bar-close').addEventListener('click', function() {
-        bar.classList.remove('bar-visible');
-        setTimeout(function(){ bar.classList.add('bar-hidden'); }, 350);
-        sessionStorage.setItem('bar-dismissed', '1');
-      });
-    })();
-  </script>
-
 
   <main>
-    <div class="blog-article">
+    <article class="blog-article">
       <div class="st-read" aria-hidden="true"></div>
-
-      <p class="blog-breadcrumb"><a href="/blog">← Blog</a> &nbsp;/&nbsp; Amazon PPC</p>
-
-      <p class="section-tag" style="margin-bottom:12px;">Amazon PPC</p>
-      <h1>Amazon TACoS Explained: The Metric That Actually Tells You If Ads Are Working</h1>
-      <div class="blog-meta">
-        <span>By Andrew Deramo</span>
-        <span class="blog-meta-dot"></span>
-        <span>April 2026</span>
-        <span class="blog-meta-dot"></span>
-        <span>11 min read</span>
+      <div class="guide-heading">
+        <nav class="guide-crumb" aria-label="Breadcrumb">
+          <a href="/blog">Field guides</a><span aria-hidden="true">/</span>Amazon PPC
+        </nav>
+        <h1>Amazon TACoS Explained: The Metric That Actually Tells You If Ads Are Working</h1>
+        <p class="guide-summary">Divide ad spend by total sales to see how much revenue goes back into advertising. Use the trend alongside margin and organic orders to decide what to change.</p>
+        <div class="guide-byline">
+          <img src="/img/andrew-avatar.webp" width="44" height="44" alt="">
+          <a href="/about#founder-story">Andrew Deramo</a>
+          <span>April 2026</span><span>11 min read</span>
+        </div>
       </div>
-      <details class="st-toc" hidden><summary>In this guide</summary><nav aria-label="In this guide"></nav></details>
 
-      <div class="blog-callout" id="tacos-direct-answer">
+      <div class="guide-layout">
+        <aside class="guide-rail" aria-label="Article navigation">
+          <details class="st-toc" hidden>
+            <summary>In this guide</summary>
+            <nav aria-label="In this guide"></nav>
+          </details>
+          <a class="guide-tool" href="/amazon-tacos-calculator">Calculate your TACoS <span aria-hidden="true">→</span></a>
+        </aside>
+        <div class="guide-copy">
+          <div class="blog-callout" id="tacos-direct-answer">
         <p><strong>TACoS formula:</strong> Total Ad Spend / Total Sales. <strong>TACoS meaning:</strong> Total Advertising Cost of Sale. It is your ad spend divided by all sales, including organic sales. ACoS uses ad-attributed sales only.</p>
       </div>
-
 
       <p>Most Amazon sellers obsess over ACoS. They watch it daily, set targets around it, and make major campaign decisions based on whether it's going up or down. And while ACoS matters, it only tells half the story. It tells you if your ads are efficient. It doesn't tell you if your ads are actually growing your business.</p>
 
       <p style="background:rgba(26,86,219,0.06);border-left:3px solid #1A56DB;border-radius:0 10px 10px 0;padding:14px 18px;"><strong>New:</strong> skip the math and use our free <a href="/amazon-tacos-calculator">Amazon TACoS calculator</a> to get your TACoS, ACoS, and organic share with a verdict for your stage.</p>
-
 
       <p>That's what TACoS is for. And most brands — and frankly, most agencies — aren't tracking it.</p>
 
@@ -309,11 +226,6 @@
 
       <p>If your TACoS isn't decreasing over time, nothing else really matters. And most brands are never optimizing for it.</p>
 
-
-      <div class="selltru-mid-cta" style="background:rgba(26,86,219,0.06);border-left:3px solid #1A56DB;border-radius:0 10px 10px 0;padding:18px 22px;margin:28px 0;">
-        <p style="margin:0;color:#0D1B2A;font-size:15px;line-height:1.65;"><strong>Want this applied to your account?</strong> <a href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&utm_source=selltru.com&utm_medium=cta&utm_content=amazon-tacos-advertising" target="_blank" rel="noopener" style="color:#1A56DB;font-weight:700;">Book a free 30-minute strategy call</a> or <a href="/about#contact-form" data-modal-trigger="audit" style="color:#1A56DB;font-weight:700;">get a free audit</a>.</p>
-      </div>
-
       <h2>What Happens When You Optimize for the Wrong Metric</h2>
 
       <p>We recently spoke with a brand doing about $2 million a year. Their ACoS had been creeping up and they were determined to bring it down. So they did what made sense on paper: they cut bids on non-branded keywords, paused campaigns in the 25–30% ACoS range, and pulled back their top-of-search multipliers.</p>
@@ -382,27 +294,30 @@
 
       <p>One of the most effective — and most overlooked — ways to structurally lower TACoS is Subscribe &amp; Save. When you acquire a customer through PPC and convert them into a subscriber, every future reorder happens with zero ad spend. Your total revenue grows. Your ad spend stays flat. TACoS drops. It's one of the clearest paths to improving this metric without cutting campaigns. See our full breakdown on how to build a real <a href="amazon-subscribe-and-save-strategy" style="color:var(--blue);">Amazon Subscribe &amp; Save strategy</a>.</p>
 
-      <p style="font-size:15px;color:#64748B;margin-bottom:28px;">Before hiring any agency to manage your marketplace ads: <a href="questions-to-ask-marketplace-agency" style="color:var(--blue);font-weight:600;">15 questions to ask a marketplace agency →</a></p>
-      <p style="font-size:15px;color:#64748B;margin-bottom:16px;">Have more questions about Amazon advertising metrics and benchmarks? <a href="/questions#amazon-advertising" style="color:var(--blue);font-weight:600;">See our full FAQ →</a></p>
       <p>A closing example of judging by the account instead of the campaign: retargeting. Sponsored Display remarketing almost never looks good through a single-campaign ACoS lens, but its effect shows up exactly where TACoS looks — total revenue. Here's <a href="amazon-sponsored-display-ads" style="color:var(--blue);">our full breakdown of Sponsored Display</a> and how to grade it.</p>
-
-      <div class="blog-cta-box">
-        <h3>Don't Know Your TACoS? Let's Find It.</h3>
-        <p>Open Seller Central and check your TACoS over the last 30–90 days. If it's not trending down — or you're not sure what to do about it — book a call. We'll walk through your account and show you exactly what's happening.</p>
-        <a data-modal-trigger="audit" class="btn btn-primary" href="/about#contact-form">Book a Free Strategy Call</a>
-        <a class="btn btn-primary" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&utm_source=selltru.com&utm_medium=cta&utm_content=amazon-tacos-advertising" target="_blank" rel="noopener" style="margin-top:12px;margin-left:8px;">Book a free 30-minute strategy call</a>
+          <nav class="guide-references" aria-label="More resources"><a href="questions-to-ask-marketplace-agency">Questions to ask an agency</a> <a href="/questions#amazon-advertising">More questions about Amazon advertising</a></nav>
+        </div>
       </div>
-
-      <div style="margin-top:40px;padding:18px 22px 18px 26px;background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #10B981;border-radius:0 12px 12px 0;" class="reveal">
-        <p style="margin:0;font-size:14px;color:#64748B;line-height:1.65;">Have experience with this? The SellTru blog accepts guest posts from Amazon sellers, agency pros, and ecommerce operators. <a href="../write-for-us" style="color:#1A56DB;font-weight:600;text-decoration:none;">See our submission guidelines &rarr;</a></p>
-      </div>
-
-    </div>
+      <aside class="guide-invite" aria-label="Talk to SellTru">
+        <strong>How much revenue goes back into ads?</strong>
+        <p>Bring your monthly sales and ad spend. Our team will help you work through which campaigns to protect and where to look for savings.</p>
+        <div><a class="st-action" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=amazon-tacos-advertising" target="_blank" rel="noopener">Book a free 30-minute call →</a>
+        <a href="/about#contact-form" data-modal-trigger="audit">Request an account review →</a></div>
+      </aside>
+      <nav class="guide-more" aria-label="Related field guides">
+        <strong>Keep reading</strong>
+        <div>
+          <a href="/blog/amazon-ppc-beyond-acos-tacos"><span>Amazon PPC</span><strong>Reading ACoS and TACoS together</strong><b aria-hidden="true">→</b></a>
+          <a href="/blog/amazon-ppc-account-audit-checklist"><span>Amazon PPC</span><strong>A step-by-step Amazon PPC audit</strong><b aria-hidden="true">→</b></a>
+        </div>
+      </nav>
+      <div class="guide-close"><a href="/blog">← All field guides</a><a href="/write-for-us">Write for SellTru</a></div>
+    </article>
   </main>
 
   <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

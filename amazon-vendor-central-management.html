@@ -23,17 +23,6 @@
   <meta property="og:image" content="https://selltru.com/img/og-image.png">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.revealed { opacity: 1; transform: none; }
-    .amazon-accent { color: var(--orange); }
-
-    .why-icon svg, .smc-icon svg { width: 22px; height: 22px; display: block; }
-    .why-icon.blue { color: var(--blue); }
-    .why-icon.orange { color: var(--orange); }
-    .why-icon.green { color: var(--blue); }
-    .smc-icon { color: var(--blue); display: flex; align-items: center; }
-  </style>
   <script src="/js/components.js" defer></script>
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -71,7 +60,7 @@
       "name": "What is the difference between Vendor Central and Seller Central?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Vendor Central is 1P. You sell wholesale to Amazon on purchase orders, and Amazon is the seller the customer buys from. Seller Central is 3P. Your brand sells to the customer, you set the price, and you fulfill through FBA or merchant fulfillment. The logins, the fees, and the control you keep are different. Which one is better depends on your terms and your catalog, not on a slogan."
+        "text": "In Vendor Central you sell wholesale to Amazon, which sells to the customer. In Seller Central you sell directly to customers and can fulfill orders yourself or through FBA."
       }
     },
     {
@@ -79,7 +68,7 @@
       "name": "What do you do with purchase orders and chargebacks?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We confirm the purchase orders you intend to ship, track the ship window, and reconcile what Amazon received. Chargebacks, including shortage claims, price claims, prep or labeling, and advance ship notice problems, get disputed with the documents that support them. We also fix the warehouse step that caused a repeat claim. We do not publish a recovery dollar amount or a recovery rate."
+        "text": "We track confirmations, shipping windows, receipts and deductions. We compare supporting documents with the reason code and file eligible disputes."
       }
     },
     {
@@ -87,7 +76,7 @@
       "name": "Can you run ads for a vendor account?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, when the vendor account has Amazon Ads access. Many brand teams still call that AMS. The weekly work is search terms, negatives, bids, and budgets, in the vendor login rather than Seller Central. We do not assume every vendor account has the same ad types turned on. We look first."
+        "text": "Yes, if you have access to Amazon Ads. We coordinate budgets and bids with retail availability, pricing and catalog accuracy."
       }
     },
     {
@@ -95,7 +84,7 @@
       "name": "Should we stay 1P, move to 3P, or run both?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We will not answer that from a blog post. On the audit we read margin after your vendor terms, whether Amazon is sending purchase orders, who holds the Buy Box, and whether Seller Central would give you price control you do not have now. A hybrid, some ASINs wholesale and some on Seller Central, needs a rule for which ASIN lives where so you are not competing with yourself."
+        "text": "We compare net margin, payment terms, purchase order reliability and operational costs by product before considering a change or hybrid approach."
       }
     },
     {
@@ -103,7 +92,7 @@
       "name": "What does Vendor Central management cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We do not publish a separate monthly figure on this page. Scope is set after we read the vendor account: purchase order volume, chargeback load, catalog size, and whether ads are included. Ongoing retainers are described on the pricing guide. Amazon's own terms, including co-op or freight if your agreement has them, are paid under that agreement, not to SellTru as a standard rate."
+        "text": "We scope management around purchase order volume, catalog complexity, chargeback workload and advertising needs. We discuss the fee after reviewing those factors."
       }
     }
   ]
@@ -137,6 +126,7 @@
 </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/amazon.css">
 </head>
 <body>
 
@@ -145,325 +135,102 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
-  <main>
-
-    <section class="st-hero">
-  <div class="st-layout">
+  <main class="am-service">
+  <section class="st-hero">
+    <div class="st-layout">
+      <div>
+        <a class="st-kicker" href="/amazon-marketing">Amazon Vendor Central</a>
+        <h1>See what you keep <em>on every order.</em></h1>
+        <p>We manage purchase orders, deductions and catalog issues alongside retail availability so your team can see what affects net receipts.</p>
+        <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a><a class="st-alt" href="#whats-included">Explore the service ↓</a></div>
+      </div>
+      <aside class="am-example" aria-label="Illustrative example">
+      <div class="am-caption"><i></i>Vendor Central<span>Example</span></div>
+      <strong class="am-name">From invoice to payment</strong>
+      <ol class="am-data"><li><span>Invoice</span><b>$12,000</b></li><li><span>Allowances</span><b>− $600</b></li><li><span>Shortage deduction</span><b>− $300</b></li><li><span>Net payment</span><b>$11,100</b></li></ol>
+      <div class="am-note">Check received units against the shipment record.</div>
+    </aside>
+    </div>
+  </section>
+  <nav class="am-nav" aria-label="On this page">
+    <div class="am-wrap">
+      <span>On this page</span>
+      <a href="#whats-included">Services</a>
+      <a href="#process">Approach</a>
+      <a href="#faq">FAQs</a>
+      <a href="/marketplace-agency-pricing">Pricing →</a>
+    </div>
+  </nav>
+  <section class="am-wrap am-scope" id="whats-included">
+    <div class="am-copy" id="why-vendor">
+      <span class="st-kicker">Vendor Central</span>
+      <h2>Follow the purchase order through to payment.</h2>
+      <p>An accepted order can still lose margin between shipping and settlement. We connect purchase orders, receiving records and deductions so your team can see where the difference came from.</p>
+      <a class="am-link" href="/case-studies">See client results →</a>
+    </div>
+    <ul class="am-work">
+          <li><h3>Purchase orders</h3><p>We track confirmations, quantities and ship windows alongside warehouse capacity and available stock.</p></li>
+          <li><h3>Chargebacks</h3><p>We categorize deductions, review dispute windows and match eligible claims with supporting records.</p></li>
+          <li><h3>Retail readiness</h3><p>We check catalog details, availability and content before directing advertising toward a retail offer.</p></li>
+          <li><h3>Channel planning</h3><p>We compare net receipts after vendor terms with Seller Central economics when you’re considering a change of model.</p></li>
+    </ul>
+  </section>
+  <section class="am-wrap am-process" id="process">
+    <div class="am-copy">
+      <span class="st-kicker">How we decide</span>
+      <h2>Is the same deduction recurring?</h2>
+      <p>Our team compares reason codes across purchase orders. If shortages cluster around a warehouse or shipment type, we review the handoff with operations.</p>
+    </div>
+    <ol class="am-phases">
+          <li><h3>Reconcile a recent payment</h3><p>We trace line items from accepted quantity to settlement and separate contractual allowances from exceptions.</p></li>
+          <li><h3>Prioritize disputes</h3><p>We check evidence, deadlines and value before submitting eligible cases.</p></li>
+          <li><h3>Prevent a repeat</h3><p>We agree on a change to packing, scheduling or documentation and track the next shipment.</p></li>
+    </ol>
+  </section>
+  <section class="am-wrap am-questions" id="faq">
+    <div class="am-copy">
+      <span class="st-kicker">Before you start</span>
+      <h2>Vendor Central FAQs</h2>
+      <a class="am-link" href="/about#contact-form">Ask our team →</a>
+    </div>
     <div>
-      <span class="st-kicker">Amazon Vendor Central</span>
-      <h1>See what you keep <em>on every order.</em></h1>
-      <p>We manage purchase orders, deductions and catalog issues alongside retail availability so your team can see what affects net receipts.</p>
-      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="/#audit">Free AI listing audit</a></div>
+        <details><summary>What is the difference between Vendor Central and Seller Central?</summary><p>In Vendor Central you sell wholesale to Amazon, which sells to the customer. In Seller Central you sell directly to customers and can fulfill orders yourself or through FBA.</p></details>
+        <details><summary>What do you do with purchase orders and chargebacks?</summary><p>We track confirmations, shipping windows, receipts and deductions. We compare supporting documents with the reason code and file eligible disputes.</p></details>
+        <details><summary>Can you run ads for a vendor account?</summary><p>Yes, if you have access to Amazon Ads. We coordinate budgets and bids with retail availability, pricing and catalog accuracy.</p></details>
+        <details><summary>Should we stay 1P, move to 3P, or run both?</summary><p>We compare net margin, payment terms, purchase order reliability and operational costs by product before considering a change or hybrid approach.</p></details>
+        <details><summary>What does Vendor Central management cost?</summary><p>We scope management around purchase order volume, catalog complexity, chargeback workload and advertising needs. We discuss the fee after reviewing those factors.</p></details>
     </div>
-    <div class="st-panel st-steps"><span class="st-kicker">Our approach</span><strong>Where we start</strong><ol><li>Check purchase order fill rates</li><li>Reconcile shortages and fees</li><li>Escalate documented disputes</li></ol><a class="st-go" href="/case-studies">See client results →</a></div>
-  </div>
-</section>
-
-    <div class="stats-band">
-      <div class="container">
-        <div class="stats-inner">
-          <div class="stat-item">
-            <div class="stat-number">$150M+</div>
-            <div class="stat-label">Sales Managed</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">200+</div>
-            <div class="stat-label">Brands Supported</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">90%</div>
-            <div class="stat-label">Client Retention</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">45%</div>
-            <div class="stat-label">Avg. ACOS Drop in 90 Days</div>
-          </div>
-        </div>
+  </section>
+  <section class="am-wrap am-resources">
+    <h2>Related services and guides</h2>
+    <div>
+        <a href="/amazon-account-management-services">Seller Central management <span aria-hidden="true">→</span></a>
+        <a href="/amazon-advertising-management">Advertising management <span aria-hidden="true">→</span></a>
+        <a href="/amazon-fba-management-services">FBA operations <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="am-close">
+    <div class="am-wrap">
+      <div>
+        <span class="st-kicker">Free 30-minute strategy call</span>
+        <h2>Which deduction keeps coming back?</h2>
+        <p>Bring a reason code and a description of the issue. We’ll map the records needed to investigate it.</p>
+      </div>
+      <div class="am-next">
+        <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+        <a class="am-link" href="/about#contact-form" data-modal-trigger="audit">Request an account review →</a>
       </div>
     </div>
-
-    <section class="service-detail-section" id="why-vendor" aria-label="Why Vendor Central management">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">Why Vendor Central</p>
-          <h2 class="section-title">1P Rewards Operators Who<br>Catch Chargebacks Early.</h2>
-          <p class="section-sub wide">
-            3P channel work sits on <a href="/amazon-account-management-services" style="color:var(--blue);">account management</a> and <a href="/amazon-marketing" style="color:var(--blue);">Amazon marketing</a>. This page is the Vendor Central operating layer.
-          </p>
-        </div>
-        <div class="why-grid reveal">
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
-    <path d="M9 22v-4h6v4"/>
-    <path d="M8 6h.01"/>
-    <path d="M16 6h.01"/>
-    <path d="M12 6h.01"/>
-    <path d="M12 10h.01"/>
-    <path d="M12 14h.01"/>
-    <path d="M16 10h.01"/>
-    <path d="M16 14h.01"/>
-    <path d="M8 10h.01"/>
-    <path d="M8 14h.01"/>
-  </svg></div>
-            <h3>1P Is a Different Operating System</h3>
-            <p>Purchase orders, cost prices, and chargebacks replace the Seller Central Buy Box fight. The playbook is not a pasted 3P checklist.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
-    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-    <path d="M12 11h4"/>
-    <path d="M12 16h4"/>
-    <path d="M8 11h.01"/>
-    <path d="M8 16h.01"/>
-  </svg></div>
-            <h3>PO and Chargeback Discipline</h3>
-            <p>Missed ship windows and content defects become chargebacks. We watch POs and dispute what the evidence supports.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 20h9"/>
-    <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506L3 20l.859-3.513a2 2 0 0 1 .506-.854z"/>
-  </svg></div>
-            <h3>Catalog Control</h3>
-            <p>Vendor catalog accuracy drives discoverability and fewer suppressions. Titles and images still matter when Amazon is the seller of record.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="m3 11 18-5v12L3 14v-3z"/>
-    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
-  </svg></div>
-            <h3>Ads for Vendors</h3>
-            <p>Amazon Marketing Services and vendor retail ads need the same TACOS discipline as 3P. We are an Amazon Ads Partner Network member.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-    <polyline points="2 17 12 22 22 17"/>
-    <polyline points="2 12 12 17 22 12"/>
-  </svg></div>
-            <h3>Hybrid 1P and 3P</h3>
-            <p>Many brands run both. We help you see where 1P helps distribution and where 3P keeps margin, without pretending one replaces the other.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="m11 17 2 2a1 1 0 1 0 3-3"/>
-    <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/>
-    <path d="m21 3 1 11h-2"/>
-    <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/>
-    <path d="M3 4h8"/>
-  </svg></div>
-            <h3>Straight Talk on Switching</h3>
-            <p>Moving fully to 1P or back to 3P is a business decision. We will say when Vendor Central is a bad fit for your catalog.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="service-detail-section alt" id="whats-included" aria-label="What is included">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">What's Included</p>
-          <h2 class="section-title">Amazon Vendor Central Management.</h2>
-          <p class="section-sub">SellTru supports 1P and hybrid brands. 90% retention. Flat retainers from $3K. Straight advice when Vendor Central is the wrong tool for an ASIN.</p>
-        </div>
-        <div class="services-cards-grid">
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
-    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-    <path d="M12 11h4"/>
-    <path d="M12 16h4"/>
-    <path d="M8 11h.01"/>
-    <path d="M8 16h.01"/>
-  </svg></div>
-            <h3>PO Management</h3>
-            <p>Accept, acknowledge, and track purchase orders. Flag short ships and window risk before they become chargebacks.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-    <polyline points="14 2 14 8 20 8"/>
-    <line x1="16" y1="13" x2="8" y2="13"/>
-    <line x1="16" y1="17" x2="8" y2="17"/>
-    <line x1="10" y1="9" x2="8" y2="9"/>
-  </svg></div>
-            <h3>Chargeback Review</h3>
-            <p>Dispute packs with shipment and content evidence. Not every chargeback is winnable. We prioritize the ones that are.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 20h9"/>
-    <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506L3 20l.859-3.513a2 2 0 0 1 .506-.854z"/>
-  </svg></div>
-            <h3>Catalog and Content</h3>
-            <p>Vendor catalog hygiene and A+ where available. Tied to the same brand standards as your 3P listings.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="m3 11 18-5v12L3 14v-3z"/>
-    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
-  </svg></div>
-            <h3>Vendor Ads</h3>
-            <p>AMS and retail ad programs with clear efficiency targets. Average ACOS drop of 45% in 90 days is measured across our managed book.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <line x1="12" y1="20" x2="12" y2="10"/>
-    <line x1="18" y1="20" x2="18" y2="4"/>
-    <line x1="6" y1="20" x2="6" y2="16"/>
-  </svg></div>
-            <h3>1P vs 3P Reviews</h3>
-            <p>Quarterly look at margin, availability, and whether hybrid still makes sense for each ASIN family.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-    <circle cx="9" cy="7" r="4"/>
-    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-  </svg></div>
-            <h3>Flat Retainer Pricing</h3>
-            <p>Scoped for Vendor Central brands doing $1M to $20M. Retainers from $3K. Models on the <a href="/marketplace-agency-pricing" style="color:var(--blue);">pricing guide</a>.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="process-section" aria-label="Process">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag light">Getting Started</p>
-          <h2 class="section-title light">Here's How Vendor<br>Central Work Starts.</h2>
-          <p class="section-sub light">POs and chargebacks first. Catalog and ads after the bleeding stops.</p>
-        </div>
-        <div class="process-grid">
-          <div class="process-connector" aria-hidden="true"></div>
-          <div class="process-step reveal">
-            <div class="process-num">01</div>
-            <h3>Vendor Audit</h3>
-            <p>Open POs, chargeback history, catalog gaps, and ad efficiency. A short written read.</p>
-          </div>
-          <div class="process-step reveal">
-            <div class="process-num">02</div>
-            <h3>Stabilize Ops</h3>
-            <p>PO acknowledgment cadence, dispute packs, and catalog fixes that stop repeat defects.</p>
-          </div>
-          <div class="process-step reveal">
-            <div class="process-num">03</div>
-            <h3>Grow What Works</h3>
-            <p>Vendor ads and assortment decisions tied to margin, not vanity revenue.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq-section" id="faq" aria-label="Amazon Vendor Central FAQ">
-      <div class="container">
-        <div class="faq-layout">
-          <div class="faq-intro reveal">
-            <p class="section-tag">Common Questions</p>
-            <h2 class="section-title">Vendor Central FAQ.</h2>
-            <p>1P vs 3P, chargebacks, and ads. Seller Central ops sit on <a href="/amazon-account-management-services" style="color:var(--blue);">account management</a>.</p>
-            <a class="btn btn-primary" href="/about#contact-form" data-modal-trigger="audit">Get a Free Audit</a>
-          </div>
-          <div class="faq-list reveal">
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Do you replace my vendor manager?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>No. We operate alongside Amazon's vendor managers. We prepare the numbers and the catalog work so those conversations are shorter and clearer.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Seller Central or Vendor Central?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Depends on the brand. Many of our clients are 3P-first. Vendor Central is right when 1P distribution and Amazon retail demand outweigh the margin tradeoff.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Can you reduce chargebacks?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>We reduce avoidable ones with PO discipline and content fixes, and we dispute the rest when evidence exists. We do not promise a zero chargeback month.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Do you run AMS?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Yes. Vendor advertising is part of the retainer when scoped. Spend is paid to Amazon and is separate from the retainer.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Hybrid accounts?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Common. We map which ASINs belong on 1P vs 3P and keep both catalogs from fighting each other.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Pricing?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Flat monthly retainers from $3K. Quoted after an audit of POs, chargebacks, and catalog health.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-section" aria-label="Amazon Vendor Central audit CTA">
-      <div class="container">
-        <h2>If Chargebacks or Stale POs<br>Are Running the P&amp;L, Start With the Audit.</h2>
-        <p>We look at POs, chargebacks, catalog, and vendor ads before we talk about a retainer. No pitch decks. No obligation.</p>
-        <div class="cta-buttons">
-          <a class="btn btn-primary btn-lg" href="/about#contact-form" data-modal-trigger="audit">Get Your Free Audit</a>
-          <a class="btn btn-outline-white btn-lg" href="tel:+19548692034">Call (954) 869-2034</a>
-        </div>
-        <p style="margin-top:18px; font-size:15px; color:rgba(255,255,255,0.55);">
-          Prefer a call on the calendar?
-          <a href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=amazon-vendor-central-management" target="_blank" rel="noopener" style="color:var(--white); font-weight:700; text-decoration:underline;">Book a free 30-minute strategy call</a>
-        </p>
-      </div>
-    </section>
-
-  </main>
+  </section>
+</main>
 
 <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

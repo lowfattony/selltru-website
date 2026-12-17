@@ -23,533 +23,124 @@
   <meta property="og:type" content="article">
   <link rel="canonical" href="https://selltru.com/marketplace-agency-pricing">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.revealed { opacity: 1; transform: none; }
 
-    /* Fixed nav is already out of flow. Drop the 72px placeholder so defining
-       selltru-header does not pull the page up. Settled layout is unchanged. */
-    selltru-header:not(:defined) {
-      height: 0;
-      min-height: 0;
-      background: transparent;
-    }
-    /* Real heading font wraps one line more than the fallback only in these
-       widths. min-height matches the settled line count, so desktop and the
-       final mobile heading box stay the same. */
-
-    /* Hero */
-
-    /* Article layout */
-    .pricing-article {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 0 24px 96px;
-    }
-
-    /* TL;DR box */
-    .tldr-box {
-      background: linear-gradient(135deg, rgba(26,86,219,0.07), rgba(26,86,219,0.03));
-      border: 1px solid rgba(26,86,219,0.18);
-      border-radius: 16px;
-      padding: 28px 32px;
-      margin: 48px 0 56px;
-    }
-    .tldr-box-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 12px;
-    }
-    .tldr-box h2 {
-      font-family: var(--font-head);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 14px;
-    }
-    .tldr-box ul {
-      padding-left: 0;
-      list-style: none;
-      margin: 0;
-    }
-    .tldr-box ul li {
-      font-size: 15px;
-      color: var(--text);
-      line-height: 1.65;
-      padding: 6px 0 6px 24px;
-      position: relative;
-      border-bottom: 1px solid rgba(26,86,219,0.08);
-    }
-    .tldr-box ul li:last-child { border-bottom: none; }
-    .tldr-box ul li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      color: var(--blue);
-      font-weight: 700;
-    }
-
-    /* Article body */
-    .pricing-article h2 {
-      font-family: var(--font-head);
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--navy);
-      margin: 52px 0 16px;
-      padding-top: 8px;
-    }
-    .pricing-article h3 {
-      font-family: var(--font-head);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--navy);
-      margin: 32px 0 10px;
-    }
-    .pricing-article p {
-      font-size: 16px;
-      color: var(--text);
-      line-height: 1.85;
-      margin-bottom: 20px;
-    }
-    .pricing-article ul, .pricing-article ol {
-      padding-left: 22px;
-      margin-bottom: 22px;
-    }
-    .pricing-article li {
-      font-size: 16px;
-      color: var(--text);
-      line-height: 1.75;
-      margin-bottom: 10px;
-    }
-    .pricing-article strong { color: var(--navy); }
-    .pricing-divider {
-      border: none;
-      border-top: 1px solid var(--gray-200);
-      margin: 48px 0;
-    }
-
-    /* Callout */
-    .pricing-callout {
-      background: rgba(26,86,219,0.06);
-      border-left: 3px solid var(--blue);
-      border-radius: 0 12px 12px 0;
-      padding: 20px 24px;
-      margin: 28px 0;
-    }
-    .pricing-callout p { margin-bottom: 0; color: var(--navy); font-size: 15px; font-weight: 500; }
-    .pricing-callout.warning {
-      background: rgba(255,107,53,0.06);
-      border-left-color: var(--orange);
-    }
-    .pricing-callout.warning p { color: #7a3010; }
-
-    /* Pricing tier cards */
-    .pricing-tiers {
-      display: grid;
-      gap: 20px;
-      margin: 32px 0 40px;
-    }
-    .tier-card {
-      border: 1.5px solid var(--gray-200);
-      border-radius: 16px;
-      padding: 28px 28px 24px;
-      background: var(--white);
-      position: relative;
-    }
-    .tier-card.featured {
-      border-color: var(--blue);
-      background: linear-gradient(135deg, rgba(26,86,219,0.04), rgba(26,86,219,0.01));
-    }
-    .tier-card-badge {
-      position: absolute;
-      top: -12px;
-      left: 24px;
-      background: var(--blue);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 100px;
-    }
-    .tier-card-label {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--text-light);
-      margin-bottom: 6px;
-    }
-    .tier-card-title {
-      font-family: var(--font-head);
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-    .tier-card-price {
-      font-family: var(--font-head);
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--blue);
-      margin-bottom: 10px;
-    }
-    .tier-card-price span {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-light);
-    }
-    .tier-card-desc {
-      font-size: 14px;
-      color: var(--text-light);
-      line-height: 1.6;
-      margin-bottom: 16px;
-    }
-    .tier-card-includes {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .tier-card-includes li {
-      font-size: 14px;
-      color: var(--text);
-      line-height: 1.6;
-      padding: 5px 0 5px 20px;
-      position: relative;
-      margin-bottom: 2px;
-    }
-    .tier-card-includes li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      color: #22c55e;
-      font-weight: 700;
-      font-size: 13px;
-    }
-
-    /* Comparison table */
-    .pricing-table-wrap {
-      overflow-x: auto;
-      margin: 24px 0 40px;
-      border-radius: 12px;
-      border: 1px solid var(--gray-200);
-    }
-    .pricing-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-    .pricing-table th {
-      background: var(--gray-50);
-      font-family: var(--font-head);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-light);
-      padding: 14px 18px;
-      text-align: left;
-      border-bottom: 1px solid var(--gray-200);
-    }
-    .pricing-table td {
-      padding: 14px 18px;
-      color: var(--text);
-      border-bottom: 1px solid var(--gray-100);
-      line-height: 1.5;
-    }
-    .pricing-table tr:last-child td { border-bottom: none; }
-    .pricing-table tr:hover td { background: var(--gray-50); }
-    .pricing-table .td-warn { color: #d97706; }
-
-    /* Red flags section */
-    .red-flags-list {
-      list-style: none;
-      padding: 0;
-      margin: 20px 0 32px;
-    }
-    .red-flag-item {
-      display: flex;
-      gap: 14px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--gray-100);
-    }
-    .red-flag-item:last-child { border-bottom: none; }
-    .red-flag-icon {
-      flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      background: rgba(220,38,38,0.1);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      margin-top: 1px;
-      color: #dc2626;
-    }
-    .red-flag-text { flex: 1; }
-    .red-flag-title {
-      font-family: var(--font-head);
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-    .red-flag-desc {
-      font-size: 14px;
-      color: var(--text-light);
-      line-height: 1.6;
-      margin: 0;
-    }
-
-    /* FAQ section */
-    .pfaq-section { margin: 52px 0 40px; }
-    .pfaq-item {
-      border-bottom: 1px solid var(--gray-200);
-      padding: 24px 0;
-    }
-    .pfaq-q {
-      font-family: var(--font-head);
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 12px;
-    }
-    .pfaq-a {
-      font-size: 15px;
-      color: var(--text);
-      line-height: 1.8;
-      margin: 0;
-    }
-
-    /* CTA box */
-    .pricing-cta-box {
-      background: linear-gradient(135deg, #0D1B2A, #1A3A5C);
-      border-radius: 20px;
-      padding: 48px 44px;
-      margin-top: 64px;
-      text-align: center;
-    }
-    .pricing-cta-box h3 {
-      color: #fff;
-      font-family: var(--font-head);
-      font-size: 28px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      line-height: 1.2;
-    }
-    .pricing-cta-box h3 span { color: var(--orange); }
-    .pricing-cta-box p {
-      color: rgba(255,255,255,0.65);
-      font-size: 16px;
-      margin-bottom: 32px;
-      line-height: 1.65;
-      max-width: 500px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .pricing-cta-box .cta-note {
-      margin-top: 16px;
-      margin-bottom: 0;
-      font-size: 13px;
-      color: rgba(255,255,255,0.35);
-    }
-
-    @media (max-width: 640px) {
-      .pricing-cta-box { padding: 36px 24px; }
-      .tldr-box { padding: 22px 20px; }
-    }
-
-    @media (max-width: 600px) {
-      .pricing-article { padding: 0 20px 64px; }
-    }
-
-    /* FAQ CTA: mobile stack is scoped to this card only. Desktop spacing stays 12px. */
-    .pricing-cta-box > a.btn + a.btn { margin-left: 12px; }
-    @media (max-width: 480px) {
-      .pricing-cta-box > a.btn {
-        display: flex;
-        width: 100%;
-        max-width: 100%;
-        margin-left: 0;
-        margin-right: 0;
-        box-sizing: border-box;
-        white-space: normal;
-        text-wrap: pretty;
-        text-align: center;
-        line-height: 1.25;
-      }
-      .pricing-cta-box > a.btn + a.btn {
-        margin-top: 12px;
-        margin-left: 0;
-      }
-      .pricing-cta-box > a.pricing-faq-cta-book {
-        background: transparent;
-        color: var(--white);
-        border-color: rgba(255, 255, 255, 0.3);
-        border-radius: var(--radius-sm);
-        box-shadow: none;
-      }
-      .pricing-cta-box > a.pricing-faq-cta-book:hover {
-        background: rgba(255, 255, 255, 0.08);
-        color: var(--white);
-        border-color: rgba(255, 255, 255, 0.65);
-        transform: none;
-        box-shadow: none;
-      }
-      .pricing-callout > p .btn {
-        display: flex !important;
-        width: 100%;
-        max-width: 100%;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        box-sizing: border-box;
-        white-space: normal;
-        text-wrap: pretty;
-        justify-content: center;
-        text-align: center;
-        line-height: 1.25;
-      }
-      .pricing-callout > p .btn + .btn {
-        margin-top: 12px !important;
-      }
-      .pricing-callout > p .pricing-inline-cta-book {
-        background: transparent;
-        color: var(--navy);
-        border-color: var(--gray-300);
-        border-radius: var(--radius-sm);
-        box-shadow: none;
-      }
-      .pricing-callout > p .pricing-inline-cta-book:hover {
-        background: var(--navy);
-        color: var(--white);
-        border-color: var(--navy);
-        transform: none;
-        box-shadow: none;
-      }
-    }
-  </style>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": [
-      "Article",
-      "FAQPage"
-    ],
-    "headline": "How Much Does a Marketplace Agency Cost? (Real Numbers, No Runaround)",
-    "description": "Real marketplace agency pricing: monthly retainers, percentage-of-spend models, what's included, and what red flags to watch for.",
-    "image": "https://selltru.com/img/og-image.png",
-    "datePublished": "2026-04-26",
-    "dateModified": "2026-04-26",
-    "author": {
-      "@type": "Organization",
-      "name": "SellTru",
-      "url": "https://selltru.com"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "SellTru",
-      "url": "https://selltru.com"
-    },
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "https://selltru.com/marketplace-agency-pricing"
-    },
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How much does a marketplace agency cost?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Marketplace agency costs typically range from $1,500 to $15,000+ per month depending on the pricing model and scope. The three main models are: (1) Monthly retainer ($1,500 to $8,000/month for full management), (2) Percentage of ad spend (10 to 20% of your monthly ad budget, minimum $1,500 to $2,500), and (3) Percentage of revenue (3 to 8% of total Amazon revenue). Most quality agencies serving brands doing $1M to $20M/year charge $2,500 to $6,000/month."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is hiring a marketplace agency worth the cost?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The ROI benchmark: your agency fee should not exceed 10 to 15% of the incremental revenue and cost savings they generate. If you're paying $3,000/month, the agency should be responsible for at least $20,000 to $30,000 in net new revenue monthly."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What should be included in a marketplace agency monthly fee?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A full-service marketplace agency monthly retainer should include: PPC campaign management (Sponsored Products, Brands, and Display), weekly bid adjustments and negative keyword pruning, listing optimization (titles, bullets, A+ Content), monthly performance reporting with specific recommendations, account health monitoring, and a dedicated account manager."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is a red flag in marketplace agency pricing?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Red flags in marketplace agency pricing: agencies that charge a percentage of total Amazon revenue (not just what they manage), long-term contracts (12+ months) with no performance clauses, no minimum fees combined with a percentage of ad spend (misaligned incentives to overspend), generic pricing pages with no transparency, agencies that own your Seller Central account or ad campaigns, and agencies that can't show client results from accounts similar to your revenue range."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the difference between a retainer and percentage-of-spend pricing for marketplace agencies?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A flat monthly retainer gives you predictable costs and aligns the agency's incentives with efficiency. They're not rewarded for spending more. Percentage-of-spend pricing (10 to 20% of ad budget) can work but creates incentive for the agency to increase your ad spend even when it's not beneficial. For brands with stable budgets, retainer pricing is usually better. For brands still scaling ad spend, percentage-of-spend with a cap can make sense."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do marketplace agencies charge setup fees?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, most do. A one-time setup fee of $500 to $2,500 is standard for campaign buildout, audit work, and onboarding. Be skeptical of agencies that waive setup fees: it either means they're cutting corners on initial setup or baking it into a higher monthly fee. Setup work takes real hours."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What's a fair contract length for a marketplace agency?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Three months is the minimum to evaluate meaningful results. Algorithms take 4 to 6 weeks to respond to bid changes, and listing optimization takes time to show in conversion data. Six months is reasonable. Twelve months is only fair if there's a performance clause that lets you exit if benchmarks aren't hit. Month-to-month after an initial period is ideal: it keeps the agency accountable."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Should I pay more for an Amazon Ads Partner Network member?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Amazon SPN (Service Provider Network) membership means Amazon has reviewed and approved the agency's practices. It's not a guarantee of quality, but it is a meaningful bar. SPN agencies also get access to direct Amazon support for account issues, which can be invaluable when there's a suppression or policy problem. It's worth a small premium."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I negotiate marketplace agency pricing?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sometimes. Agencies with available capacity will sometimes reduce the monthly fee in exchange for a longer-term commitment. You can also negotiate scope. If you don't need A+ Content or Walmart management, ask to remove those from the scope and price. What you shouldn't negotiate away: senior account management, reporting cadence, and campaign ownership. Those are worth paying for."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How quickly should I see ROI from a marketplace agency?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Month 1 is setup and baseline measurement. You should see initial ACOS improvements and structural fixes within 30 to 45 days. Meaningful revenue impact from listing optimization and keyword rank gains takes 60 to 90 days. If you're 90 days in and haven't seen any measurable improvement in ACOS, conversion, or organic rank, something is wrong. That's the benchmark, not 6 months."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What's the difference between a marketplace agency and an Amazon consultant?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A consultant typically audits and advises: they tell you what to do and you do it. An agency manages it for you. Consultants tend to cost less ($500 to $3,000 for a project) but require internal bandwidth to execute. Agencies cost more monthly but handle execution. For brands without a dedicated internal Amazon resource, an agency is usually the right move."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "Article",
+    "FAQPage"
+  ],
+  "headline": "How much does a marketplace agency cost?",
+  "description": "Real marketplace agency pricing: monthly retainers, percentage-of-spend models, what's included, and what red flags to watch for.",
+  "image": "https://selltru.com/img/og-image.png",
+  "datePublished": "2026-04-26",
+  "dateModified": "2026-04-26",
+  "author": {
+    "@type": "Organization",
+    "name": "SellTru",
+    "url": "https://selltru.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SellTru",
+    "url": "https://selltru.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://selltru.com/marketplace-agency-pricing"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does a marketplace agency cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Advertising-only support can start around $1,500 monthly, while full Amazon management often falls between $2,500 and $6,000. Large, multi-brand engagements can exceed $15,000. See our service directory for the work behind the fees."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "Is hiring a marketplace agency worth the cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with incremental contribution profit and add verified savings that aren’t already included. Subtract the agency fee. At 30% contribution margin, $10,000 in new sales covers a $3,000 monthly retainer before any extra setup costs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should be included in a marketplace agency monthly fee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Specify the catalog, ad formats, creative deliverables, meeting schedule and account support. Confirm whether Amazon DSP or work outside the agreed channels is extra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a red flag in marketplace agency pricing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Watch for unclear spending authority, guarantees without assumptions or a provider that controls your accounts. Ask for a sample report showing total sales and TACoS alongside campaign results."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a retainer and percentage-of-spend pricing for marketplace agencies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A retainer stays fixed for an agreed scope. A percentage fee grows with the amount spent, often subject to a minimum. Ask for a worked example for your slowest month and your peak month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do marketplace agencies charge setup fees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some agencies bill for onboarding, catalog cleanup or campaign rebuilds. Ask for the first invoice and a typical ongoing invoice before signing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's a fair contract length for a marketplace agency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose a review period long enough to gather reliable campaign and sales data. Agree on checkpoints, cancellation notice and handover terms in writing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I pay more for an Amazon Ads Partner Network member?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Membership can be useful context. Compare relevant account experience, who does the work and how they explain decisions before paying a premium."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I negotiate marketplace agency pricing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. If your team already handles creative or inventory, ask for a narrower scope. Keep ownership, reporting and responsibilities explicit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How quickly should I see ROI from a marketplace agency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Record a baseline at kickoff. Review early changes in conversion, ACoS and spend after the first month. Compare contribution profit against the fee over a longer period that accounts for seasonality."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the difference between a marketplace agency and an Amazon consultant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A consultant usually recommends changes your team implements. A managed service takes responsibility for execution within the agreed scope. Compare the cost of doing it in-house before deciding."
+      }
+    }
+  ]
+}
   </script>
   <script src="/js/components.js" defer></script>
   <!-- OpenAI Ads Pixel -->
@@ -569,347 +160,57 @@
   </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/resources.css">
+  <script src="/js/resources.js" defer></script>
 </head>
-<body>
+<body class="resources">
 
 
   <a class="st-skip" href="#st-content">Skip to content</a>
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing" aria-current="page">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
-<div id="st-content" tabindex="-1"></div>
-
-
-  <main>
-
-    <section class="st-hero">
+<main id="st-content" tabindex="-1" class="r-page r-marketplace-agency-pricing">
+<section class="st-hero">
   <div class="st-layout">
     <div>
       <span class="st-kicker">Marketplace agency pricing</span>
       <h1>What should you <em>pay an agency?</em></h1>
-      <p>Compare monthly fees by scope. Then see how much extra revenue you’d need to cover a retainer at your margin.</p>
-      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="#fees">Compare fees ↓</a></div>
+      <p>SellTru charges a flat monthly retainer starting at $3,000. Compare what agencies typically include, then use your margin to see what the fee would need to earn back.</p>
+      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a><a class="st-alt" href="#fees">Compare fees ↓</a></div>
     </div>
     <div class="st-panel" id="st-price" data-clarity-mask="true"><span class="st-kicker">Break-even calculator</span>
   <label>Monthly agency fee ($)<input id="st-fee" type="number" min="1" max="1000000" value="3000" required></label>
   <label>Contribution margin after ads (%)<input id="st-margin" type="number" step="any" min="0.01" max="100" value="30" required></label>
-  <output for="st-fee st-margin" aria-live="polite">$10,000</output><small>Extra monthly sales needed to cover the fee if your margin stays the same. This example is an estimate.</small></div>
+  <output for="st-fee st-margin" aria-live="polite">$10,000</output><small>Extra monthly sales needed to cover the fee if your margin stays the same. Enter your margin after product costs, marketplace fees, shipping and ads.</small></div>
   </div>
-</section>
-
-    <div class="container">
-      <article class="pricing-article">
-
-        <div class="tldr-box reveal">
-          <div class="tldr-box-label">TL;DR: The Short Version</div>
-          <h2>Marketplace agency pricing at a glance</h2>
-          <ul>
-            <li>Most full-service marketplace agencies charge <strong>$2,500–$6,000/month</strong> for brands doing $1M–$20M/year</li>
-            <li>The three pricing models: flat monthly retainer, % of ad spend (10–20%), or % of revenue (3–8%)</li>
-            <li>Flat retainers are usually better: they don't incentivize overspending your ad budget</li>
-            <li>A good agency should generate <strong>at least 5–10x their fee</strong> in incremental revenue</li>
-            <li>Watch out for long contracts, % of total revenue pricing, and agencies that own your campaigns</li>
-          </ul>
-        </div>
-
-        <p class="reveal">If you want the <a href="/services" style="color:var(--blue);">management scope</a> that sits behind these fees, read <a href="/amazon-ppc-management" style="color:var(--blue);">how SellTru runs Amazon PPC management</a>. The ranges below are the market. Our retainer is the flat monthly model, starting at $3,000.</p>
-
-        <h2 class="reveal">Marketplace agency pricing</h2>
-        <p class="reveal">Marketplace agency pricing on this page is the market range, then how SellTru prices a flat retainer. Hiring the same work in house is a different cost. The comparison is in <a href="/blog/marketplace-agency-vs-in-house">Marketplace agency vs in-house</a>.</p>
-
-        <h2 class="reveal">Amazon PPC management pricing</h2>
-        <p class="reveal">Amazon PPC management pricing is the narrower job: Sponsored Products, Sponsored Brands, and Sponsored Display, without listing and account-health work in the same fee. That is the entry tier further down, and it is also how a lot of PPC-only shops price, as a percent of ad spend. How SellTru runs the ads is on <a href="/amazon-ppc-management">Amazon PPC management</a>. The fee comparison with an in-house hire is in the same <a href="/blog/marketplace-agency-vs-in-house">agency vs in-house</a> post.</p>
-
-        <h2 class="reveal">The 3 Ways Marketplace Agencies Charge</h2>
-
-        <p class="reveal">There's no single standard for marketplace agency pricing. Most agencies use one of three models, and which one you end up with matters as much as the number itself, because pricing models shape incentives.</p>
-
-        <h3 class="reveal">Model 1: Flat Monthly Retainer</h3>
-        <p class="reveal">You pay a fixed monthly fee regardless of how much you spend on ads or how much revenue you generate. This is the cleanest model. The agency's incentive is to deliver results, not to inflate your ad spend or tie their fee to revenue growth they might not be responsible for.</p>
-        <p class="reveal"><strong>Typical range: $1,500–$8,000/month.</strong> Most quality full-service agencies for brands doing $1M–$20M/year land in the $2,500–$5,000/month range.</p>
-
-        <h3 class="reveal">Model 2: Percentage of Ad Spend</h3>
-        <p class="reveal">You pay a percentage of whatever you spend on Amazon advertising each month, typically 10–20%, with a minimum floor of $1,500–$2,500/month. This model is common among PPC-only agencies.</p>
-        <p class="reveal">The problem: it creates a subtle incentive to recommend higher ad budgets. If an agency earns 15% of spend and you're spending $20,000/month, they make $3,000. If they push your budget to $30,000, they make $4,500, regardless of whether that additional $10,000 was productive.</p>
-
-        <div class="pricing-callout warning reveal">
-          <p>Be skeptical of agencies on a pure % of ad spend model that are also managing your budgets without a spend cap in your agreement. Always retain approval over major budget increases.</p>
-        </div>
-
-        <h3 class="reveal">Model 3: Percentage of Revenue</h3>
-        <p class="reveal">Some agencies charge 3–8% of your total Amazon revenue. This sounds performance-based, but it has a major flaw: they're being paid on revenue you'd generate with or without them. If your brand has strong organic momentum or you've been selling on Amazon for years, you're essentially paying a fee on baseline performance they didn't create.</p>
-        <p class="reveal">A cleaner version of this model ties the percentage to <em>incremental</em> revenue above a baseline, but few agencies structure it that way.</p>
-
-        <hr class="pricing-divider">
-
-        <h2 class="reveal">What You Get at Each Price Range</h2>
-        <p class="reveal">Here's what the market actually delivers at different monthly fee levels:</p>
-
-        <div id="fees" class="pricing-tiers reveal">
-
-          <div class="tier-card">
-            <div class="tier-card-label">Entry Level</div>
-            <div class="tier-card-title">PPC Management Only</div>
-            <div class="tier-card-price">$1,500–$2,500 <span>/ month</span></div>
-            <div class="tier-card-desc">Usually a freelancer or small boutique. Covers ad campaigns only. You handle everything else.</div>
-            <ul class="tier-card-includes">
-              <li>Sponsored Products + Sponsored Brands management</li>
-              <li>Bid adjustments (weekly or bi-weekly)</li>
-              <li>Monthly reporting</li>
-              <li>1–2 campaigns built initially</li>
-            </ul>
-          </div>
-
-          <div class="tier-card featured">
-            <div class="tier-card-badge">Most Common for $1M–$20M Brands</div>
-            <div class="tier-card-label">Full Service</div>
-            <div class="tier-card-title">Full Amazon Channel Management</div>
-            <div class="tier-card-price">$2,500–$6,000 <span>/ month</span></div>
-            <div class="tier-card-desc">A dedicated team managing your full Amazon presence: ads, listings, brand health, and strategy.</div>
-            <ul class="tier-card-includes">
-              <li>Full PPC management (SP, SB, SD)</li>
-              <li>Listing optimization and A+ Content</li>
-              <li>Account health monitoring</li>
-              <li>Keyword research and rank tracking</li>
-              <li>Weekly or bi-weekly calls</li>
-              <li>Dedicated account manager</li>
-              <li>Monthly strategy report with action items</li>
-            </ul>
-          </div>
-
-          <div class="tier-card">
-            <div class="tier-card-label">Enterprise / High Volume</div>
-            <div class="tier-card-title">Multi-Brand or High-Revenue Management</div>
-            <div class="tier-card-price">$7,000–$15,000+ <span>/ month</span></div>
-            <div class="tier-card-desc">Brands doing $5M–$50M+/year, multiple ASINs, DSP advertising, international expansion, and Walmart overlap.</div>
-            <ul class="tier-card-includes">
-              <li>Everything in Full Service plus:</li>
-              <li><a href="blog/amazon-dsp-advertising-explained" style="color:var(--blue);">Amazon DSP</a> (programmatic ads)</li>
-              <li>International marketplace management</li>
-              <li>Walmart.com management</li>
-              <li>Brand content and creative production</li>
-              <li>Senior strategist as primary contact</li>
-            </ul>
-          </div>
-
-        </div>
-
-        <hr class="pricing-divider">
-
-        <h2 class="reveal">What Affects the Price</h2>
-
-        <p class="reveal">The range is wide for a reason. These factors push costs up or down:</p>
-
-        <div class="pricing-table-wrap reveal">
-          <table class="pricing-table">
-            <thead>
-              <tr>
-                <th>Factor</th>
-                <th>Pushes Price Up</th>
-                <th>Pushes Price Down</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Number of ASINs</strong></td>
-                <td>100+ active SKUs</td>
-                <td>5–20 focused SKUs</td>
-              </tr>
-              <tr>
-                <td><strong>Ad spend volume</strong></td>
-                <td>$50K+/month in ads</td>
-                <td>$5K–$15K/month in ads</td>
-              </tr>
-              <tr>
-                <td><strong>Account complexity</strong></td>
-                <td>Multi-country, Brand Registry disputes, suppressed listings</td>
-                <td>Clean account, single marketplace</td>
-              </tr>
-              <tr>
-                <td><strong>Services in scope</strong></td>
-                <td>Ads + listings + A+ + Walmart + DSP</td>
-                <td>PPC only or listings only</td>
-              </tr>
-              <tr>
-                <td><strong>Agency reputation</strong></td>
-                <td>Established partner programs, proven track record</td>
-                <td>New or unverified agency</td>
-              </tr>
-              <tr>
-                <td><strong>Contract length</strong></td>
-                <td>Month-to-month flexibility</td>
-                <td>6–12 month lock-in</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2 class="reveal">Is a Marketplace Agency Worth It?</h2>
-
-        <p class="reveal">Do the math. If you're paying $3,500/month, the agency needs to generate roughly $3,500/month in improvement through lower ACOS, better conversion, recovered suppressed listings, or keyword rank gains that drive organic sales.</p>
-
-        <p class="reveal">For most brands doing over $500K/year, that's not a high bar. A 5-point ACOS improvement on $20,000/month in ad spend is $1,000/month in savings. One recovered suppressed listing might be worth $3,000–$5,000/month in revenue. Improving your main listing's conversion rate from 12% to 16% on 10,000 monthly visitors (at $40 ASP) is an extra $16,000/month in revenue.</p>
-
-        <div class="pricing-callout reveal">
-          <p>The right benchmark: your agency fee should not exceed 10–15% of the incremental revenue and cost savings they're directly responsible for. If it does, something is wrong: either the pricing or the performance.</p>
-        </div>
-
-        <p class="reveal">The case for staying in-house: if you have a dedicated Amazon specialist on staff and your account is running well, you might not need an agency. Where agencies consistently outperform in-house teams is in bid strategy sophistication, keeping up with algorithm changes, and the depth of benchmarking data from managing dozens of accounts across categories. The full comparison is in <a href="/blog/marketplace-agency-vs-in-house">Marketplace agency vs in-house</a>.</p>
-
-        <hr class="pricing-divider">
-
-        <h2 class="reveal">Red Flags to Watch For</h2>
-
-        <p class="reveal">Plenty of marketplace agencies charge premium fees for junior work. These are the warning signs:</p>
-
-        <ul class="red-flags-list reveal">
-          <li class="red-flag-item">
-            <div class="red-flag-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></div>
-            <div class="red-flag-text">
-              <div class="red-flag-title">They own your Seller Central account or ad campaigns</div>
-              <p class="red-flag-desc">You should always own your own data. If an agency controls your account and you part ways, you lose your entire campaign history and keyword data. Non-negotiable.</p>
-            </div>
-          </li>
-          <li class="red-flag-item">
-            <div class="red-flag-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></div>
-            <div class="red-flag-text">
-              <div class="red-flag-title">12-month contracts with no performance exit clause</div>
-              <p class="red-flag-desc">A 3-month onboarding period is reasonable. But any agency confident in their results will let you leave if they're not hitting benchmarks. Beware of contracts that lock you in regardless of performance.</p>
-            </div>
-          </li>
-          <li class="red-flag-item">
-            <div class="red-flag-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></div>
-            <div class="red-flag-text">
-              <div class="red-flag-title">Percentage of total Amazon revenue (not incremental)</div>
-              <p class="red-flag-desc">If an agency charges 5% of total revenue on a brand doing $1M/year on Amazon, that's $50,000/year for work that might not have moved the needle on your existing baseline.</p>
-            </div>
-          </li>
-          <li class="red-flag-item">
-            <div class="red-flag-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></div>
-            <div class="red-flag-text">
-              <div class="red-flag-title">Can't show you real results from comparable accounts</div>
-              <p class="red-flag-desc">Any agency should be able to show you 2–3 anonymized case studies from brands similar to yours in revenue and category. If they can't, they haven't done it before, or the results weren't worth showing.</p>
-            </div>
-          </li>
-          <li class="red-flag-item">
-            <div class="red-flag-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></div>
-            <div class="red-flag-text">
-              <div class="red-flag-title">Your account is handed to a junior account manager on day 1</div>
-              <p class="red-flag-desc">Ask specifically: who runs my account day-to-day? Is it a senior strategist or an account coordinator? The person you meet in the sales call is rarely the person managing your campaigns.</p>
-            </div>
-          </li>
-          <li class="red-flag-item">
-            <div class="red-flag-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></div>
-            <div class="red-flag-text">
-              <div class="red-flag-title">No discussion of your margins or break-even ACOS</div>
-              <p class="red-flag-desc">A good agency will ask about your margins before talking about ad strategy. If they pitch "we'll get your ACOS to 20%" without knowing your margins, they don't know what they're doing. For a full breakdown of how to calculate your target ACoS and fix the root causes when it runs high, see our guide on <a href="blog/how-to-reduce-amazon-acos" style="color:var(--blue);">how to reduce Amazon ACoS</a>.</p>
-            </div>
-          </li>
-        </ul>
-
-        <hr class="pricing-divider">
-
-        <h2 class="reveal">How SellTru Prices</h2>
-
-        <p class="reveal">We work with brands doing <strong>$1M to $20M/year on Amazon and Walmart</strong>. Our model is a flat monthly retainer: no percentage of spend, no percentage of revenue. We think the incentive alignment is cleaner, and so do our clients.</p>
-
-        <p class="reveal">What we don't do: we don't publish a price list, because scope varies. A brand with 8 SKUs and a clean account is different from a brand with 200 SKUs, listing suppression issues, and a Walmart expansion in progress. What we commit to: you'll know our number before the end of your first conversation with us. No games.</p>
-
-        <p class="reveal">We're an Amazon Ads Partner Network member and a Walmart Marketplace Partner, and we've managed marketplace accounts since 2018. When something breaks, we know the escalation paths and we move fast.</p>
-
-        <div class="pricing-callout reveal">
-          <p>One thing we offer that most agencies don't: a free account audit before you engage. We'll pull up your account, tell you what's wrong, and give you a clear picture of what the work looks like, before you decide if we're the right fit. No obligation.</p>
-          <p style="margin-top:22px;text-align:center;">
-            <a href="/about#contact-form" data-modal-trigger="audit" class="btn btn-primary" style="display:inline-block;padding:14px 34px;background:var(--orange);color:#fff;font-weight:700;border-radius:10px;text-decoration:none;font-size:15px;" onclick="if(window.gtag)gtag('event','cta_click',{event_category:'engagement',event_label:'pricing_inline_audit'});">Get Your Free Account Audit &rarr;</a>
-          <a class="btn btn-primary pricing-inline-cta-book" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&utm_source=selltru.com&utm_medium=cta&utm_content=marketplace-agency-pricing" target="_blank" rel="noopener" style="margin-left:12px;">Book a free 30-minute strategy call</a>
-          </p>
-          <p style="margin-top:12px;text-align:center;font-size:13px;opacity:0.7;">You'll have our number before the end of the first call.</p>
-        </div>
-
-        <hr class="pricing-divider">
-
-        <h2 class="reveal">Frequently Asked Questions</h2>
-
-        <div class="pfaq-section">
-
-          <div class="pfaq-item reveal">
-            <div class="pfaq-q">How much does a marketplace agency cost?</div>
-            <p class="pfaq-a">Marketplace agency costs typically range from $1,500 to $15,000+ per month depending on the pricing model and scope. The three main models are: (1) Monthly retainer ($1,500 to $8,000/month for full management), (2) Percentage of ad spend (10 to 20% of your monthly ad budget, minimum $1,500 to $2,500), and (3) Percentage of revenue (3 to 8% of total Amazon revenue). Most quality agencies serving brands doing $1M to $20M/year charge $2,500 to $6,000/month.</p>
-          </div>
-
-          <div class="pfaq-item reveal">
-            <div class="pfaq-q">Is hiring a marketplace agency worth the cost?</div>
-            <p class="pfaq-a">The ROI benchmark: your agency fee should not exceed 10 to 15% of the incremental revenue and cost savings they generate. If you're paying $3,000/month, the agency should be responsible for at least $20,000 to $30,000 in net new revenue monthly.</p>
-          </div>
-
-          <div class="pfaq-item reveal">
-            <div class="pfaq-q">What should be included in a marketplace agency monthly fee?</div>
-            <p class="pfaq-a">A full-service marketplace agency monthly retainer should include: PPC campaign management (Sponsored Products, Brands, and Display), weekly bid adjustments and negative keyword pruning, listing optimization (titles, bullets, A+ Content), monthly performance reporting with specific recommendations, account health monitoring, and a dedicated account manager.</p>
-          </div>
-
-          <div class="pfaq-item reveal">
-            <div class="pfaq-q">What is a red flag in marketplace agency pricing?</div>
-            <p class="pfaq-a">Red flags in marketplace agency pricing: agencies that charge a percentage of total Amazon revenue (not just what they manage), long-term contracts (12+ months) with no performance clauses, no minimum fees combined with a percentage of ad spend (misaligned incentives to overspend), generic pricing pages with no transparency, agencies that own your Seller Central account or ad campaigns, and agencies that can't show client results from accounts similar to your revenue range.</p>
-          </div>
-
-          <div class="pfaq-item reveal">
-            <div class="pfaq-q">What is the difference between a retainer and percentage-of-spend pricing for marketplace agencies?</div>
-            <p class="pfaq-a">A flat monthly retainer gives you predictable costs and aligns the agency's incentives with efficiency. They're not rewarded for spending more. Percentage-of-spend pricing (10 to 20% of ad budget) can work but creates incentive for the agency to increase your ad spend even when it's not beneficial. For brands with stable budgets, retainer pricing is usually better. For brands still scaling ad spend, percentage-of-spend with a cap can make sense.</p>
-          </div>
-
-          <div class="pfaq-item reveal">
-            <div class="pfaq-q">Do marketplace agencies charge setup fees?</div>
-            <p class="pfaq-a">Yes, most do. A one-time setup fee of $500 to $2,500 is standard for campaign buildout, audit work, and onboarding. Be skeptical of agencies that waive setup fees: it either means they're cutting corners on initial setup or baking it into a higher monthly fee. Setup work takes real hours.</p>
-          </div>
-
-          <div class="pfaq-item reveal">
-            <div class="pfaq-q">What's a fair contract length for a marketplace agency?</div>
-            <p class="pfaq-a">Three months is the minimum to evaluate meaningful results. Algorithms take 4 to 6 weeks to respond to bid changes, and listing optimization takes time to show in conversion data. Six months is reasonable. Twelve months is only fair if there's a performance clause that lets you exit if benchmarks aren't hit. Month-to-month after an initial period is ideal: it keeps the agency accountable.</p>
-          </div>
-
-          <div class="pfaq-item reveal">
-            <div class="pfaq-q">Should I pay more for an Amazon Ads Partner Network member?</div>
-            <p class="pfaq-a">Amazon SPN (Service Provider Network) membership means Amazon has reviewed and approved the agency's practices. It's not a guarantee of quality, but it is a meaningful bar. SPN agencies also get access to direct Amazon support for account issues, which can be invaluable when there's a suppression or policy problem. It's worth a small premium.</p>
-          </div>
-
-          <div class="pfaq-item reveal">
-            <div class="pfaq-q">Can I negotiate marketplace agency pricing?</div>
-            <p class="pfaq-a">Sometimes. Agencies with available capacity will sometimes reduce the monthly fee in exchange for a longer-term commitment. You can also negotiate scope. If you don't need A+ Content or Walmart management, ask to remove those from the scope and price. What you shouldn't negotiate away: senior account management, reporting cadence, and campaign ownership. Those are worth paying for.</p>
-          </div>
-
-          <div class="pfaq-item reveal">
-            <div class="pfaq-q">How quickly should I see ROI from a marketplace agency?</div>
-            <p class="pfaq-a">Month 1 is setup and baseline measurement. You should see initial ACOS improvements and structural fixes within 30 to 45 days. Meaningful revenue impact from listing optimization and keyword rank gains takes 60 to 90 days. If you're 90 days in and haven't seen any measurable improvement in ACOS, conversion, or organic rank, something is wrong. That's the benchmark, not 6 months.</p>
-          </div>
-
-          <div class="pfaq-item reveal">
-            <div class="pfaq-q">What's the difference between a marketplace agency and an Amazon consultant?</div>
-            <p class="pfaq-a">A consultant typically audits and advises: they tell you what to do and you do it. An agency manages it for you. Consultants tend to cost less ($500 to $3,000 for a project) but require internal bandwidth to execute. Agencies cost more monthly but handle execution. For brands without a dedicated internal Amazon resource, an agency is usually the right move.</p>
-          </div>
-
-        </div>
-
-        <p class="reveal" style="font-size:16px;color:var(--text);line-height:1.8;margin-bottom:16px;">Want to go even deeper on what you should expect to pay, and why the % of ad spend model has a built-in conflict of interest? Read our full breakdown: <a href="blog/amazon-ppc-management-cost" style="color:var(--blue);">How Much Does Amazon PPC Management Cost?</a></p>
-        <p class="reveal" style="font-size:16px;color:var(--text);line-height:1.8;margin-bottom:32px;">And when you're evaluating an agency's results, make sure they're reporting on <a href="blog/amazon-tacos-advertising" style="color:var(--blue);">TACoS, not just ACoS</a>. It's the only metric that shows whether ads are actually growing the business or just running efficiently in place.</p>
-
-        <div class="pricing-cta-box reveal">
-          <h3>See What SellTru Would Cost<br><span>for Your Specific Account</span></h3>
-          <p>We'll audit your Amazon account, show you exactly what we'd work on, and give you a clear price, all before you make any decision. Takes about 30 minutes.</p>
-          <a data-modal-trigger="audit" href="/about#contact-form" class="btn btn-primary">Get the Free Audit</a>
-          <a class="btn btn-primary pricing-faq-cta-book" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&utm_source=selltru.com&utm_medium=cta&utm_content=marketplace-agency-pricing" target="_blank" rel="noopener">Book a free 30-minute strategy call</a>
-          <p class="cta-note">No commitment required. No high-pressure sales call. Just straight talk about your account.</p>
-        </div>
-
-      </article>
-    </div>
-
+</section><section class="r-width r-block" id="fees"><div class="r-heading"><span class="st-kicker">Monthly market ranges</span><h2>What does the fee cover?</h2><p>These are examples of agency pricing by scope. Ask for a written quote that separates management, media spend, creative production and one-time setup.</p></div><div class="r-three r-tiers"><article><span>Advertising only</span><h3>$1,500–$2,500</h3><p>For teams that already manage their listings and inventory.</p><ul><li>Campaign setup and targeting</li><li>Bid and budget changes</li><li>Search term reviews</li><li>Monthly reporting</li></ul><a class="st-go" href="/amazon-ppc-management">Amazon PPC management →</a></article><article><span>Full Amazon management</span><h3>$2,500–$6,000</h3><p>For brands that want a single team running the Amazon channel.</p><ul><li>PPC strategy and execution</li><li>Listings and A+ Content</li><li>Account health monitoring</li><li>Sales and inventory reviews</li></ul><a class="st-go" href="/amazon-account-management-services">Amazon account management →</a></article><article><span>Multiple channels</span><h3>$7,000–$15,000+</h3><p>For larger catalogs, multiple brands or expansion to new markets.</p><ul><li>Multi-brand planning</li><li>Amazon DSP and creative</li><li>Walmart channel management</li><li>Cross-market reporting</li></ul><a class="st-go" href="/full-service-marketplace-management">Full-service management →</a></article></div></section>
+ <section class="r-soft"><div class="r-width r-spread r-block"><div class="r-heading"><span class="st-kicker">Compare proposals</span><h2>Same brand, three different invoices.</h2><p>Consider a month with $100,000 in sales and $20,000 in ad spend. Each fee below uses an example rate. See what changes when spend rises but sales stay flat.</p></div>
+ <div><table class="r-table"><thead><tr><th>Fee model</th><th>$20K spend</th><th>$30K spend</th></tr></thead>
+ <tbody><tr><th>Flat retainer</th><td>$3,000</td><td>$3,000</td></tr><tr><th>15% of spend</th><td>$3,000</td><td>$4,500</td></tr><tr><th>4% of sales</th><td>$4,000</td><td>$4,000</td></tr></tbody></table>
+ <p>For percentage agreements, check minimum fees and spending caps. If the proposal uses revenue, ask how it treats returns and existing sales.</p>
+ <a class="st-go" href="/blog/amazon-ppc-management-cost">Compare PPC fees →</a></div></div></section>
+ <section class="r-width r-spread r-block"><div class="r-heading"><span class="st-kicker">Before you sign</span><h2>Agree on the work first.</h2><p>A catalog of eight items takes a different level of support than 200 items across two channels. These four questions will help you compare proposals on equal terms.</p></div>
+ <ol class="r-questions"><li>Which products, marketplaces and ad formats are included?</li><li>Who approves budget changes and owns the account data?</li><li>How will we measure extra profit after fees and ad spend?</li><li>What happens to campaigns and creative when the contract ends?</li></ol></section><section class="r-soft"><div class="r-width r-spread r-block"><div class="r-heading"><span class="st-kicker">Pricing questions</span><h2>Read the fine print.</h2><p>The best time to agree on reporting, ownership and exit terms is before the first invoice.</p></div><div><details class="r-qa "><summary>How much does a marketplace agency cost?</summary><p>Advertising-only support can start around $1,500 monthly, while full Amazon management often falls between $2,500 and $6,000. Large, multi-brand engagements can exceed $15,000. See our <a href="/services">service directory</a> for the work behind the fees.</p></details>
+<details class="r-qa "><summary>Is hiring a marketplace agency worth the cost?</summary><p>Start with incremental contribution profit and add verified savings that aren’t already included. Subtract the agency fee. At 30% contribution margin, $10,000 in new sales covers a $3,000 monthly retainer before any extra setup costs.</p></details>
+<details class="r-qa "><summary>What should be included in a marketplace agency monthly fee?</summary><p>Specify the catalog, ad formats, creative deliverables, meeting schedule and account support. Confirm whether <a href="/blog/amazon-dsp-advertising-explained">Amazon DSP</a> or work outside the agreed channels is extra.</p></details>
+<details class="r-qa "><summary>What is a red flag in marketplace agency pricing?</summary><p>Watch for unclear spending authority, guarantees without assumptions or a provider that controls your accounts. Ask for a sample report showing total sales and <a href="/blog/amazon-tacos-advertising">TACoS</a> alongside campaign results.</p></details>
+<details class="r-qa "><summary>What is the difference between a retainer and percentage-of-spend pricing for marketplace agencies?</summary><p>A retainer stays fixed for an agreed scope. A percentage fee grows with the amount spent, often subject to a minimum. Ask for a worked example for your slowest month and your peak month.</p></details>
+<details class="r-qa "><summary>Do marketplace agencies charge setup fees?</summary><p>Some agencies bill for onboarding, catalog cleanup or campaign rebuilds. Ask for the first invoice and a typical ongoing invoice before signing.</p></details>
+<details class="r-qa "><summary>What's a fair contract length for a marketplace agency?</summary><p>Choose a review period long enough to gather reliable campaign and sales data. Agree on checkpoints, cancellation notice and handover terms in writing.</p></details>
+<details class="r-qa "><summary>Should I pay more for an Amazon Ads Partner Network member?</summary><p>Membership can be useful context. Compare relevant account experience, who does the work and how they explain decisions before paying a premium.</p></details>
+<details class="r-qa "><summary>Can I negotiate marketplace agency pricing?</summary><p>Yes. If your team already handles creative or inventory, ask for a narrower scope. Keep ownership, reporting and responsibilities explicit.</p></details>
+<details class="r-qa "><summary>How quickly should I see ROI from a marketplace agency?</summary><p>Record a baseline at kickoff. Review early changes in conversion, <a href="/blog/how-to-reduce-amazon-acos">ACoS</a> and spend after the first month. Compare contribution profit against the fee over a longer period that accounts for seasonality.</p></details>
+<details class="r-qa "><summary>What's the difference between a marketplace agency and an Amazon consultant?</summary><p>A consultant usually recommends changes your team implements. A managed service takes responsibility for execution within the agreed scope. Compare the <a href="/blog/marketplace-agency-vs-in-house">cost of doing it in-house</a> before deciding.</p></details></div></div></section><section class="r-end"><div class="r-width"><div><span class="st-kicker">Talk to SellTru</span><h2>What would your account cost?</h2><p>Bring your product count, marketplaces and monthly ad spend. We can walk through a realistic scope and fee in 30 minutes.</p></div>
+ <div><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+ <a class="st-go" href="/about#contact-form" data-modal-trigger="audit">Request a free audit →</a></div></div></section>
   </main>
   <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>
@@ -933,7 +234,6 @@
   <div class="st-bottom"><span>© 2026 SellTru</span><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About us</a><a href="/">Home</a></div>
   <small>Amazon, Amazon Ads, and all related logos are trademarks of Amazon.com, Inc., or its affiliates.</small>
 </footer>
-
   <script src="/js/main.js" defer></script>
 </body>
 </html>

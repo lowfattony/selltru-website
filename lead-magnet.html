@@ -15,389 +15,51 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Amazon Account Audit Checklist: Free 50-Point | SellTru</title>
-  <meta name="description" content="Free 50-point Amazon account audit checklist. Find what is costing you rank, ad spend and revenue when sales go flat. Download it free.">
+  <meta name="description" content="Check 50 areas of your Amazon account, including listings, ad spend and inventory. Save your progress in this browser or print the checklist.">
   <meta property="og:url" content="https://selltru.com/lead-magnet">
   <meta property="og:title" content="Amazon Account Audit Checklist: Free 50-Point | SellTru">
-  <meta property="og:description" content="Free 50-point Amazon account audit checklist. Find what is costing you rank, ad spend and revenue when sales go flat. Download it free.">
+  <meta property="og:description" content="Check 50 areas of your Amazon account, including listings, ad spend and inventory. Save your progress in this browser or print the checklist.">
   <meta property="og:image" content="https://selltru.com/img/og-image.png">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://selltru.com/lead-magnet">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.revealed { opacity: 1; transform: none; }
 
-    .lm-hero {
-      background: linear-gradient(150deg, #0A1628 0%, #0D1B2A 50%, #112240 100%);
-      padding: 80px 0 72px;
-      position: relative;
-      overflow: hidden;
-    }
-    .lm-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 75% 30%, rgba(255,107,53,0.1) 0%, transparent 55%),
-                  radial-gradient(ellipse at 20% 80%, rgba(26,86,219,0.1) 0%, transparent 55%);
-      pointer-events: none;
-    }
-    .lm-hero-layout {
-      display: grid;
-      grid-template-columns: 1fr 400px;
-      gap: 64px;
-      align-items: center;
-    }
-    .lm-hero h1 {
-      font-family: var(--font-head);
-      font-size: clamp(28px, 4vw, 46px);
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.15;
-      margin-bottom: 18px;
-    }
-    .lm-hero h1 span { color: var(--orange); }
-    .lm-hero p {
-      font-size: 17px;
-      color: rgba(255,255,255,0.65);
-      line-height: 1.7;
-      margin-bottom: 28px;
-    }
-    .lm-bullets { list-style: none; padding: 0; margin: 0; }
-    .lm-bullets li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 15px;
-      color: rgba(255,255,255,0.75);
-      margin-bottom: 10px;
-    }
-    .lm-bullets li::before {
-      content: '✓';
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: rgba(16,185,129,0.2);
-      color: #34D399;
-      font-size: 11px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .lm-form-card {
-      background: var(--white);
-      border-radius: var(--radius-xl);
-      padding: 36px 32px;
-      box-shadow: 0 32px 64px rgba(0,0,0,0.4);
-    }
-    .lm-form-card h3 {
-      font-family: var(--font-head);
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-    .lm-form-card p {
-      font-size: 13px;
-      color: var(--text-light);
-      margin-bottom: 22px;
-      line-height: 1.5;
-    }
-
-    /* Checklist section */
-    .checklist-section { background: var(--white); padding: 80px 0 96px; }
-    .checklist-intro { max-width: 640px; margin: 0 auto 56px; text-align: center; }
-
-    .checklist-category { margin-bottom: 48px; }
-    .checklist-category-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 2px solid var(--gray-100);
-    }
-    .checklist-category-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-    .icon-blue { background: rgba(26,86,219,0.1); }
-    .icon-orange { background: rgba(255,107,53,0.1); }
-    .icon-green { background: rgba(16,185,129,0.1); }
-    .icon-purple { background: rgba(139,92,246,0.1); }
-    .icon-red { background: rgba(239,68,68,0.1); }
-    .checklist-category-title {
-      font-family: var(--font-head);
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-    .checklist-category-count {
-      margin-left: auto;
-      font-family: var(--font-head);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-light);
-      background: var(--gray-50);
-      border: 1px solid var(--gray-200);
-      border-radius: 100px;
-      padding: 3px 10px;
-    }
-
-    .checklist-items { display: flex; flex-direction: column; gap: 0; }
-    .checklist-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--gray-100);
-      cursor: pointer;
-    }
-    .checklist-item:last-child { border-bottom: none; }
-    .checklist-checkbox {
-      width: 22px;
-      height: 22px;
-      border: 2px solid var(--gray-200);
-      border-radius: 6px;
-      flex-shrink: 0;
-      margin-top: 1px;
-      transition: all 0.15s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--white);
-    }
-    .checklist-item.checked .checklist-checkbox {
-      background: #10B981;
-      border-color: #10B981;
-    }
-    .checklist-item.checked .checklist-checkbox::after {
-      content: '✓';
-      color: #fff;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .checklist-item-text { flex: 1; }
-    .checklist-item-label {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--navy);
-      line-height: 1.4;
-      margin-bottom: 3px;
-      transition: color 0.15s ease;
-    }
-    .checklist-item.checked .checklist-item-label {
-      color: var(--text-light);
-      text-decoration: line-through;
-      text-decoration-color: var(--gray-200);
-    }
-    .checklist-item-note {
-      font-size: 13px;
-      color: var(--text-light);
-      line-height: 1.5;
-    }
-    .checklist-severity {
-      font-family: var(--font-head);
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 3px 8px;
-      border-radius: 100px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .sev-high { background: rgba(239,68,68,0.1); color: #DC2626; }
-    .sev-med { background: rgba(245,158,11,0.1); color: #D97706; }
-    .sev-low { background: rgba(16,185,129,0.1); color: #059669; }
-
-    .progress-bar-wrap {
-      position: sticky;
-      top: 64px;
-      z-index: 90;
-      background: var(--white);
-      border-bottom: 1px solid var(--gray-100);
-      padding: 12px 0;
-    }
-    .progress-bar-inner {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .progress-track {
-      flex: 1;
-      height: 8px;
-      background: var(--gray-100);
-      border-radius: 100px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--blue), #10B981);
-      border-radius: 100px;
-      transition: width 0.3s ease;
-      width: 0%;
-    }
-    .progress-label {
-      font-family: var(--font-head);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
-      white-space: nowrap;
-    }
-    .progress-score {
-      font-family: var(--font-head);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-light);
-      white-space: nowrap;
-    }
-
-    .lm-bottom-cta {
-      background: var(--gray-50);
-      border-top: 1px solid var(--gray-200);
-      padding: 72px 0;
-    }
-    .lm-bottom-cta-inner {
-      max-width: 640px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .lm-bottom-cta-inner h2 {
-      font-family: var(--font-head);
-      font-size: clamp(24px, 3.5vw, 36px);
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 14px;
-    }
-    .lm-bottom-cta-inner p {
-      font-size: 16px;
-      color: var(--text-light);
-      line-height: 1.7;
-      margin-bottom: 32px;
-    }
-
-    @media (max-width: 1024px) {
-      .lm-hero-layout { grid-template-columns: 1fr; gap: 40px; }
-      .lm-form-card { max-width: 480px; }
-    }
-
-    /* ===== EMAIL CAPTURE POPUP ===== */
-    .audit-popup {
-      position: fixed;
-      bottom: 28px;
-      right: 28px;
-      width: 340px;
-      background: #fff;
-      border-radius: 16px;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.18), 0 4px 16px rgba(0,0,0,0.1);
-      padding: 28px;
-      z-index: 9999;
-      transform: translateY(120%);
-      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
-      border-top: 4px solid var(--orange);
-    }
-    .audit-popup.visible { transform: translateY(0); }
-    .audit-popup-close {
-      position: absolute;
-      top: 12px;
-      right: 14px;
-      background: none;
-      border: none;
-      font-size: 20px;
-      color: var(--text-light);
-      cursor: pointer;
-      line-height: 1;
-      padding: 4px;
-    }
-    .audit-popup-close:hover { color: var(--navy); }
-    .audit-popup-emoji { font-size: 28px; margin-bottom: 10px; display: block; }
-    .audit-popup h4 {
-      font-family: var(--font-head);
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 6px;
-      line-height: 1.3;
-    }
-    .audit-popup p {
-      font-size: 13px;
-      color: var(--text-light);
-      line-height: 1.55;
-      margin-bottom: 16px;
-    }
-    .audit-popup .form-group { margin-bottom: 10px; }
-    .audit-popup .form-input {
-      width: 100%;
-      font-size: 14px;
-      padding: 9px 12px;
-      border: 1.5px solid var(--gray-200);
-      border-radius: 8px;
-      outline: none;
-      box-sizing: border-box;
-      font-family: var(--font-body);
-      color: var(--navy); background: #fff; -webkit-appearance: none; -webkit-text-fill-color: var(--navy);
-      transition: border-color 0.15s;
-    }
-    .audit-popup .form-input:focus { border-color: var(--orange);
-    }
-    .form-input::placeholder { color: #9CA3AF; opacity: 1; }
-    .form-input:focus { }
-    .audit-popup .popup-btn {
-      width: 100%;
-      background: var(--orange);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 11px;
-      font-family: var(--font-head);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s;
-      margin-top: 4px;
-    }
-    .audit-popup .popup-btn:hover { background: #e0521f; }
-    .audit-popup-success { text-align: center; padding: 8px 0; }
-    .audit-popup-success .success-icon { font-size: 36px; display: block; margin-bottom: 10px; }
-    .audit-popup-success h4 {
-      font-family: var(--font-head);
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-    .audit-popup-success p { font-size: 13px; color: var(--text-light); line-height: 1.5; margin: 0; }
-    @media (max-width: 480px) {
-      .audit-popup { width: calc(100vw - 32px); right: 16px; bottom: 16px; }
-    }
-      @media(max-width:600px){ .checklist-section { padding: 48px 0 56px; } }
-  </style>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "Amazon Account Audit Checklist",
-    "description": "Free 50-point Amazon account audit checklist. Find what is costing you rank, ad spend and revenue when sales go flat. Download it free.",
-    "totalTime": "PT60M",
-    "supply": [{ "@type": "HowToSupply", "name": "Amazon Seller Central access" }],
-    "step": [
-      { "@type": "HowToStep", "name": "Check account health dashboard" },
-      { "@type": "HowToStep", "name": "Review listing optimization" },
-      { "@type": "HowToStep", "name": "Audit advertising campaigns" },
-      { "@type": "HowToStep", "name": "Assess inventory and FBA health" },
-      { "@type": "HowToStep", "name": "Review brand and competitive positioning" }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Amazon Account Audit Checklist",
+  "description": "Check 50 areas of your Amazon account, including listings, ad spend and inventory. Save your progress in this browser or print the checklist.",
+  "totalTime": "PT60M",
+  "supply": [
+    {
+      "@type": "HowToSupply",
+      "name": "Amazon Seller Central access"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Check account health dashboard"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Review listing optimization"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Audit advertising campaigns"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Assess inventory and FBA health"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Review brand and competitive positioning"
+    }
+  ]
+}
   </script>
   <script src="/js/components.js" defer></script>
   <!-- OpenAI Ads Pixel -->
@@ -407,563 +69,101 @@
   </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/resources.css">
+  <script src="/js/resources.js" defer></script>
 </head>
-<body>
+<body class="resources">
 
 
   <a class="st-skip" href="#st-content">Skip to content</a>
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
-<div id="st-content" tabindex="-1"></div>
-
-
-  <main>
-
-    <!-- ===== HERO ===== -->
-    <section class="lm-hero" aria-label="Free Amazon audit checklist">
-      <div class="container">
-        <div class="lm-hero-layout">
-          <div>
-            <p class="section-tag light" style="margin-bottom:14px;">Free Resource</p>
-            <h1>Your 50-point <span>Amazon audit checklist.</span></h1>
-            <p>This is the exact checklist SellTru uses when we audit Amazon accounts for brands doing $1M to $20M. Work through it yourself in under an hour. Every item you find is money left on the table.</p>
-            <ul class="lm-bullets">
-              <li>Account health and listing suppression checks</li>
-              <li>Listing optimization scoring across title, bullets, and backend</li>
-              <li>PPC campaign structure and efficiency audit</li>
-              <li>FBA inventory health and stranded listing review</li>
-              <li>Brand protection and competitive positioning assessment</li>
-            </ul>
-          </div>
-          <div class="lm-form-card">
-            <h3>Want Us to Run the Audit For You?</h3>
-            <p>Use the checklist yourself — or let SellTru do it. A free professional audit takes about 48 hours and covers everything below, plus competitive analysis.</p>
-            <form class="lm-audit-form" action="#" method="POST">
+<main id="st-content" tabindex="-1" class="r-page r-lead-magnet">
+<section class="st-hero"><div class="st-layout"><div><span class="st-kicker">Free account checklist</span>
+ <h1>Your 50-point <em>Amazon audit.</em></h1>
+ <p>Work through account health, product pages, advertising, inventory and reviews. Tick off checks as you go. You can start without entering an email.</p>
+ <div class="st-actions"><a class="st-action" href="#checklist">Start the checklist ↓</a><button class="st-alt r-print" type="button">Print or save PDF</button></div></div>
+ <div class="st-panel" id="review"><strong>Prefer a team review?</strong><p>Tell us which brand to look at. Our team will follow up to discuss your account.</p><form class="lm-audit-form" action="https://formspree.io/f/xlgakqbq" method="POST">
               <div class="form-group">
                 <label class="form-label" for="lm-name">Your Name *</label>
-                <input class="form-input" type="text" id="lm-name" name="name" placeholder="Jane Smith" required>
+                <input class="form-input" type="text" id="lm-name" autocomplete="name" name="name" placeholder="Jane Smith" required>
               </div>
               <div class="form-group">
                 <label class="form-label" for="lm-email">Business Email *</label>
-                <input class="form-input" type="email" id="lm-email" name="email" placeholder="jane@yourbrand.com" required>
+                <input class="form-input" type="email" id="lm-email" autocomplete="email" name="email" placeholder="jane@yourbrand.com" required>
               </div>
               <div class="form-group">
                 <label class="form-label" for="lm-company">Amazon Store or Brand Name *</label>
-                <input class="form-input" type="text" id="lm-company" name="company" placeholder="Your Brand" required>
+                <input class="form-input" type="text" id="lm-company" autocomplete="organization" name="company" placeholder="Your Brand" required>
               </div>
-              <button type="submit" class="form-btn">Get a Free Professional Audit →</button>
-              <p style="font-size:11px;color:var(--text-light);text-align:center;margin-top:10px;">No spam. A marketplace specialist responds within 1 business day.</p>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== PROGRESS BAR ===== -->
-    <div class="progress-bar-wrap" role="status" aria-live="polite" aria-label="Checklist progress">
-      <div class="container">
-        <div class="progress-bar-inner">
-          <span class="progress-label">Audit Progress</span>
-          <div class="progress-track">
-            <div class="progress-fill" id="progress-fill"></div>
-          </div>
-          <span class="progress-score" id="progress-score">0 / 50 checked</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===== CHECKLIST ===== -->
-    <section class="checklist-section" aria-label="Amazon audit checklist">
-      <div class="container">
-
-        <div class="checklist-intro reveal">
-          <p class="section-tag">50-Point Checklist</p>
-          <h2 class="section-title">Your Amazon Account Audit</h2>
-          <p class="section-sub">Click each item to mark it complete. High priority items are flagged in red — fix those first.</p>
-        </div>
-
-        <!-- Category 1: Account Health -->
-        <div class="checklist-category reveal">
-          <div class="checklist-category-header">
-            <div class="checklist-category-icon icon-red">🏥</div>
-            <span class="checklist-category-title">Account Health &amp; Compliance</span>
-            <span class="checklist-category-count">10 items</span>
-          </div>
-          <div class="checklist-items">
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Account Health Dashboard shows green across all metrics</div>
-                <div class="checklist-item-note">Go to Performance → Account Health. Order Defect Rate &lt;1%, Pre-Fulfillment Cancel Rate &lt;2.5%, Late Shipment Rate &lt;4%.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">No open policy violations or performance notifications</div>
-                <div class="checklist-item-note">Check your notification center and Performance Notifications. Unresolved violations suppress listings silently.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">No intellectual property complaints on any ASINs</div>
-                <div class="checklist-item-note">Check Account Health → Intellectual Property Violations. Even a single unresolved claim can trigger account review.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Brand Registry is enrolled and active</div>
-                <div class="checklist-item-note">Brand Registry unlocks A+ Content, Brand Store, Transparency, and the ability to remove unauthorized sellers.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">No listings in "Stranded Inventory" status</div>
-                <div class="checklist-item-note">Inventory → Manage Inventory → Stranded Inventory. These products are in FBA warehouses but are unsellable.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">No active listing suppression on top ASINs</div>
-                <div class="checklist-item-note">Manage Inventory → filter by Inactive. Suppressed listings have zero visibility to shoppers.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Two-factor authentication enabled on all account users</div>
-                <div class="checklist-item-note">Account compromise is more common than most brands expect. 2FA is the minimum baseline security.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">All authorized third-party tools have minimum necessary permissions</div>
-                <div class="checklist-item-note">Audit what apps are connected via API. Remove any you no longer use. Overpermissioned connections are a risk.</div>
-              </div>
-              <span class="checklist-severity sev-low">Low</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Payment information and tax settings are current</div>
-                <div class="checklist-item-note">Outdated payment methods or tax information can pause disbursements without warning.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">No unauthorized sellers on primary ASINs</div>
-                <div class="checklist-item-note">Check your listing as a customer. Look for "Other Sellers on Amazon" with offers you don't recognize.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Category 2: Listing Optimization -->
-        <div class="checklist-category reveal">
-          <div class="checklist-category-header">
-            <div class="checklist-category-icon icon-blue">📝</div>
-            <span class="checklist-category-title">Listing Optimization</span>
-            <span class="checklist-category-count">12 items</span>
-          </div>
-          <div class="checklist-items">
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Primary keyword appears in the first 80 characters of every top ASIN title</div>
-                <div class="checklist-item-note">Amazon truncates titles in search results. Keywords at the front of the title carry more algorithmic weight.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">All 5 bullet points are used on every active listing</div>
-                <div class="checklist-item-note">Unused bullet points are wasted keyword real estate and missed conversion opportunities.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Backend search terms field filled to capacity (250 bytes)</div>
-                <div class="checklist-item-note">Most sellers leave this half-empty. No commas needed — space-separate your terms and fill the field.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Subject Matter, Intended Use, Target Audience, and Other Attributes fields populated</div>
-                <div class="checklist-item-note">These secondary keyword fields are often empty. Amazon indexes them — fill them with relevant search terms.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">A+ Content is published on all Brand Registered ASINs</div>
-                <div class="checklist-item-note">Amazon reports up to 10% conversion lift with A+ Content. If you have Brand Registry and no A+, you're leaving money on the table.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Main image: white background, product fills 85%+ of frame, no text or props</div>
-                <div class="checklist-item-note">The main image is what shoppers see in search results. It determines click-through rate more than anything else on the listing.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Minimum 6 images per ASIN, including at least one lifestyle image</div>
-                <div class="checklist-item-note">Lifestyle images improve purchase confidence. Brands with 6+ images consistently outperform those with 2-3.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Conversion rate is above 10% for top ASINs</div>
-                <div class="checklist-item-note">Check Business Reports → Detail Page Sales. Below 8% warrants a listing review before scaling ad spend.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">All product variations properly parent-child linked</div>
-                <div class="checklist-item-note">Broken variation structures split reviews and sales velocity across separate ASINs, weakening each one's rank.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Top-ranked keywords appear in title, bullets, and backend (without duplication)</div>
-                <div class="checklist-item-note">Keywords in multiple fields reinforce relevance signals. But don't repeat the same term in all three — that wastes space.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">No keyword stuffing in titles (reads naturally to a human)</div>
-                <div class="checklist-item-note">Amazon's algorithm penalizes readability issues. "Best Protein Powder Chocolate Vanilla Whey Isolate Muscle Gain Recovery" is not a title.</div>
-              </div>
-              <span class="checklist-severity sev-low">Low</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Product descriptions or A+ modules address the top customer objections</div>
-                <div class="checklist-item-note">Read your 3-star reviews. What's the most common complaint? Address it proactively in the listing copy.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Category 3: Advertising -->
-        <div class="checklist-category reveal">
-          <div class="checklist-category-header">
-            <div class="checklist-category-icon icon-orange">🎯</div>
-            <span class="checklist-category-title">Advertising &amp; PPC</span>
-            <span class="checklist-category-count">11 items</span>
-          </div>
-          <div class="checklist-items">
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">ACOS is at or below target (calculate: Gross Margin % − Desired Net Profit %)</div>
-                <div class="checklist-item-note">Don't chase an arbitrary "under 20%" ACOS. Calculate your actual target ACOS based on your margins first.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Search Term Reports reviewed weekly and irrelevant terms added as negatives</div>
-                <div class="checklist-item-note">This single action has more impact on ACOS than any other weekly task. Most brands do it monthly at best.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Campaigns are separated by match type (exact, phrase, broad, auto)</div>
-                <div class="checklist-item-note">Mixing match types in one campaign makes it impossible to bid correctly on each. Separate them.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Top-converting keywords are isolated in their own exact match campaigns</div>
-                <div class="checklist-item-note">High-value keywords deserve dedicated budget and fine-tuned bids. Burying them in broad campaigns wastes money.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">No campaigns are hitting daily budget cap before end of day</div>
-                <div class="checklist-item-note">Check Advertising → Campaign Manager for "Budget" status indicators. Capped campaigns lose afternoon and evening traffic.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Brand keywords have dedicated Sponsored Brand campaigns</div>
-                <div class="checklist-item-note">If competitors are bidding on your brand name, you must defend those placements or lose Brand-aware buyers to them.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Placement multipliers are set based on actual placement performance data</div>
-                <div class="checklist-item-note">Top of Search and Product Pages often convert very differently. Check placement data and adjust multipliers accordingly.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Auto campaigns have negative keywords blocking branded and irrelevant terms</div>
-                <div class="checklist-item-note">Auto campaigns without negatives are budget leaks. They will spend on your brand name, competitor terms, and unrelated queries.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">High-spend, zero-conversion keywords are paused or bid-reduced</div>
-                <div class="checklist-item-note">Sort your Search Term Report by spend, descending. Any term spending more than your target CPA with no orders should be addressed.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Sponsored Display retargeting is active for top ASINs</div>
-                <div class="checklist-item-note">Retargeting shoppers who viewed your product but didn't buy is typically one of the most efficient ad types. Low CPCs, warm audience.</div>
-              </div>
-              <span class="checklist-severity sev-low">Low</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Ad spend is consistent (no unexplained pauses or budget gaps)</div>
-                <div class="checklist-item-note">Sales velocity signals matter to the Amazon algorithm. Inconsistent ad spend causes rank volatility that's hard to recover from.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Category 4: FBA & Inventory -->
-        <div class="checklist-category reveal">
-          <div class="checklist-category-header">
-            <div class="checklist-category-icon icon-green">📦</div>
-            <span class="checklist-category-title">FBA &amp; Inventory Health</span>
-            <span class="checklist-category-count">9 items</span>
-          </div>
-          <div class="checklist-items">
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Inventory days of supply is 45–90 days for top ASINs</div>
-                <div class="checklist-item-note">Under 30 days risks stockout. Over 90 days risks long-term storage fees. The sweet spot is 45–90 days on hand.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">No units approaching long-term storage fee threshold (365 days)</div>
-                <div class="checklist-item-note">Amazon charges substantial long-term storage fees for inventory over 365 days. Set up inventory age alerts.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Inbound shipment timeline accounts for FBA processing delays (2–4 weeks)</div>
-                <div class="checklist-item-note">FBA processing can take 2–4 weeks during peak periods. Brands that plan for 1 week get caught by stockouts regularly.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">No unfulfillable inventory in FBA warehouses</div>
-                <div class="checklist-item-note">FBA Inventory → Manage FBA Inventory → Filter by Unfulfillable. These units can't be sold. Remove or dispose.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">IPI (Inventory Performance Index) score above 400</div>
-                <div class="checklist-item-note">Below 400 triggers FBA storage limits. Monitor this score monthly. It's driven by sell-through rate, stranded inventory, and excess stock.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Reorder points are defined for each top ASIN with supplier lead times factored in</div>
-                <div class="checklist-item-note">Manual reorder decisions based on gut feel cause stockouts. Set reorder points based on actual daily sales rate plus supplier lead time.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">FBA reimbursements are being claimed for lost or damaged inventory</div>
-                <div class="checklist-item-note">Amazon regularly loses and damages FBA inventory and doesn't always auto-reimburse. Use a reimbursement tool or manual audit to reclaim owed funds.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">All FBA shipments are reconciled (no missing units in transit)</div>
-                <div class="checklist-item-note">Cross-reference your inbound shipments with what Amazon received. Discrepancies of more than a few units should be disputed.</div>
-              </div>
-              <span class="checklist-severity sev-low">Low</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Seasonal inventory is planned and en route at least 60 days ahead</div>
-                <div class="checklist-item-note">For Q4 or other peak seasons, 60 days minimum lead time is required to account for manufacturing, freight, and FBA intake.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Category 5: Brand & Reviews -->
-        <div class="checklist-category reveal">
-          <div class="checklist-category-header">
-            <div class="checklist-category-icon icon-purple">⭐</div>
-            <span class="checklist-category-title">Brand, Reviews &amp; Competitive Position</span>
-            <span class="checklist-category-count">8 items</span>
-          </div>
-          <div class="checklist-items">
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Average star rating is 4.0 or above on top ASINs</div>
-                <div class="checklist-item-note">Below 4 stars significantly reduces conversion rate and ad efficiency. Below 3.5 makes advertising almost unprofitable.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Enrolled in Amazon Vine for new product launches</div>
-                <div class="checklist-item-note">Vine gets you up to 30 honest reviews from verified reviewers early in a product's life. Critical for launch velocity.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Request a Review is being used for all eligible orders</div>
-                <div class="checklist-item-note">The "Request a Review" button in Seller Central (or automated via a tool) is Amazon-compliant and improves review velocity.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Brand Store is live, up to date, and linked to Sponsored Brand campaigns</div>
-                <div class="checklist-item-note">A live Brand Store improves Sponsored Brand campaign performance and gives you a Brand-owned destination on Amazon.</div>
-              </div>
-              <span class="checklist-severity sev-med">Med</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Top 3 competitor ASINs are monitored weekly for pricing and listing changes</div>
-                <div class="checklist-item-note">A competitor dropping price by 20% will take the Buy Box and shift algorithm favor. Know when it happens before your numbers tell you.</div>
-              </div>
-              <span class="checklist-severity sev-low">Low</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">You are winning the Buy Box on all your primary ASINs</div>
-                <div class="checklist-item-note">Check as a customer, not as a seller. Even small pricing or fulfillment disadvantages can cost you Buy Box share.</div>
-              </div>
-              <span class="checklist-severity sev-high">High</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Negative reviews from the past 90 days have been reviewed for product or listing improvement opportunities</div>
-                <div class="checklist-item-note">Negative reviews are free product research. The most common complaints point directly to your highest-leverage improvement opportunities.</div>
-              </div>
-              <span class="checklist-severity sev-low">Low</span>
-            </div>
-            <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="checklist-checkbox"></div>
-              <div class="checklist-item-text">
-                <div class="checklist-item-label">Posts (Amazon Posts) are active if in an eligible category</div>
-                <div class="checklist-item-note">Amazon Posts is a free organic content channel that appears on competitor listings and in brand feeds. Most brands aren't using it.</div>
-              </div>
-              <span class="checklist-severity sev-low">Low</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===== BOTTOM CTA ===== -->
-    <section class="lm-bottom-cta" aria-label="Professional audit CTA">
-      <div class="container">
-        <div class="lm-bottom-cta-inner reveal">
-          <p class="section-tag" style="margin-bottom:12px;">Done With the Checklist?</p>
-          <h2>Found Some Issues? We Can Fix Them.</h2>
-          <p>If this checklist surfaced problems you don't have time to tackle — or you want a professional second opinion — our free audit covers all of this plus a competitive analysis and a specific action plan.</p>
-          <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
-            <a class="btn btn-primary btn-lg" href="/about#contact-form">Get a Free Professional Audit</a>
-            <a class="btn btn-primary btn-lg" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=lead-magnet" target="_blank" rel="noopener">Book a free 30-minute strategy call</a>
-            <a class="btn btn-outline-navy btn-lg" href="amazon-marketing">See Our Amazon Services</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
+              <button type="submit" class="form-btn">Request a free review →</button>
+              <p class="r-note">Our team uses your details to follow up on this request.</p>
+            </form></div></div></section>
+ <section id="checklist" class="r-width r-block">
+ <div class="r-progress"><div class="r-row"><h2>Audit progress</h2><span id="progress-score" role="status">0 of 50 checked</span></div><progress id="progress-fill" max="50" value="0">0%</progress></div>
+ <div class="r-check-actions"><p>Open a section to review its checks. Prioritize items marked “High”.</p>
+ <button class="st-go" type="button" id="r-all">Expand all</button></div>
+ <p id="r-saved" class="r-note"></p><details class="r-check-group" open><summary><span>01</span>Account health and compliance<small>0 / 10</small></summary><label class="checklist-item"><input type="checkbox" value="0" autocomplete="off"><span><strong>Review each account health metric</strong><small>In Account Health, compare order defects, late shipments and cancellations with the current targets for your account.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="1" autocomplete="off"><span><strong>Resolve outstanding policy notices</strong><small>Open Performance Notifications and record deadlines, affected items and actions taken.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="2" autocomplete="off"><span><strong>Investigate intellectual property complaints</strong><small>Check Account Health for affected ASINs. Collect invoices or authorization documents before responding.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="3" autocomplete="off"><span><strong>Verify Brand Registry status if eligible</strong><small>Check your enrolled brands, account permissions and access to enhanced content tools.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="4" autocomplete="off"><span><strong>Find stranded FBA units</strong><small>Match inventory without an active offer to its SKU. Follow the recommended action for each item.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="5" autocomplete="off"><span><strong>Check for suppressed listings</strong><small>Filter your inventory for search suppression and resolve any missing images or required attributes.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="6" autocomplete="off"><span><strong>Verify two-step sign-in for every user</strong><small>Give each teammate a separate login and check their recovery options.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="7" autocomplete="off"><span><strong>Review access for connected apps</strong><small>Remove tools you no longer use. Confirm that each remaining app has only the permissions it needs.</small></span><b class="sev-low">Low</b></label>
+<label class="checklist-item"><input type="checkbox" value="8" autocomplete="off"><span><strong>Verify banking and tax details</strong><small>Check deposit methods, charge cards and any pending tax verification requests.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="9" autocomplete="off"><span><strong>Review competing offers on priority listings</strong><small>Look for unexpected sellers, price changes or item condition differences. Document suspected infringements.</small></span><b class="sev-high">High</b></label>
+</details><details class="r-check-group"><summary><span>02</span>Listing optimization<small>0 / 12</small></summary><label class="checklist-item"><input type="checkbox" value="10" autocomplete="off"><span><strong>Check the first line of each top product title</strong><small>Preview the search result on mobile. Keep product type, brand and the most useful distinguishing detail easy to spot.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="11" autocomplete="off"><span><strong>Use the available bullet points for purchase decisions</strong><small>Address fit, care, compatibility and what comes in the box. Follow the category rules for your item.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="12" autocomplete="off"><span><strong>Review backend terms for relevance and length</strong><small>Check the byte limit in your category, avoid repetition and remove unrelated terms.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="13" autocomplete="off"><span><strong>Complete relevant category attributes</strong><small>Check fields such as material, size and intended use against the packaging and product specifications.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="14" autocomplete="off"><span><strong>Check A+ Content on eligible listings</strong><small>Preview modules on mobile and verify that comparison charts and product claims are current.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="15" autocomplete="off"><span><strong>Check the main image against category rules</strong><small>Inspect the background, crop and included items at thumbnail size. Avoid graphics that suggest extra accessories.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="16" autocomplete="off"><span><strong>Show scale and real use in secondary images</strong><small>Include dimensions, a close-up and a photo of the item in use. Check that labels remain legible on mobile.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="17" autocomplete="off"><span><strong>Compare conversion across top products</strong><small>Check Business Reports and review recent traffic, price and delivery changes before allocating more budget.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="18" autocomplete="off"><span><strong>Test the variation selector</strong><small>Select each size, color or pack count. Confirm that the image, price and product details change correctly.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="19" autocomplete="off"><span><strong>Map relevant search terms to the correct products</strong><small>Use natural language in visible copy. Reserve backend fields for useful terms that shoppers might also use.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="20" autocomplete="off"><span><strong>Remove repetitive keywords from titles</strong><small>Read each title aloud. Check for duplicate phrases and confirm that punctuation and length meet category requirements.</small></span><b class="sev-low">Low</b></label>
+<label class="checklist-item"><input type="checkbox" value="21" autocomplete="off"><span><strong>Address common buyer questions</strong><small>Read recent reviews and questions. Add accurate details on fit, setup or limitations where shoppers hesitate.</small></span><b class="sev-med">Medium</b></label>
+</details><details class="r-check-group"><summary><span>03</span>Advertising and PPC<small>0 / 11</small></summary><label class="checklist-item"><input type="checkbox" value="22" autocomplete="off"><span><strong>Set a target ACoS for each product</strong><small>Start with margin after product costs, fees and fulfillment. Subtract the margin you want to keep after ads.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="23" autocomplete="off"><span><strong>Review search terms and negative keywords weekly</strong><small>Look for spending on irrelevant searches. Check the attribution window before excluding a term.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="24" autocomplete="off"><span><strong>Separate targeting strategies where budgets differ</strong><small>Use separate campaigns when a group of keywords or products needs a dedicated budget.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="25" autocomplete="off"><span><strong>Test exact match for proven search terms</strong><small>Compare cost per order with broader targeting. Give terms their own bids when the data supports it.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="26" autocomplete="off"><span><strong>Identify campaigns that run out of budget</strong><small>Check when ads stop serving. Prioritize profitable campaigns with enough inventory to support additional orders.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="27" autocomplete="off"><span><strong>Review branded search performance separately</strong><small>Compare returns and competitor activity on your brand terms before increasing spend.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="28" autocomplete="off"><span><strong>Review placement adjustments</strong><small>Compare conversion and cost per order across top of search, rest of search and product pages before adjusting bids.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="29" autocomplete="off"><span><strong>Inspect automatic targeting</strong><small>Check actual search terms and product matches. Exclude irrelevant traffic and flag overlap with other campaigns.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="30" autocomplete="off"><span><strong>Investigate spend with no orders</strong><small>Sort targets by spend and compare costs with your target cost per order. Allow time for attributed orders to appear.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="31" autocomplete="off"><span><strong>Assess display remarketing</strong><small>If shoppers view an item but leave, test a small audience budget. Compare incremental sales against the cost.</small></span><b class="sev-low">Low</b></label>
+<label class="checklist-item"><input type="checkbox" value="32" autocomplete="off"><span><strong>Explain gaps in daily spend</strong><small>Match sudden drops with campaign edits, inventory changes, billing issues or loss of the Featured Offer.</small></span><b class="sev-med">Medium</b></label>
+</details><details class="r-check-group"><summary><span>04</span>FBA and inventory<small>0 / 9</small></summary><label class="checklist-item"><input type="checkbox" value="33" autocomplete="off"><span><strong>Review days of cover on top products</strong><small>Compare current stock with expected demand and the time needed to receive your next shipment.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="34" autocomplete="off"><span><strong>Check inventory aging and upcoming fees</strong><small>Review the latest FBA fee schedule and your inventory age report before deciding whether to discount or remove stock.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="35" autocomplete="off"><span><strong>Allow time for FBA receiving</strong><small>Compare shipment delivery dates with when the units became available for sale. Include recent delays in your plan.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="36" autocomplete="off"><span><strong>Review unfulfillable inventory</strong><small>Check the reason for each unsellable unit and compare available recovery options and fees.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="37" autocomplete="off"><span><strong>Review Inventory Performance Index trends</strong><small>Check current storage capacity and investigate low sell-through, stranded inventory and excess units.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="38" autocomplete="off"><span><strong>Set reorder points by SKU</strong><small>Multiply average daily sales by replenishment lead time in days and add safety stock for demand or shipping changes.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="39" autocomplete="off"><span><strong>Reconcile FBA reimbursements</strong><small>Match lost or damaged units to reimbursements already issued. Check eligibility and deadlines for unresolved cases.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="40" autocomplete="off"><span><strong>Reconcile inbound shipments</strong><small>Compare shipped and received quantities. Save proof of delivery and investigate eligible discrepancies.</small></span><b class="sev-low">Low</b></label>
+<label class="checklist-item"><input type="checkbox" value="41" autocomplete="off"><span><strong>Plan backwards from seasonal peaks</strong><small>Allow for production, freight, receiving and relevant holiday cutoffs before choosing a purchase date.</small></span><b class="sev-med">Medium</b></label>
+</details><details class="r-check-group"><summary><span>05</span>Reviews and brand positioning<small>0 / 8</small></summary><label class="checklist-item"><input type="checkbox" value="42" autocomplete="off"><span><strong>Review changes in star rating on top products</strong><small>Compare each product’s rating with its history and competitors. Check recent feedback for recurring complaints.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="43" autocomplete="off"><span><strong>Assess Amazon Vine eligibility for launches</strong><small>Review eligibility and costs. Participants can leave independent reviews, including critical ones.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="44" autocomplete="off"><span><strong>Check your review request process</strong><small>Use Amazon’s Request a Review option on eligible orders. Avoid duplicate requests, incentives or requests for positive feedback.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="45" autocomplete="off"><span><strong>Follow campaign links to your Brand Store</strong><small>Check that each destination matches the advertised product, includes available items and works on mobile.</small></span><b class="sev-med">Medium</b></label>
+<label class="checklist-item"><input type="checkbox" value="46" autocomplete="off"><span><strong>Track comparable offers</strong><small>Choose three competing products. Record price, pack size, promotions and delivery speed each week.</small></span><b class="sev-low">Low</b></label>
+<label class="checklist-item"><input type="checkbox" value="47" autocomplete="off"><span><strong>Check Featured Offer share</strong><small>Review the Buy Box percentage for your main ASINs. Compare changes with price, stock and delivery estimates.</small></span><b class="sev-high">High</b></label>
+<label class="checklist-item"><input type="checkbox" value="48" autocomplete="off"><span><strong>Group recent complaints by theme</strong><small>Look back 90 days. Separate listing misunderstandings from product defects and assign a next step to each issue.</small></span><b class="sev-low">Low</b></label>
+<label class="checklist-item"><input type="checkbox" value="49" autocomplete="off"><span><strong>Check brand content for discontinued products</strong><small>Remove expired offers and broken links from your Brand Store and product comparison charts.</small></span><b class="sev-low">Low</b></label>
+</details><div class="r-row r-utilities"><button type="button" class="r-print">Print or save PDF</button><button type="button" id="r-reset">Reset progress</button></div></section><section class="r-end"><div class="r-width"><div><span class="st-kicker">Talk to SellTru</span><h2>Which issue should you fix first?</h2><p>Bring your highest-priority unchecked item to a call. We’ll help you decide what to address and how to measure the result.</p></div>
+ <div><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+ <a class="st-go" href="#review">Request a team review →</a></div></div></section>
   </main>
   <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>
@@ -987,122 +187,6 @@
   <div class="st-bottom"><span>© 2026 SellTru</span><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About us</a><a href="/">Home</a></div>
   <small>Amazon, Amazon Ads, and all related logos are trademarks of Amazon.com, Inc., or its affiliates.</small>
 </footer>
-
   <script src="/js/main.js" defer></script>
-
-  <!-- ===== EMAIL CAPTURE POPUP ===== -->
-  <div class="audit-popup" id="audit-popup" role="dialog" aria-modal="true" aria-label="Get a free audit" hidden>
-    <button class="audit-popup-close" id="popup-close" aria-label="Close">&times;</button>
-    <div id="popup-form-view">
-      <span class="audit-popup-emoji">&#128064;</span>
-      <h4>You're finding issues. Want us to fix them?</h4>
-      <p>Drop your email and we'll send a custom audit based on the gaps you're flagging — no charge.</p>
-      <form id="popup-form" action="#" method="POST">
-        <div class="form-group">
-          <input class="form-input" type="text" name="name" placeholder="Your name" required>
-        </div>
-        <div class="form-group">
-          <input class="form-input" type="email" name="email" placeholder="Business email" required>
-        </div>
-        <button type="submit" class="popup-btn">Send Me the Audit &#8594;</button>
-      </form>
-    </div>
-    <div id="popup-success-view" class="audit-popup-success" hidden>
-      <span class="success-icon">&#10003;</span>
-      <h4>You're on the list.</h4>
-      <p>We'll review what you found and send a personalized audit within 1 business day.</p>
-    </div>
-  </div>
-
-  <script>
-  (function () {
-    var TOTAL = 50;
-    var POPUP_TRIGGER = 5;
-    var items = document.querySelectorAll('.checklist-item');
-    var fillEl = document.getElementById('progress-fill');
-    var scoreEl = document.getElementById('progress-score');
-    var checkedCount = 0;
-    var popupShown = false;
-
-    function updateProgress() {
-      var pct = Math.round((checkedCount / TOTAL) * 100);
-      fillEl.style.width = pct + '%';
-      scoreEl.textContent = checkedCount + ' / ' + TOTAL + ' checked';
-    }
-
-    items.forEach(function (item) {
-      function toggle() {
-        var isChecked = item.classList.toggle('checked');
-        item.setAttribute('aria-checked', isChecked ? 'true' : 'false');
-        checkedCount += isChecked ? 1 : -1;
-        updateProgress();
-        if (isChecked && checkedCount >= POPUP_TRIGGER && !popupShown && !sessionStorage.getItem('st_popup_done')) {
-          showPopup();
-        }
-      }
-      item.addEventListener('click', toggle);
-      item.addEventListener('keydown', function (e) {
-        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); }
-      });
-    });
-
-    var popup = document.getElementById('audit-popup');
-    var closeBtn = document.getElementById('popup-close');
-    var form = document.getElementById('popup-form');
-    var successView = document.getElementById('popup-success-view');
-    var formView = document.getElementById('popup-form-view');
-
-    function showPopup() {
-      popupShown = true;
-      popup.hidden = false;
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () { popup.classList.add('visible'); });
-      });
-    }
-
-    function hidePopup() {
-      popup.classList.remove('visible');
-      setTimeout(function () { popup.hidden = true; }, 400);
-    }
-
-    closeBtn.addEventListener('click', function () {
-      sessionStorage.setItem('st_popup_done', '1');
-      hidePopup();
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var submitBtn = form.querySelector('.popup-btn');
-      var origText = submitBtn.textContent;
-      submitBtn.textContent = 'Sending…';
-      submitBtn.disabled = true;
-      var payload = {};
-      new FormData(form).forEach(function(value, key) {
-        if ((key.charAt(0) === '_' && key !== '_gotcha') || key === 'source') return;
-        if (value) payload[key] = value;
-      });
-      fetch('https://formspree.io/f/xlgakqbq', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      })
-        .then(function (res) {
-          if (res.ok) {
-            window.gtag&&gtag("event","generate_lead",{event_category:"conversion",event_label:"lead_magnet_popup"});window.oaiq && oaiq('measure','registration_completed',{type:'customer_action'});formView.hidden = true;
-            successView.hidden = false;
-            sessionStorage.setItem('st_popup_done', '1');
-            setTimeout(hidePopup, 3500);
-          } else {
-            submitBtn.textContent = 'Error — try again';
-            submitBtn.disabled = false;
-          }
-        })
-        .catch(function () {
-          submitBtn.textContent = 'Error — try again';
-          submitBtn.disabled = false;
-        });
-    });
-  }());
-  </script>
 </body>
 </html>

@@ -121,20 +121,7 @@
   </script>
 
   <!-- Sticky CTA Bar — do not edit -->
-  <style>
-    #blog-sticky-bar { position:fixed;bottom:0;left:0;right:0;z-index:800;background:#0D1B2A;border-top:1px solid rgba(255,255,255,0.08);padding:14px 24px;display:flex;align-items:center;justify-content:center;gap:16px;transform:translateY(100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:0 -4px 24px rgba(0,0,0,0.35); }
-    #blog-sticky-bar.bar-visible { transform:translateY(0); }
-    #blog-sticky-bar.bar-hidden { display:none; }
-    .bar-text { color:rgba(255,255,255,0.85);font-size:14px;font-family:'Inter',-apple-system,sans-serif;line-height:1.4; }
-    .bar-text strong { color:#fff;font-weight:700; }
-    .bar-cta { display:inline-block;background:#FF6B35;color:#fff;font-family:'Plus Jakarta Sans',-apple-system,sans-serif;font-size:14px;font-weight:700;padding:10px 22px;border-radius:8px;text-decoration:none;white-space:nowrap;transition:background 0.2s;flex-shrink:0; }
-    .bar-cta:hover { background:#E55A28; }
-    .bar-dismiss { background:none;border:none;color:rgba(255,255,255,0.45);cursor:pointer;font-size:20px;line-height:1;padding:4px 6px;border-radius:4px;flex-shrink:0;transition:color 0.2s; }
-    .bar-dismiss:hover { color:rgba(255,255,255,0.85); }
-    @media (max-width:600px) { #blog-sticky-bar { flex-wrap:wrap;gap:10px;padding:12px 16px; } .bar-text { font-size:13px; } }
-    @keyframes bar-shake { 0%,100%{transform:translateX(0)} 15%,45%,75%{transform:translateX(-5px)} 30%,60%{transform:translateX(5px)} }
-    .bar-cta-shake { animation:bar-shake 0.55s ease-in-out; }
-  </style>
+
   <!-- OpenAI Ads Pixel -->
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -142,6 +129,8 @@
   </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/guides.css">
+  <script src="/js/guides.js" defer></script>
 </head>
 <body>
 
@@ -149,58 +138,39 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
 
   <!-- Sticky CTA Bar — do not edit -->
-  <div id="blog-sticky-bar" aria-label="Free audit offer">
-    <p class="bar-text">Want a second look at your product page?</p>
-    <a class="bar-cta" href="/#audit">Free AI listing audit →</a>
-    <button class="bar-dismiss" id="bar-close" aria-label="Dismiss">&times;</button>
-  </div>
-  <script>
-    (function(){
-      var bar = document.getElementById('blog-sticky-bar');
-      if (!bar) return;
-      if (sessionStorage.getItem('bar-dismissed') === '1') { bar.classList.add('bar-hidden'); return; }
-      var shown = false;
-      function onScroll() {
-        if (!shown && window.scrollY > 300) { shown = true; bar.classList.add('bar-visible'); window.removeEventListener('scroll', onScroll); setTimeout(function(){var btn=bar.querySelector('.bar-cta');if(btn){btn.classList.add('bar-cta-shake');btn.addEventListener('animationend',function(){btn.classList.remove('bar-cta-shake');},{once:true});setTimeout(function(){btn.classList.add('bar-cta-shake');btn.addEventListener('animationend',function(){btn.classList.remove('bar-cta-shake');},{once:true});},8000);}},2500); }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      document.getElementById('bar-close').addEventListener('click', function() {
-        bar.classList.remove('bar-visible');
-        setTimeout(function(){ bar.classList.add('bar-hidden'); }, 350);
-        sessionStorage.setItem('bar-dismissed', '1');
-      });
-    })();
-  </script>
 
   <main>
-    <div class="blog-article">
+    <article class="blog-article">
       <div class="st-read" aria-hidden="true"></div>
-
-      <!-- FILL IN: category label (e.g. "Amazon PPC", "Walmart", "Amazon Strategy", "Listing Optimization") -->
-      <p class="blog-breadcrumb"><a href="/blog">← Blog</a> &nbsp;/&nbsp; Walmart</p>
-      <p class="section-tag" style="margin-bottom:12px;">Walmart</p>
-
-      <!-- FILL IN: H1 — should match title tag minus " | SellTru" -->
-      <h1>What Is Walmart WFS? A Setup Guide for Sellers</h1>
-
-      <div class="blog-meta">
-        <span>By Andrew Deramo</span>
-        <span class="blog-meta-dot"></span>
-        <!-- FILL IN: "Month YYYY" e.g. "May 2026" -->
-        <span>May 2026</span>
-        <span class="blog-meta-dot"></span>
-        <!-- FILL IN: estimated read time e.g. "7 min read" -->
-        <span>9 min read</span>
+      <div class="guide-heading">
+        <nav class="guide-crumb" aria-label="Breadcrumb">
+          <a href="/blog">Field guides</a><span aria-hidden="true">/</span>Walmart operations
+        </nav>
+        <h1>What Is Walmart WFS? A Setup Guide for Sellers</h1>
+        <p class="guide-summary">Compare Walmart Fulfillment Services with your current shipping costs. Check eligibility and inbound requirements before sending the first shipment.</p>
+        <div class="guide-byline">
+          <img src="/img/andrew-avatar.webp" width="44" height="44" alt="">
+          <a href="/about#founder-story">Andrew Deramo</a>
+          <span>May 2026</span><span>9 min read</span>
+        </div>
       </div>
-      <details class="st-toc" hidden><summary>In this guide</summary><nav aria-label="In this guide"></nav></details>
 
-      <!-- ═══════════════════════════════════════════════════════
+      <div class="guide-layout">
+        <aside class="guide-rail" aria-label="Article navigation">
+          <details class="st-toc" hidden>
+            <summary>In this guide</summary>
+            <nav aria-label="In this guide"></nav>
+          </details>
+          <a class="guide-tool" href="/#audit">Try the AI listing audit <span aria-hidden="true">→</span></a>
+        </aside>
+        <div class="guide-copy">
+          <!-- ═══════════════════════════════════════════════════════
            WRITE YOUR CONTENT BELOW
 
            Available components:
@@ -258,7 +228,9 @@
       <p><strong>5. The trust badge lifts conversions.</strong> Whichever marketplace you're on, a platform-fulfilled badge converts better than seller-fulfilled. Walmart has reported conversion-rate increases of over <strong>30%</strong> on WFS items versus seller-fulfilled ones — shoppers trust the delivery promise.</p>
 
       <div style="overflow-x:auto;margin:24px 0;">
-      <table style="width:100%;border-collapse:collapse;font-size:14px;">
+      <div class="guide-table">
+        <div class="guide-scroll" tabindex="0" role="region" aria-label="WFS vs. Amazon FBA: How the Costs Compare">
+          <table style="width:100%;border-collapse:collapse;font-size:14px;">
         <thead>
           <tr style="background:#0D1B2A;color:#fff;">
             <th style="text-align:left;padding:12px 14px;">&nbsp;</th>
@@ -275,6 +247,9 @@
           <tr><td style="padding:10px 14px;font-weight:700;color:var(--navy);">Default carrier</td><td style="padding:10px 14px;">UPS</td><td style="padding:10px 14px;">FedEx</td></tr>
         </tbody>
       </table>
+        </div>
+        <span class="guide-hint" hidden>Scroll sideways to compare all columns →</span>
+      </div>
       </div>
 
       <p style="font-size:13px;color:var(--text-light);margin-top:-6px;">Fees reflect recent rate cards and Walmart has been running new-seller incentives in 2026 — always confirm against the current WFS and FBA rate cards before you model margins.</p>
@@ -383,24 +358,30 @@
       <p>WFS is part of a managed Walmart account, not a side errand. See how it fits with listings and Connect ads on the <a href="/walmart-marketplace-agency" style="color:var(--blue);">Walmart marketplace agency</a> page.</p>
       <p>The fulfillment work itself, after this how-to, is <a href="/walmart-wfs-management" style="color:var(--blue);">Walmart WFS management</a>.</p>
 
-      <div class="blog-cta-box">
-        <h3>Thinking about adding Walmart to your mix?</h3>
-        <p>We'll audit your Amazon catalog, flag the SKUs worth moving to WFS first, and map a plan to launch Walmart without disrupting what's working on Amazon.</p>
-        <a class="btn btn-primary" href="/about#contact-form" data-modal-trigger="audit" style="display:inline-block;padding:14px 32px;background:var(--orange);color:#fff;font-weight:700;border-radius:10px;text-decoration:none;font-size:15px;">Get a Free Audit</a>
-        <a class="btn btn-primary" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&utm_source=selltru.com&utm_medium=cta&utm_content=walmart-fulfillment-services-wfs-guide" target="_blank" rel="noopener" style="margin-top:12px;margin-left:8px;">Book a free 30-minute strategy call</a>
-      </div>
-
       <!-- Guest post invite — do not edit -->
-      <div style="margin-top:40px;padding:18px 22px 18px 26px;background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #10B981;border-radius:0 12px 12px 0;" class="reveal">
-        <p style="margin:0;font-size:14px;color:#64748B;line-height:1.65;">Have experience with this? The SellTru blog accepts guest posts from Amazon sellers, agency pros, and ecommerce operators. <a href="../write-for-us" style="color:#1A56DB;font-weight:600;text-decoration:none;">See our submission guidelines &rarr;</a></p>
-      </div>
 
-    </div>
+        </div>
+      </div>
+      <aside class="guide-invite" aria-label="Talk to SellTru">
+        <strong>Would WFS improve your margins?</strong>
+        <p>Pick one product and bring its costs. Our team will help you work through fees, inventory and what you keep from each sale.</p>
+        <div><a class="st-action" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=walmart-fulfillment-services-wfs-guide" target="_blank" rel="noopener">Book a free 30-minute call →</a>
+        <a href="/about#contact-form" data-modal-trigger="audit">Request an account review →</a></div>
+      </aside>
+      <nav class="guide-more" aria-label="Related field guides">
+        <strong>Keep reading</strong>
+        <div>
+          <a href="/blog/how-to-get-approved-walmart-marketplace"><span>Walmart operations</span><strong>Preparing a Walmart Marketplace application</strong><b aria-hidden="true">→</b></a>
+          <a href="/blog/what-is-amazon-fba"><span>Amazon operations</span><strong>How Amazon FBA works</strong><b aria-hidden="true">→</b></a>
+        </div>
+      </nav>
+      <div class="guide-close"><a href="/blog">← All field guides</a><a href="/write-for-us">Write for SellTru</a></div>
+    </article>
   </main>
 
   <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

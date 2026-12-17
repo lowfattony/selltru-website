@@ -21,90 +21,8 @@
   <meta property="og:image" content="https://selltru.com/img/og-image.png">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://selltru.com/services">
-  <link rel="stylesheet" href="css/style.css">
-  <style>
-    .services-hub{background:var(--off-white);color:var(--text)}
-    .services-hub .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(26,86,219,.15);border:1px solid rgba(26,86,219,.35);color:#93c5fd;padding:7px 16px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:18px}
-    .services-hub .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:10px;font-family:var(--font-head);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
-    .services-hub .btn-primary{background:var(--orange);color:#fff;border:2px solid var(--orange)}
-    .services-hub .btn-primary:hover{background:var(--orange-hover);border-color:var(--orange-hover);color:#fff}
-    .services-hub .stat-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px 16px;min-height:112px;display:flex;flex-direction:column;justify-content:center;overflow:visible}
-    .services-hub .stat-card .num{font-family:var(--font-head);font-size:clamp(26px,2.4vw,34px);font-weight:800;letter-spacing:-1px;line-height:1;margin-bottom:6px}
-    .services-hub .stat-card .num.orange{color:var(--orange)}
-    .services-hub .stat-card .num.blue{color:#60A5FA}
-    .services-hub .stat-card .num.green{color:#34D399}
-    .services-hub .stat-card .num.white{color:#fff}
-    .services-hub .stat-card .stat-label{font-size:13px;color:rgba(255,255,255,.55);line-height:1.4;font-weight:500;text-transform:uppercase;margin-top:0}
-    .services-hub .hub-main{padding:48px 0 72px}
-    .services-hub .hub-kicker{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
-    .services-hub .hub-h{font-family:var(--font-head);font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-.5px;margin-bottom:8px}
-    .services-hub .hub-sub{font-size:15px;color:var(--text-light);margin-bottom:24px;max-width:520px;line-height:1.6}
-    .services-hub .featured{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px}
-    .services-hub .feat{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--gray-200);border-radius:18px;padding:22px 20px;text-decoration:none;color:inherit;transition:transform .2s ease,box-shadow .2s ease}
-    .services-hub .feat:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.08);color:inherit}
-    .services-hub .feat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,107,53,.1);color:var(--orange)}
-    .services-hub .feat-icon.blue{background:rgba(26,86,219,.1);color:var(--blue)}
-    .services-hub .feat h3{font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--navy);line-height:1.3}
-    .services-hub .feat p{font-size:13px;color:var(--text-light);line-height:1.5;flex:1}
-    .services-hub .feat .go{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--orange);margin-top:4px}
-    .services-hub .all-block{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-xl);padding:28px 28px 20px;margin-bottom:20px}
-    .services-hub .all-block h2{font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--navy);margin-bottom:4px}
-    .services-hub .all-block .sub{font-size:14px;color:var(--text-light);margin-bottom:18px}
-    .services-hub .plat{display:inline-flex;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:5px 10px;border-radius:6px;margin-bottom:12px}
-    .services-hub .plat.amz{background:rgba(255,153,0,.12);color:#B36B00}
-    .services-hub .plat.wmt{background:rgba(0,113,220,.1);color:#0052A3}
-    .services-hub .plat.res{background:rgba(255,107,53,.12);color:var(--orange)}
-    .services-hub .link-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
-    .services-hub .link-grid-3 a,.services-hub .tools-grid a,.services-hub .more-body a,.services-hub .amz-primary a{display:block;font-size:14px;color:var(--text);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--gray-200);font-weight:500;line-height:1.4}
-    .services-hub .link-grid-3 a:hover,.services-hub .tools-grid a:hover,.services-hub .more-body a:hover,.services-hub .amz-primary a:hover{color:var(--blue)}
-    .services-hub .more-wrap{display:none;margin-top:8px;border-top:1px solid var(--gray-200);padding-top:4px}
-    .services-hub .more-btn{width:100%;display:flex;align-items:center;justify-content:space-between;background:transparent;border:none;padding:14px 0;font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--navy);cursor:pointer;text-align:left;gap:12px}
-    .services-hub .more-btn .chev{transition:transform .2s ease;color:var(--text-light);flex-shrink:0}
-    .services-hub .more-wrap.is-open .more-btn .chev{transform:rotate(180deg)}
-    .services-hub .more-body{display:none}
-    .services-hub .more-wrap.is-open .more-body{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-    .services-hub .tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}
-    .services-hub .hub-cta{margin-top:28px;background:var(--navy);border-radius:var(--radius-xl);padding:36px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-    .services-hub .hub-cta h2{font-family:var(--font-head);font-size:22px;font-weight:800;color:#fff;margin-bottom:8px}
-    .services-hub .hub-cta p{font-size:15px;color:rgba(255,255,255,.55);max-width:420px;line-height:1.6}
-    .services-hub a:focus-visible,.services-hub button:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:4px}
-    @media (max-width:1000px){
-      .services-hub .featured{grid-template-columns:1fr 1fr}
-      .services-hub .link-grid-3{grid-template-columns:1fr 1fr}
-      .services-hub .tools-grid{grid-template-columns:1fr 1fr}
-    }
-    @media (max-width:520px){
-      .services-hub .hub-main{padding:20px 0 36px}
-      .services-hub .btn{padding:12px 18px;font-size:14px}
-      .services-hub .hub-h{font-size:22px}
-      .services-hub .hub-sub{font-size:13px;margin-bottom:16px}
-      .services-hub .stat-card{padding:14px 12px;min-height:118px}
-      .services-hub .stat-card .num{font-size:24px}
-      .services-hub .stat-card .stat-label{font-size:12px}
-      .services-hub .featured{grid-template-columns:1fr;gap:10px;margin-bottom:18px}
-      .services-hub .feat{padding:16px 14px;gap:8px;border-radius:14px}
-      .services-hub .feat-icon{width:40px;height:40px;border-radius:10px}
-      .services-hub .feat h3{font-size:15px}
-      .services-hub .feat p{font-size:13px;line-height:1.45;display:block;-webkit-line-clamp:unset;overflow:visible}
-      .services-hub .feat .go{font-size:13px;margin-top:4px}
-      .services-hub .all-block{padding:16px 12px 8px;margin-bottom:14px}
-      .services-hub .all-block h2{font-size:17px}
-      .services-hub .all-block .sub{font-size:12px;margin-bottom:10px}
-      .services-hub .link-grid-3{grid-template-columns:1fr 1fr;gap:0 12px}
-      .services-hub .link-grid-3 a,.services-hub .tools-grid a,.services-hub .more-body a,.services-hub .amz-primary a{font-size:13px;padding:8px 0}
-      .services-hub .amz-primary{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-      .services-hub .amz-desktop-only{display:none}
-      .services-hub .more-wrap{display:block}
-      .services-hub .tools-grid{grid-template-columns:1fr 1fr}
-      .services-hub .hub-cta{padding:20px 16px;margin-top:16px;border-radius:16px}
-      .services-hub .hub-cta h2{font-size:18px}
-    }
-    @media (min-width:521px){
-      .services-hub .amz-primary{display:none !important}
-      .services-hub .more-wrap{display:none !important}
-      .services-hub .amz-desktop-only{display:grid}
-    }
-  </style>
+  <link rel="stylesheet" href="/css/style.css">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -158,6 +76,7 @@
     oaiq("init", { pixelId: "UeyzoKe3VtFvfSMqVPUoaN" });
   </script>
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/engagements.css">
   <script src="/js/site.js" defer></script>
 </head>
 <body>
@@ -165,162 +84,172 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services" aria-current="page">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
-<div id="st-content" tabindex="-1"></div>
-  <div class="services-hub">
-    <section class="st-hero">
-  <div class="st-layout">
-    <div>
-      <span class="st-kicker">Marketplace services</span>
-      <h1>What’s holding <em>your brand back?</em></h1>
-      <p>Choose a priority and a marketplace. We’ll point you to the part of our team that can help first.</p>
-      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="#directory">Browse all services ↓</a></div>
-    </div>
-    <form class="st-panel" data-selltru-tracking="1" id="st-finder" action="/amazon-ppc-management">
-  <strong>Find your service</strong>
-  <label>Marketplace<select id="st-market"><option>Amazon</option><option>Walmart</option></select></label>
-  <label>What do you need help with?<select id="st-goal"><option>Reduce wasted ad spend</option><option>Improve product pages</option><option>Manage fulfillment</option><option>Run the whole account</option><option>Create enhanced content</option></select></label>
-  <button class="st-action">See my match →</button></form>
-  </div>
-</section>
-    <main id="directory" class="hub-main">
-      <div class="container">
-        <p class="hub-kicker">Start here</p>
-        <h2 class="hub-h">Featured services</h2>
-        <p class="hub-sub">The four most-requested engagements. Full list below.</p>
-        <div class="featured">
-          <a class="feat" href="/amazon-ppc-management">
-            <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
-            <h3>Amazon PPC Management</h3>
-            <p>Sponsored Products, Brands, and Display with TACOS targets and weekly notes.</p>
-            <span class="go">View service <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          </a>
-          <a class="feat" href="/amazon-account-management-services">
-            <div class="feat-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-            <h3>Amazon Account Management</h3>
-            <p>Listings, PPC, inventory, and account health on one team.</p>
-            <span class="go">View service <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          </a>
-          <a class="feat" href="/walmart-marketplace-agency">
-            <div class="feat-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg></div>
-            <h3>Walmart Marketplace Agency</h3>
-            <p>Approval, listings, WFS, and Walmart Connect for Brand Portal brands.</p>
-            <span class="go">View service <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          </a>
-          <a class="feat" href="/amazon-listing-optimization-services">
-            <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-            <h3>Listing Optimization</h3>
-            <p>Titles, images, A+, and keywords built to convert, not just rank.</p>
-            <span class="go">View service <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          </a>
-        </div>
-
-        <div class="all-block">
-          <span class="plat amz">Amazon</span>
-          <h2>All Amazon services</h2>
-          <p class="sub">Channel coverage from PPC to Brand Store and Vendor Central.</p>
-          <div class="link-grid-3 amz-desktop-only">
-            <a href="/amazon-marketing">Amazon Marketing</a>
-            <a href="/amazon-ppc-management">Amazon PPC Management</a>
-            <a href="/amazon-account-management-services">Account Management</a>
-            <a href="/amazon-listing-optimization-services">Listing Optimization</a>
-            <a href="/amazon-fba-management-services">FBA Management</a>
-            <a href="/amazon-a-plus-content">A+ Content</a>
-            <a href="/amazon-brand-store-design-services">Brand Store Design</a>
-            <a href="/amazon-brand-protection-services">Brand Protection</a>
-            <a href="/amazon-vendor-central-management">Vendor Central</a>
-            <a href="/amazon-account-suspension-reinstatement">Account Reinstatement</a>
-            <a href="/amazon-dsp-management">Amazon DSP</a>
-            <a href="/amazon-ppc-food-beverage">PPC for Food &amp; Beverage</a>
-            <a href="/amazon-ppc-supplements">PPC for Supplements</a>
-            <a href="/amazon-ppc-pet-brands">PPC for Pet Brands</a>
-          </div>
-          <div class="amz-primary">
-            <a href="/amazon-marketing">Amazon Marketing</a>
-            <a href="/amazon-ppc-management">Amazon PPC Management</a>
-            <a href="/amazon-account-management-services">Account Management</a>
-            <a href="/amazon-listing-optimization-services">Listing Optimization</a>
-          </div>
-          <div class="more-wrap" id="more-amz">
-            <button type="button" class="more-btn" id="more-amz-btn" aria-expanded="false" aria-controls="more-amz-panel">
-              More Amazon services
-              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div class="more-body" id="more-amz-panel" role="region" aria-labelledby="more-amz-btn">
-              <a href="/amazon-fba-management-services">FBA Management</a>
-              <a href="/amazon-a-plus-content">A+ Content</a>
-              <a href="/amazon-brand-store-design-services">Brand Store Design</a>
-              <a href="/amazon-brand-protection-services">Brand Protection</a>
-              <a href="/amazon-vendor-central-management">Vendor Central</a>
-              <a href="/amazon-account-suspension-reinstatement">Account Reinstatement</a>
-              <a href="/amazon-dsp-management">Amazon DSP</a>
-              <a href="/amazon-ppc-food-beverage">PPC for Food &amp; Beverage</a>
-              <a href="/amazon-ppc-supplements">PPC for Supplements</a>
-              <a href="/amazon-ppc-pet-brands">PPC for Pet Brands</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="all-block">
-          <span class="plat wmt">Walmart</span>
-          <h2>All Walmart services</h2>
-          <p class="sub">Marketplace agency, Connect ads, WFS, and content.</p>
-          <div class="link-grid-3">
-            <a href="/walmart-marketing">Walmart Marketing</a>
-            <a href="/walmart-marketplace-agency">Walmart Marketplace Agency</a>
-            <a href="/walmart-connect-ads-agency">Walmart Connect Ads</a>
-            <a href="/walmart-listing-optimization-services">Listing Optimization</a>
-            <a href="/walmart-a-plus-content">Walmart A+ Content</a>
-            <a href="/walmart-wfs-management">WFS Management</a>
-          </div>
-        </div>
-
-        <div class="all-block">
-          <span class="plat res">Resources &amp; tools</span>
-          <h2>Guides and next steps</h2>
-          <p class="sub">Pricing, calculators, case studies, and guides.</p>
-          <div class="tools-grid">
-            <a href="/marketplace-agency-pricing">Agency Pricing</a>
-            <a href="/lead-magnet">Free Audit Checklist</a>
-            <a href="/case-studies">Case Studies</a>
-            <a href="/questions">FAQ</a>
-            <a href="/blog">Blog</a>
-            <a href="/walmart-advertising-cost">Walmart Advertising Cost</a>
-            <a href="/walmart-connect-calculator">Walmart Connect Calculator</a>
-            <a href="/amazon-tacos-calculator">Amazon TACoS Calculator</a>
-            <a href="/write-for-us">Write for Us</a>
-            <a href="/marketplace-agency-fort-lauderdale">Fort Lauderdale</a>
-            <a href="/about#contact-form">Contact</a>
-            <a href="/about">About SellTru</a>
-          </div>
-        </div>
-
-        <div class="hub-cta">
-          <div>
-            <h2>Not sure where to start?</h2>
-            <p>We will look at your Amazon or Walmart account and tell you what we would fix first. Free. No obligation.</p>
-          </div>
-          <a class="btn btn-primary" href="/about#contact-form">Get Free Audit</a>
+<main class="eg" id="st-content" tabindex="-1">
+  <section class="st-hero">
+    <div class="st-layout">
+      <div>
+        <span class="st-kicker">Marketplace services</span>
+        <h1>Amazon and Walmart <em>services for brands</em></h1>
+        <p>
+          Choose a priority and a marketplace. Find the team that can help with your next campaign, product
+          launch or account issue.
+        </p>
+        <div class="st-actions">
+          <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a
+          ><a class="st-alt" href="#directory">Browse all services ↓</a>
         </div>
       </div>
-    </main>
-  </div>
-  <script>
-  (function(){
-    var wrap = document.getElementById('more-amz');
-    var btn = document.getElementById('more-amz-btn');
-    if (!btn || !wrap) return;
-    btn.addEventListener('click', function(){
-      var open = wrap.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  })();
-  </script>
+      <form class="st-panel" data-selltru-tracking="1" id="st-finder" action="/amazon-ppc-management">
+        <strong>Find your service</strong>
+        <label
+          >Marketplace<select id="st-market">
+            <option>Amazon</option>
+            <option>Walmart</option>
+          </select></label
+        >
+        <label
+          >What do you need help with?<select id="st-goal">
+            <option>Reduce wasted ad spend</option>
+            <option>Improve product pages</option>
+            <option>Manage fulfillment</option>
+            <option>Run the whole account</option>
+            <option>Create enhanced content</option>
+          </select></label
+        >
+        <button class="st-action">See my match →</button>
+      </form>
+    </div>
+  </section>
+  <section class="eg-band" id="directory">
+    <div class="eg-wrap">
+      <div>
+        <span class="st-kicker">Start here</span>
+        <h2>What would you like us to take on?</h2>
+      </div>
+      <div class="eg-feature">
+        <a href="/full-service-marketplace-management"
+          ><span class="st-kicker">Amazon and Walmart</span>
+          <h3>Manage both marketplaces</h3>
+          <p>Compare margin and inventory across channels before deciding how to divide your budget.</p>
+          <span class="st-go">Explore service →</span></a
+        ><a href="/amazon-ppc-management"
+          ><span class="st-kicker">Amazon PPC</span>
+          <h3>Reduce wasted ad spend</h3>
+          <p>Find search terms that cost more than they earn and set a profitable bid for each product.</p>
+          <span class="st-go">Explore service →</span></a
+        ><a href="/amazon-account-management-services"
+          ><span class="st-kicker">Amazon account management</span>
+          <h3>Take over daily operations</h3>
+          <p>Keep your catalog, advertising, stock and account health under one team.</p>
+          <span class="st-go">Explore service →</span></a
+        ><a href="/walmart-marketplace-agency"
+          ><span class="st-kicker">Walmart Marketplace</span>
+          <h3>Build a Walmart channel</h3>
+          <p>
+            Go from seller approval to published items, reliable delivery and your first Connect campaigns.
+          </p>
+          <span class="st-go">Explore service →</span></a
+        >
+      </div>
+    </div>
+  </section>
+  <section class="eg-band eg-dir">
+    <div class="eg-wrap">
+      <h2>Amazon services</h2>
+      <div class="eg-links">
+        <a class="st-go" href="/amazon-marketing">Amazon Marketing <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-ppc-management"
+          >Amazon PPC Management <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-account-management-services"
+          >Account Management <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-listing-optimization-services"
+          >Listing Optimization <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-fba-management-services"
+          >FBA Management <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-a-plus-content">A+ Content <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-brand-store-design-services"
+          >Brand Store Design <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-brand-protection-services"
+          >Brand Protection <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-vendor-central-management"
+          >Vendor Central <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-account-suspension-reinstatement"
+          >Account Reinstatement <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-dsp-management">Amazon DSP <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-ppc-food-beverage"
+          >PPC for Food &amp; Beverage <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-ppc-supplements"
+          >PPC for Supplements <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-ppc-pet-brands"
+          >PPC for Pet Brands <span aria-hidden="true">→</span></a
+        >
+      </div>
+    </div>
+  </section>
+  <section class="eg-band eg-dir">
+    <div class="eg-wrap">
+      <h2>Walmart services</h2>
+      <div class="eg-links">
+        <a class="st-go" href="/walmart-marketing">Walmart Marketing <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/walmart-marketplace-agency"
+          >Walmart Marketplace Agency <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/walmart-connect-ads-agency"
+          >Walmart Connect Ads <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/walmart-listing-optimization-services"
+          >Listing Optimization <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/walmart-a-plus-content"
+          >Walmart A+ Content <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/walmart-wfs-management">WFS Management <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="eg-band eg-dir">
+    <div class="eg-wrap">
+      <h2>Tools and resources</h2>
+      <div class="eg-links">
+        <a class="st-go" href="/marketplace-agency-pricing"
+          >Agency Pricing <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/lead-magnet">Free Audit Checklist <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/case-studies">Case Studies <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/questions">FAQ <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/blog">Blog <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/walmart-advertising-cost"
+          >Walmart Advertising Cost <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/walmart-connect-calculator"
+          >Walmart Connect Calculator <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-tacos-calculator"
+          >Amazon TACoS Calculator <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/write-for-us">Write for Us <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/marketplace-agency-fort-lauderdale"
+          >Fort Lauderdale <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/about#contact-form">Contact <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/about">About SellTru <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="eg-close">
+    <div class="eg-wrap">
+      <div>
+        <span class="st-kicker">Free 30-minute strategy call</span>
+        <h2>Still deciding where to start?</h2>
+        <p>
+          Show our team one Amazon or Walmart listing. We’ll help you choose the first issue to tackle and
+          explain what working together would cost.
+        </p>
+      </div>
+      <div class="st-actions">
+        <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a
+        ><a class="st-alt" href="/about#contact-form">Send a question</a>
+      </div>
+    </div>
+  </section>
+</main>
 <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>
@@ -344,7 +273,6 @@
   <div class="st-bottom"><span>© 2026 SellTru</span><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About us</a><a href="/">Home</a></div>
   <small>Amazon, Amazon Ads, and all related logos are trademarks of Amazon.com, Inc., or its affiliates.</small>
 </footer>
-
-  <script src="/js/main.js" defer></script>
+<script src="/js/main.js" defer></script>
 </body>
 </html>

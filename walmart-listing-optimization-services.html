@@ -23,39 +23,6 @@
   <meta property="og:image" content="https://selltru.com/img/og-image.png">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.revealed { opacity: 1; transform: none; }
-    .page-hero.walmart-hero {
-      background: linear-gradient(150deg, #001E6C 0%, #003087 50%, #0041A8 100%);
-    }
-    .walmart-hero .page-hero-bg {
-      background: radial-gradient(ellipse at 80% 40%, rgba(255,194,32,0.12) 0%, transparent 50%),
-                  radial-gradient(ellipse at 10% 80%, rgba(0,48,135,0.6) 0%, transparent 50%);
-    }
-    .stats-band.walmart-band {
-      background: linear-gradient(135deg, #003087 0%, #0052CC 100%);
-    }
-    .walmart-tag { color: #0052CC; }
-    .why-icon svg, .smc-icon svg { width: 22px; height: 22px; display: block; }
-    .why-icon.blue { color: var(--blue); }
-    .why-icon.orange { color: var(--orange); }
-    .why-icon.green { color: var(--blue); }
-    .smc-icon { color: var(--blue); display: flex; align-items: center; }
-    .detail-check svg { width: 14px; height: 14px; display: block; }
-    .page-hero a.link-on-dark { color: var(--white); font-weight: 700; }
-    .page-hero .trust-badge-wmt .trust-badge-text { color: var(--white); }
-    .cta-section a.cta-calendly-link { color: var(--white); font-weight: 700; text-decoration: underline; }
-    .cta-calendly-wrap { margin-top: 18px; font-size: 15px; color: rgba(255,255,255,0.55); }
-    .hero-cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
-    .hero-trust-row { margin-top: 36px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .section-tag.light.tag-spaced { margin-bottom: 14px; }
-    a.link-blue { color: var(--blue); }
-    .amz-tm.footer-tm { font-size: 11px; opacity: 0.6; margin-top: 6px; }
-    .process-grid.four { grid-template-columns: repeat(4, 1fr); gap: 28px; }
-    @media (max-width: 1024px) { .process-grid.four { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .process-grid.four { grid-template-columns: 1fr; } }
-  </style>
   <script src="/js/components.js" defer></script>
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -89,23 +56,23 @@
       "name": "What is Walmart listing optimization?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Walmart listing optimization is the work of writing titles, key features, descriptions, and attributes for how Walmart shoppers search, then keeping content score and images in line so the item can rank and convert. It is not a paste of an Amazon listing."
+        "text": "It includes the catalog fields that affect discovery and the images, titles and descriptions shoppers use to decide whether to order."
       }
     },
     {
       "@type": "Question",
-      "name": "How is Walmart SEO different from Amazon listing work?",
+      "name": "Can we use our Amazon listings?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Walmart leans harder on structured attributes and plainer search language. Titles, filters, and content score behave differently from Amazon. We research Walmart queries separately instead of copying Amazon keyword lists."
+        "text": "Your existing copy is useful source material. We adapt the title, feature order and supporting fields to Walmart’s item type, search behavior and formatting requirements."
       }
     },
     {
       "@type": "Question",
-      "name": "Do you rewrite existing catalogs or only new items?",
+      "name": "Do you rewrite entire catalogs?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Both. We audit live items for content score gaps, then rewrite titles, attributes, and media where it moves search and conversion. New SKUs get the same Walmart-native build before they publish."
+        "text": "We can work on a new launch, a group of priority items or an existing catalog. A short pilot helps identify repeatable fixes before applying them across variants."
       }
     },
     {
@@ -113,15 +80,15 @@
       "name": "Is Walmart Connect included?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "When scoped. Ads without a converting item page waste budget. Listings and Walmart Connect share one plan when you want both. Flat retainers start from $3K for brands doing $1M to $20M."
+        "text": "Advertising is a separate scope. If we manage both, search term reports help prioritize the next listing changes."
       }
     },
-{
+    {
       "@type": "Question",
-      "name": "What does listing work cost?",
+      "name": "How much does listing work cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Flat monthly retainers from $3K for brands doing $1M to $20M, or a scoped catalog project. Quoted after the free audit. See the marketplace agency pricing guide for how retainers are structured."
+        "text": "The number of items, variants and missing assets determines the scope. We quote a project or include it in ongoing marketplace management."
       }
     }
   ]
@@ -140,321 +107,308 @@
 </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/walmart.css">
 </head>
 <body>
 <a class="st-skip" href="#st-content">Skip to content</a>
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
-  <main>
-
-    <section class="st-hero">
-  <div class="st-layout">
-    <div>
-      <span class="st-kicker">Walmart listing optimization</span>
-      <h1>Make your items <em>easier to find.</em></h1>
-      <p>We align item types, attributes and titles with how shoppers search and filter on Walmart, then review conversion by item.</p>
-      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="/#audit">Free AI listing audit</a></div>
-    </div>
-    <div class="st-panel st-steps"><span class="st-kicker">Our approach</span><strong>Where we start</strong><ol><li>Check category placement</li><li>Fill gaps in filter attributes</li><li>Review mobile image order</li></ol><a class="st-go" href="/case-studies">See client results →</a></div>
-  </div>
-</section>
-
-    <div class="stats-band walmart-band">
-      <div class="container">
-        <div class="stats-inner">
-          <div class="stat-item">
-            <div class="stat-number">$150M+</div>
-            <div class="stat-label">Sales Managed</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">200+</div>
-            <div class="stat-label">Brands Supported</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">90%</div>
-            <div class="stat-label">Client Retention</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">3x</div>
-            <div class="stat-label">Walmart Connect Growth</div>
-          </div>
+  <main class="wm">
+  <section class="st-hero">
+    <div class="st-layout">
+      <div>
+        <span class="st-kicker">Walmart listing optimization</span>
+        <h1>
+          Get found in the
+          <em>right searches.</em>
+        </h1>
+        <p>
+          We match item types, titles and product attributes to the way shoppers search and filter on Walmart.
+          Then we check whether those visits convert.
+        </p>
+        <div class="st-actions">
+          <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+          <a class="st-alt" href="/#audit">Free AI listing audit</a>
         </div>
+      </div>
+      <div class="st-panel wm-panel">
+        <span class="st-kicker">Listing example</span>
+        <strong>What a shopper sees</strong>
+        <div class="wm-search">
+          <span aria-hidden="true">
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="8" cy="8" r="6" />
+              <path d="M12 12l6 6" />
+            </svg>
+          </span>
+          blue bath towels
+        </div>
+        <div class="wm-rewrite">
+          <small>Original title</small>
+          <p>Premium Home Collection · Azure</p>
+          <small>Revised title</small>
+          <b>Blue cotton bath towels, 27 × 54 in, 4 pack</b>
+        </div>
+        <small>Fictional example. Every attribute should match the product and its packaging.</small>
       </div>
     </div>
-
-    <section class="service-detail-section" id="why-listings" aria-label="Why Walmart listing optimization">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag walmart-tag">Why Listing Optimization</p>
-          <h2 class="section-title">Amazon Titles Do Not Rank<br>On Walmart Search.</h2>
-          <p class="section-sub wide">
-            Broader Walmart work sits on <a class="link-blue" href="/walmart-marketplace-agency">Walmart marketplace management</a> and <a class="link-blue" href="/walmart-marketing">Walmart marketing</a>. This page is the item page layer. For the ranking checklist we use in audits, see <a class="link-blue" href="/blog/how-to-rank-on-walmart-search-2026">how to rank on Walmart search</a>.
-          </p>
-        </div>
-        <div class="why-grid reveal">
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-            <h3>Walmart-Native Keywords</h3>
-            <p>Shoppers on Walmart.com type plainer queries than Amazon shoppers. We research Walmart terms instead of pasting Amazon keyword lists into the title.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
-            <h3>Attributes Drive Filters</h3>
-            <p>Size, material, color, and use-case fields feed browse and left-nav traffic most brands never see. Empty attributes mean invisible inventory.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></div>
-            <h3>Content Score Is Not Optional</h3>
-            <p>Low item content scores limit organic and paid visibility. We raise the score with title length, images, and complete fields before you scale Connect spend.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>
-            <h3>Images Built for the App</h3>
-            <p>White-background mains, secondary angles, and lifestyle frames that meet Walmart specs. Weak images cut CTR even when the title is right.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></div>
-            <h3>Tied to Ads and WFS</h3>
-            <p>A converting page makes Connect cheaper. Stock and shipping badges need accurate content. See <a class="link-blue" href="/walmart-connect-ads-agency">Walmart Connect ads</a> and <a class="link-blue" href="/walmart-wfs-management">WFS management</a>.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div>
-            <h3>Same Team as Amazon Listings</h3>
-            <p>We already run Amazon listing work for brands doing $1M to $20M. Walmart gets its own research and copy, not a remixed ASIN dump. $150M+ managed. 90% retention. Flat retainers from $3K.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="service-detail-section alt" id="whats-included" aria-label="What is included">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag walmart-tag">What's Included</p>
-          <h2 class="section-title">Walmart Listing Optimization Services.</h2>
-          <p class="section-sub">SellTru rewrites and maintains Walmart item pages for brands that need search visibility without guessing at content score. 90% retention. Flat retainers from $3K. 3x Walmart Connect growth. Founded 2024.</p>
-        </div>
-        <div class="services-cards-grid">
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></div>
-            <h3>Catalog Audit</h3>
-            <p>Content score, title length, missing attributes, image gaps, and suppressed items mapped before we rewrite anything.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-            <h3>Walmart Keyword Research</h3>
-            <p>Category and competitor phrases from Walmart search behavior, not Amazon ABA dumps pasted into Seller Center.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506L3 20l.859-3.513a2 2 0 0 1 .506-.854z"/></svg></div>
-            <h3>Titles and Key Features</h3>
-            <p>Clear, searchable titles and benefit-forward features written for the app first, within Walmart character limits.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
-            <h3>Attribute Completion</h3>
-            <p>Required and optional fields filled so filters and browse paths can surface the item.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>
-            <h3>Image and Rich Media Specs</h3>
-            <p>Main and secondary image compliance, plus Brand Highlights planning when the brand qualifies. See <a class="link-blue" href="/walmart-a-plus-content">Walmart A+ content</a>.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></div>
-            <h3>Ongoing Listing Health</h3>
-            <p>Suppression watch, content score drift, and weekly fixes so rankings do not quietly decay after launch.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="service-detail-section" id="how-it-works" aria-label="How Walmart listing optimization works">
-      <div class="container">
-        <div class="detail-grid">
-          <div class="detail-content reveal">
-            <p class="section-tag walmart-tag">How It Works</p>
-            <h2 class="section-title">Audit the Page.<br>Rewrite for Walmart.<br>Then Defend It.</h2>
-            <p class="section-sub">We do not start with ads. We start with whether the item page can convert a Walmart shopper who never saw your Amazon listing.</p>
-            <div class="detail-list">
-              <div class="detail-item">
-                <div class="detail-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-                <div class="detail-item-text">
-                  <h4>1. Free listing audit</h4>
-                  <p>Content score, keyword gaps, attributes, and images. You get a plain-English list of what blocks rank and conversion.</p>
-                </div>
-              </div>
-              <div class="detail-item">
-                <div class="detail-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-                <div class="detail-item-text">
-                  <h4>2. Walmart-native rewrite</h4>
-                  <p>Titles, features, descriptions, and attributes rebuilt for Walmart search. Amazon copy stays on Amazon.</p>
-                </div>
-              </div>
-              <div class="detail-item">
-                <div class="detail-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-                <div class="detail-item-text">
-                  <h4>3. Publish and score check</h4>
-                  <p>We push live, confirm indexing and content score movement, then fix anything Seller Center rejects.</p>
-                </div>
-              </div>
-              <div class="detail-item">
-                <div class="detail-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-                <div class="detail-item-text">
-                  <h4>4. Connect and WFS when ready</h4>
-                  <p>Only after the page can convert. Ads and fulfillment sit on the same plan when you want full channel work. Pricing is on the <a class="link-blue" href="/marketplace-agency-pricing">marketplace agency pricing</a> guide.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="detail-visual reveal">
-            <p class="section-tag walmart-tag">Approved Claims</p>
-            <div class="metric-card-group">
-              <div class="metric-box">
-                <div class="metric-val blue">$150M+</div>
-                <div class="metric-lbl">Sales managed</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-val blue">200+</div>
-                <div class="metric-lbl">Brands supported</div>
-              </div>
-            </div>
-            <div class="metric-card-group">
-              <div class="metric-box">
-                <div class="metric-val blue">90%</div>
-                <div class="metric-lbl">Client retention</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-val blue">3x</div>
-                <div class="metric-lbl">Walmart Connect growth</div>
-              </div>
-            </div>
-            <p class="section-sub">Upwork Top Rated Plus. Flat retainers from $3K. Brands doing $1M to $20M. 3x Walmart Connect growth. Founded 2024.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="process-section" id="process" aria-label="Listing optimization process">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag walmart-tag">Process</p>
-          <h2 class="section-title">Four Steps From Audit to Live Items.</h2>
-        </div>
-        <div class="process-grid four reveal">
-          <div class="process-step">
-            <div class="process-num">01</div>
-            <h3>Audit</h3>
-            <p>Score, attributes, images, and keyword gaps on the live catalog.</p>
-          </div>
-          <div class="process-step">
-            <div class="process-num">02</div>
-            <h3>Research</h3>
-            <p>Walmart-native terms and competitor item pages in your category.</p>
-          </div>
-          <div class="process-step">
-            <div class="process-num">03</div>
-            <h3>Rewrite</h3>
-            <p>Titles, features, descriptions, attributes, and media specs.</p>
-          </div>
-          <div class="process-step">
-            <div class="process-num">04</div>
-            <h3>Maintain</h3>
-            <p>Weekly health checks so content score and indexing stay clean.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq-section" id="faq" aria-label="Walmart listing FAQ">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag walmart-tag">FAQ</p>
-          <h2 class="section-title">Walmart Listing Optimization FAQ.</h2>
-        </div>
-        <div class="faq-list reveal">
-          <div class="faq-item">
-            <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-              <h3>What is Walmart listing optimization?</h3>
-              <span class="faq-arrow">+</span>
-            </div>
-            <div class="faq-a">
-              <div class="faq-a-inner">
-                <p>Writing titles, key features, descriptions, and attributes for how Walmart shoppers search, then keeping content score and images in line so the item can rank and convert. It is not a paste of an Amazon listing.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-              <h3>How is Walmart SEO different from Amazon listing work?</h3>
-              <span class="faq-arrow">+</span>
-            </div>
-            <div class="faq-a">
-              <div class="faq-a-inner">
-                <p>Walmart leans harder on structured attributes and plainer search language. We research Walmart queries separately. The ranking guide is on <a class="link-blue" href="/blog/how-to-rank-on-walmart-search-2026">how to rank on Walmart search</a>.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-              <h3>Do you rewrite existing catalogs or only new items?</h3>
-              <span class="faq-arrow">+</span>
-            </div>
-            <div class="faq-a">
-              <div class="faq-a-inner">
-                <p>Both. Live items get an audit and rewrite where it moves search and conversion. New SKUs get a Walmart-native build before they publish.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-              <h3>Is Walmart Connect included?</h3>
-              <span class="faq-arrow">+</span>
-            </div>
-            <div class="faq-a">
-              <div class="faq-a-inner">
-                <p>When scoped. Ads without a converting item page waste budget. See <a class="link-blue" href="/walmart-connect-ads-agency">Walmart Connect ads</a>.</p>
-              </div>
-            </div>
-          </div>
-<div class="faq-item">
-            <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-              <h3>What does listing work cost?</h3>
-              <span class="faq-arrow">+</span>
-            </div>
-            <div class="faq-a">
-              <div class="faq-a-inner">
-                <p>Flat monthly retainers from $3K for brands doing $1M to $20M, or a scoped catalog project. Quoted after the free audit. Structure is on the <a class="link-blue" href="/marketplace-agency-pricing">marketplace agency pricing</a> guide.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-section" aria-label="Walmart listing audit CTA">
-      <div class="container">
-        <h2>If Walmart Item Pages<br>Are Invisible, Start With the Audit.</h2>
-        <p>We look at content score, titles, and attributes before we talk about a retainer. No pitch decks. No obligation.</p>
-        <div class="cta-buttons">
-          <a class="btn btn-primary btn-lg" href="/about#contact-form" data-modal-trigger="audit">Get Your Free Audit</a>
-          <a class="btn btn-outline-white btn-lg" href="tel:+19548692034">Call (954) 869-2034</a>
-        </div>
-        <p class="cta-calendly-wrap">
-          Prefer a call on the calendar?
-          <a class="cta-calendly-link" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=walmart-listing-optimization-services" target="_blank" rel="noopener">Book a free 30-minute strategy call</a>
+  </section>
+  <section class="wm-section" id="why-listings">
+    <div class="wm-width wm-split">
+      <div class="wm-intro">
+        <span class="st-kicker">Search visibility</span>
+        <h2>A good title still needs the right fields.</h2>
+        <p>
+          A towel listing can say “blue” and still disappear when shoppers filter by color. We review the
+          underlying catalog data alongside the copy.
         </p>
       </div>
-    </section>
+      <ol class="wm-rows">
+        <li>
+          <h3>Item type</h3>
+          <p>
+            Walmart uses item type to decide which fields are available. We check whether the product sits in
+            the right category before editing it.
+          </p>
+        </li>
+        <li>
+          <h3>Filter coverage</h3>
+          <p>
+            We map the colors, materials and dimensions in your catalog to accepted Walmart values. We flag
+            any missing specifications for your team.
+          </p>
+        </li>
+        <li>
+          <h3>Search language</h3>
+          <p>
+            We use AI to group search terms by intent, then verify the phrases against actual product features
+            and Walmart’s title rules.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-  </main>
+  <section class="wm-section wm-ice" id="whats-included">
+    <div class="wm-width">
+      <div class="wm-intro">
+        <span class="st-kicker">What we deliver</span>
+        <h2>From a catalog export to a publishable listing</h2>
+      </div>
+      <div class="wm-table">
+        <table aria-label="Listing changes by field">
+          <thead>
+            <tr>
+              <th scope="col">Field</th>
+              <th scope="col">What we check</th>
+              <th scope="col">Example revision</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Title</th>
+              <td data-label="What we check">Product type, variant and quantity</td>
+              <td data-label="Example revision">Blue cotton bath towels, 4 pack</td>
+            </tr>
+            <tr>
+              <th scope="row">Attributes</th>
+              <td data-label="What we check">Standard material and size values</td>
+              <td data-label="Example revision">Cotton · 27 × 54 in</td>
+            </tr>
+            <tr>
+              <th scope="row">Images</th>
+              <td data-label="What we check">Scale and quantity in the gallery</td>
+              <td data-label="Example revision">Show all four towels together</td>
+            </tr>
+            <tr>
+              <th scope="row">Features</th>
+              <td data-label="What we check">Specific benefits and care details</td>
+              <td data-label="Example revision">Add verified washing instructions</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="wm-note">
+        <strong>What you receive</strong>
+        <p>
+          A prioritized list of catalog issues, revised copy and attributes, a brief for missing images and a
+          record of what published successfully.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wm-section wm-dark" id="process">
+    <div class="wm-width">
+      <div class="wm-intro">
+        <span class="st-kicker">Workflow</span>
+        <h2>Start with the items that matter most.</h2>
+      </div>
+      <ol class="wm-phases">
+        <li>
+          <span>01 / Select</span>
+          <h3>Choose a test group</h3>
+          <p>We start with top sellers and items that attract traffic but generate few orders.</p>
+        </li>
+        <li>
+          <span>02 / Update</span>
+          <h3>Publish approved changes</h3>
+          <p>
+            Our team submits titles, features, descriptions and attributes. We correct rejected fields and
+            verify what shoppers see.
+          </p>
+        </li>
+        <li>
+          <span>03 / Review</span>
+          <h3>Watch for drift</h3>
+          <p>
+            We track content changes and suppressed items, then compare visits and orders after the update.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wm-section wm-ice" id="how-it-works">
+    <div class="wm-width wm-pair">
+      <div class="wm-intro">
+        <span class="st-kicker">After publication</span>
+        <h2>Where should your next dollar go?</h2>
+      </div>
+      <aside class="wm-note">
+        <strong>A page with visits and few orders</strong>
+        <p>
+          Check shipping speed, price and customer objections before raising bids. A weak offer can make a
+          strong keyword look unprofitable.
+        </p>
+      </aside>
+      <aside class="wm-note">
+        <strong>A page with sales and few visits</strong>
+        <p>
+          Once the listing converts and inventory can support demand, test Walmart Connect on the strongest
+          relevant searches.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wm-section" id="faq">
+    <div class="wm-width wm-split">
+      <div class="wm-intro">
+        <span class="st-kicker">Common questions</span>
+        <h2>Listing questions</h2>
+      </div>
+      <div class="wm-answers">
+        <details>
+          <summary>What is Walmart listing optimization?</summary>
+          <p>
+            It includes the catalog fields that affect discovery and the images, titles and descriptions
+            shoppers use to decide whether to order.
+          </p>
+        </details>
+        <details>
+          <summary>Can we use our Amazon listings?</summary>
+          <p>
+            Your existing copy is useful source material. We adapt the title, feature order and supporting
+            fields to Walmart’s item type, search behavior and formatting requirements.
+          </p>
+        </details>
+        <details>
+          <summary>Do you rewrite entire catalogs?</summary>
+          <p>
+            We can work on a new launch, a group of priority items or an existing catalog. A short pilot helps
+            identify repeatable fixes before applying them across variants.
+          </p>
+        </details>
+        <details>
+          <summary>Is Walmart Connect included?</summary>
+          <p>
+            Advertising is a separate scope. If we manage both, search term reports help prioritize the next
+            listing changes.
+          </p>
+        </details>
+        <details>
+          <summary>How much does listing work cost?</summary>
+          <p>
+            The number of items, variants and missing assets determines the scope. We quote a project or
+            include it in ongoing marketplace management.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="wm-section wm-tail" id="next">
+    <div class="wm-width">
+      <div class="wm-end">
+        <div class="wm-intro">
+          <span class="st-kicker">Free account review</span>
+          <h2>Bring one hard-to-find item.</h2>
+          <p>
+            Share the Walmart URL and the search you expect it to appear for. We’ll walk through the first
+            checks with you.
+          </p>
+        </div>
+        <div class="wm-actions">
+          <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+          <a class="st-alt" data-modal-trigger="audit" href="/about#contact-form">Request a Walmart audit</a>
+        </div>
+      </div>
+      <nav class="wm-refs" aria-label="Related resources">
+        <h3>Keep exploring</h3>
+        <a class="wm-link" href="/blog/how-to-rank-on-walmart-search-2026">
+          Walmart search guide
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="wm-link" href="/walmart-a-plus-content">
+          Walmart Brand Highlights
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="wm-link" href="/walmart-connect-ads-agency">
+          Walmart Connect management
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="wm-link" href="/walmart-wfs-management">
+          Walmart fulfillment services
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="wm-link" href="/walmart-marketplace-agency">
+          Walmart account management
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="wm-link" href="/walmart-marketing">
+          Walmart services
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="wm-link" href="/marketplace-agency-pricing">
+          Compare agency fees
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="wm-link" href="/case-studies#walmart-scale">
+          Walmart growth case study
+          <span aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+</main>
+
 <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

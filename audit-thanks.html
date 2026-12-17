@@ -23,254 +23,11 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Audit Request Received | SellTru</title>
-  <meta name="description" content="Your free marketplace audit request has been received. Book your discovery call now and we'll walk through exactly what we found in your ad account.">
+  <meta name="description" content="Your free marketplace audit request has been received. Choose a time to discuss your Amazon or Walmart account with the SellTru team.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://selltru.com/audit-thanks">
-  <link rel="stylesheet" href="css/style.css">
-  <style>
-    :root { --teal: #10B981; }
+  <link rel="stylesheet" href="/css/style.css">
 
-    /* Confirmation bar */
-    .at-confirm-bar {
-      background: rgba(16,185,129,0.1);
-      border-bottom: 1px solid rgba(16,185,129,0.2);
-      padding: 10px 0;
-      text-align: center;
-    }
-    .at-confirm-bar span {
-      font-size: 13px;
-      font-weight: 600;
-      color: #059669;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .at-confirm-bar svg { width: 14px; height: 14px; flex-shrink: 0; }
-
-    /* Page layout */
-    .at-page {
-      background: #F8FAFC;
-      padding: 56px 0 80px;
-    }
-    .at-layout {
-      display: grid;
-      grid-template-columns: 1fr 380px;
-      gap: 44px;
-      align-items: start;
-    }
-
-    /* ── Left column ── */
-    .at-headline {
-      font-family: var(--font-head);
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.18;
-      margin-bottom: 10px;
-    }
-    .at-subline {
-      font-size: 15px;
-      color: var(--text-light);
-      line-height: 1.7;
-      margin-bottom: 28px;
-    }
-
-    /* Founder card */
-    .at-founder-card {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: 16px;
-      padding: 22px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-    }
-    .at-founder-photo {
-      width: 68px;
-      height: 68px;
-      min-width: 68px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: top center;
-      border: 3px solid rgba(16,185,129,0.3);
-    }
-    .at-founder-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 2px;
-    }
-    .at-founder-role {
-      font-size: 12px;
-      color: var(--text-light);
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .at-founder-quote {
-      font-size: 13px;
-      color: var(--text-light);
-      font-style: italic;
-      line-height: 1.65;
-      border-left: 3px solid #10B981;
-      padding-left: 10px;
-      margin: 0;
-    }
-
-    /* What to expect */
-    .at-expect {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-    }
-    .at-expect-title {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 14px;
-    }
-    .at-expect-item {
-      display: flex;
-      gap: 11px;
-      align-items: flex-start;
-      margin-bottom: 13px;
-    }
-    .at-expect-item:last-child { margin-bottom: 0; }
-    .at-expect-icon {
-      width: 20px;
-      height: 20px;
-      min-width: 20px;
-      border-radius: 50%;
-      background: rgba(16,185,129,0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 2px;
-    }
-    .at-expect-icon svg { width: 10px; height: 10px; color: #10B981; }
-    .at-expect-item p {
-      font-size: 13px;
-      color: var(--text-light);
-      line-height: 1.6;
-      margin: 0;
-    }
-    .at-expect-item p strong { color: var(--navy); font-weight: 700; }
-
-    /* Stat */
-    .at-stat {
-      background: var(--navy);
-      border-radius: 16px;
-      padding: 24px;
-      text-align: center;
-    }
-    .at-stat-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      color: #10B981;
-      margin-bottom: 8px;
-    }
-    .at-stat-num {
-      font-family: var(--font-head);
-      font-size: clamp(26px, 3vw, 36px);
-      font-weight: 800;
-      color: var(--white);
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-    .at-stat-desc {
-      font-size: 13px;
-      color: rgba(255,255,255,0.5);
-      line-height: 1.65;
-      margin: 0;
-    }
-
-    /* ── Right column ── */
-    .at-calendly-wrap {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
-    }
-    .at-calendly-header {
-      background: var(--navy);
-      padding: 20px 26px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .at-calendly-header h3 {
-      font-family: var(--font-head);
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--white);
-      margin-bottom: 3px;
-    }
-    .at-calendly-header p {
-      font-size: 13px;
-      color: rgba(255,255,255,0.55);
-      margin: 0;
-    }
-    .at-calendly-badges {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .at-calendly-badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: #34D399;
-      background: rgba(16,185,129,0.12);
-      border: 1px solid rgba(16,185,129,0.2);
-      padding: 3px 10px;
-      border-radius: 100px;
-      white-space: nowrap;
-      text-align: center;
-    }
-    .calendly-inline-widget {
-      width: 100%;
-      height: 660px;
-    }
-    .at-trust-row {
-      padding: 14px 24px;
-      border-top: 1px solid var(--gray-200);
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .at-trust-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--text-light);
-      font-weight: 600;
-    }
-    .at-trust-item svg { color: #10B981; width: 12px; height: 12px; flex-shrink: 0; }
-
-    /* Mobile — Calendly is first in DOM so it stacks on top on mobile */
-    @media (max-width: 960px) {
-      .at-layout { grid-template-columns: 1fr; gap: 28px; }
-      .at-calendly-header { flex-direction: column; align-items: flex-start; }
-      .at-calendly-badges { flex-direction: row; }
-    }
-    @media (max-width: 600px) {
-      .at-page { padding: 36px 0 60px; }
-      .at-founder-card { flex-direction: column; align-items: center; text-align: center; }
-      .at-founder-quote { border-left: none; border-top: 3px solid #10B981; padding-left: 0; padding-top: 10px; }
-    }
-  </style>
   <!-- OpenAI Ads Pixel -->
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -278,117 +35,58 @@
   </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/conversion.css">
+  <script src="/js/lead-tracking.js" defer></script>
+  <script src="/js/conversion.js" defer></script>
 </head>
-<body>
+<body class="cv cv-audit-thanks">
 
   <!-- Logo-only header — nav intentionally removed to keep focus on booking the call -->
-  <header class="st-head"><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a></header>
-
-  <!-- Confirmation bar -->
-  <div class="at-confirm-bar">
-    <span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-      Audit request received. One step left: book your free call below.
-    </span>
-  </div>
-
-  <main>
-    <section class="at-page">
-      <div class="container">
-        <div class="at-layout">
-
-          <!-- Left column — Calendly first in DOM = above fold on mobile -->
-          <div class="at-left">
-            <div class="at-calendly-wrap">
-              <div class="at-calendly-header">
-                <div>
-                  <h3>Book Your Free Audit Call</h3>
-                  <p>30 minutes · Video or phone · No obligation</p>
-                </div>
-                <div class="at-calendly-badges">
-                  <span class="at-calendly-badge">Amazon Ads Partner Network</span>
-                </div>
-              </div>
-
-              <a class="st-go" href="https://calendly.com/andrewd3/30min">Open the calendar directly ↗</a>
-              <div class="calendly-inline-widget" data-url="https://calendly.com/andrewd3/30min?hide_event_type_details=1&amp;hide_gdpr_banner=1&amp;primary_color=10b981" style="min-width:320px;height:660px;"></div>
-              <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-
-              <div class="at-trust-row">
-                <div class="at-trust-item">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  Free, no credit card
-                </div>
-                <div class="at-trust-item">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  Responds within 1 business day
-                </div>
-                <div class="at-trust-item">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  No hard close
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right column — Andrew + context -->
-          <div class="at-right">
-            <h1 class="at-headline">Let’s review your account together.</h1>
-            <p class="at-subline">We've got your info. Pick a time on the calendar and we'll walk through your account together. No prep needed on your end.</p>
-
-            <!-- Founder card -->
-            <div class="at-founder-card">
-              <img width="900" height="900" src="/img/andrew-avatar.webp" alt="Andrew Deramo, Founder of SellTru" class="at-founder-photo">
-              <div>
-                <div class="at-founder-name">Andrew Deramo</div>
-                <div class="at-founder-role">Founder, SellTru · Amazon &amp; Walmart Specialist · Fort Lauderdale, FL</div>
-                <p class="at-founder-quote">"I look at every account personally. Most of the time I can spot 2 or 3 things within the first 10 minutes that are costing real money."</p>
-              </div>
-            </div>
-
-            <!-- What to expect -->
-            <div class="at-expect">
-              <p class="at-expect-title">What happens on this call</p>
-              <div class="at-expect-item">
-                <div class="at-expect-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                </div>
-                <p><strong>We come prepared.</strong> We already have your marketplace, revenue range, and biggest challenge. No small talk, no canned deck.</p>
-              </div>
-              <div class="at-expect-item">
-                <div class="at-expect-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                </div>
-                <p><strong>We show you what's wrong.</strong> Ad spend leaks, listing gaps, keyword blindspots. We surface the biggest issues in plain language.</p>
-              </div>
-              <div class="at-expect-item">
-                <div class="at-expect-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                </div>
-                <p><strong>You decide what's next.</strong> You leave with a clear action plan whether we work together or not. No pressure, no hard close.</p>
-              </div>
-            </div>
-
-            <!-- Stat -->
-            <div class="at-stat">
-              <p class="at-stat-label">Recent Client Result</p>
-              <p class="at-stat-num">$1K → $150K / mo</p>
-              <p class="at-stat-desc">One brand's Walmart revenue after we rebuilt their strategy from scratch. The opportunity was already there. They just needed someone who knew where to look.</p>
-            </div>
-          </div>
-
+  <header class="st-head"><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><a class="cv-help" href="mailto:contact@selltru.com">Email the team →</a></header>
+  <main id="st-content" tabindex="-1">
+    <section class="cv-sky cv-confirm">
+      <div class="cv-wrap">
+        <div>
+          <span class="cv-success"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Audit request received</span>
+          <h1>Let’s pick a time <em>to talk.</em></h1>
+          <p>Your request is in. Choose a time for your free 30-minute review with our Amazon and Walmart team.</p>
+          <a class="cv-person" href="/about">
+            <img src="/img/andrew-avatar.webp" width="52" height="52" alt="">
+            <span><strong>Andrew Deramo &amp; team</strong>SellTru · Fort Lauderdale, FL</span>
+          </a>
+        </div>
+        <div class="cv-schedule">
+          <span class="st-kicker">Your strategy call</span>
+          <h2>What we’ll cover</h2>
+          <ul class="cv-list">
+            <li>One product and the goal you have for it</li>
+            <li>Which ads, listings or stock issues could hold it back</li>
+            <li>A first change to test and how to measure it</li>
+          </ul>
+          <a class="st-action" id="cv-calendar" href="https://calendly.com/andrewd3/30min" target="_blank" rel="noopener">Choose a time →</a>
+          <small>No credit card or account login needed.</small>
         </div>
       </div>
     </section>
+    <section class="cv-dock" id="cv-dock" hidden aria-labelledby="cv-book-heading">
+      <div class="cv-wrap">
+        <h2 id="cv-book-heading" tabindex="-1">Choose a time</h2>
+        <p>Having trouble? <a class="cv-help" href="https://calendly.com/andrewd3/30min" target="_blank" rel="noopener">Open Calendly directly →</a></p>
+        <div id="cv-widget"></div>
+      </div>
+    </section>
+    <aside class="cv-result">
+      <div class="cv-wrap">
+        <div><span class="st-kicker">Before your call</span>
+          <h2>How one Walmart brand grew from $1K to $150K a month</h2>
+        </div>
+        <a href="/case-studies#walmart-scale" class="st-alt">Read the case study →</a>
+      </div>
+    </aside>
   </main>
-
-  <!-- Footer intentionally omitted: this is a conversion page, not a content page -->
-
-  <script src="/js/lead-tracking.js" defer></script>
-
-<footer class="st-foot">
+  <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

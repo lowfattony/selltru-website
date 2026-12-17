@@ -17,182 +17,8 @@
   <title>Page Not Found | SellTru</title>
   <meta name="description" content="The page you're looking for doesn't exist. Head back to the SellTru homepage or explore our Amazon and Walmart marketing services.">
   <meta name="robots" content="noindex, follow">
-  <link rel="stylesheet" href="css/style.css">
-  <style>
-    /* ── Hero ── */
-    .e404-hero {
-      background: var(--navy);
-      padding: 120px 0 80px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .e404-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(26,86,219,.22) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .e404-hero-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 600px;
-      margin: 0 auto;
-    }
+  <link rel="stylesheet" href="/css/style.css">
 
-    /* Illustrated bar-chart that makes sense for a marketplace agency */
-    .e404-illustration {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 10px;
-      height: 80px;
-      margin-bottom: 32px;
-    }
-    .e404-bar {
-      width: 28px;
-      border-radius: 6px 6px 0 0;
-      opacity: .9;
-    }
-    .e404-bar:nth-child(1){ height: 45%; background: #FF6B35; }
-    .e404-bar:nth-child(2){ height: 70%; background: #1A56DB; }
-    .e404-bar:nth-child(3){ height: 55%; background: rgba(255,255,255,.35); position:relative; }
-    .e404-bar:nth-child(3)::after {
-      content: '?';
-      position: absolute;
-      top: -28px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 18px;
-      font-weight: 800;
-      color: rgba(255,255,255,.5);
-    }
-    .e404-bar:nth-child(4){ height: 85%; background: #1A56DB; }
-    .e404-bar:nth-child(5){ height: 60%; background: #FF6B35; }
-
-    .e404-code {
-      font-family: var(--font-head);
-      font-size: clamp(72px, 14vw, 130px);
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -6px;
-      color: #fff;
-      margin-bottom: 16px;
-    }
-    .e404-code span {
-      color: var(--orange);
-    }
-    .e404-title {
-      font-family: var(--font-head);
-      font-size: clamp(20px, 3.5vw, 26px);
-      font-weight: 700;
-      color: rgba(255,255,255,.92);
-      margin-bottom: 14px;
-    }
-    .e404-desc {
-      font-size: 16px;
-      color: rgba(255,255,255,.55);
-      line-height: 1.65;
-      margin-bottom: 36px;
-      max-width: 460px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .e404-actions {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .e404-btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--orange);
-      color: #fff;
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 15px;
-      padding: 13px 26px;
-      border-radius: 10px;
-      text-decoration: none;
-      transition: background .2s, transform .15s;
-    }
-    .e404-btn-primary:hover { background: var(--orange-hover); transform: translateY(-1px); }
-    .e404-btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,.1);
-      color: rgba(255,255,255,.9);
-      font-family: var(--font-head);
-      font-weight: 600;
-      font-size: 15px;
-      padding: 13px 26px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,.18);
-      text-decoration: none;
-      transition: background .2s, transform .15s;
-    }
-    .e404-btn-secondary:hover { background: rgba(255,255,255,.16); transform: translateY(-1px); }
-
-    /* ── Links grid ── */
-    .e404-links-section {
-      background: var(--off-white);
-      padding: 56px 0 72px;
-    }
-    .e404-links-label {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      color: var(--gray-400);
-      margin-bottom: 28px;
-    }
-    .e404-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-    }
-    .e404-card {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 18px 20px;
-      background: #fff;
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius-sm);
-      text-decoration: none;
-      transition: border-color .2s, box-shadow .2s, transform .15s;
-    }
-    .e404-card:hover {
-      border-color: var(--blue);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
-    }
-    .e404-card-icon {
-      font-size: 20px;
-      margin-bottom: 4px;
-    }
-    .e404-card-label {
-      font-family: var(--font-head);
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .e404-card-desc {
-      font-size: 13px;
-      color: var(--gray-400);
-      line-height: 1.5;
-    }
-
-    @media (max-width: 600px) {
-      .e404-hero { padding: 64px 0 48px; }
-      .e404-links-section { padding: 40px 0 48px; }
-    }
-  </style>
   <script src="/js/components.js" defer></script>
   <!-- OpenAI Ads Pixel -->
   <script>
@@ -201,89 +27,44 @@
   </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/conversion.css">
 </head>
-<body>
+<body class="cv cv-404">
 
 
   <a class="st-skip" href="#st-content">Skip to content</a>
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
-<div id="st-content" tabindex="-1"></div>
-
-  <main>
-
-    <!-- Hero -->
-    <section class="e404-hero">
-      <div class="container">
-        <div class="e404-hero-inner reveal">
-          <div class="e404-illustration" aria-hidden="true">
-            <div class="e404-bar"></div>
-            <div class="e404-bar"></div>
-            <div class="e404-bar"></div>
-            <div class="e404-bar"></div>
-            <div class="e404-bar"></div>
-          </div>
-          <div class="e404-code">4<span>0</span>4</div>
-          <h1 class="e404-title">This page doesn't exist.</h1>
-          <p class="e404-desc">The URL may have changed, been removed, or you might have mistyped it. Here are some better places to go.</p>
-          <div class="e404-actions">
-            <a href="/" class="e404-btn-primary">← Back to Homepage</a>
-            <a href="/#audit" class="e404-btn-secondary">Free AI listing audit</a>
-            <a href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=404" class="e404-btn-secondary" target="_blank" rel="noopener">Book a free 30-minute strategy call</a>
+  <main id="st-content" tabindex="-1">
+    <section class="cv-sky cv-lost">
+      <div class="cv-wrap">
+        <div>
+          <span class="st-kicker">Error 404</span>
+          <h1>We couldn’t find <em>that page.</em></h1>
+          <p>The link may be out of date. Try one of our most visited sections or head back to SellTru.</p>
+          <div class="st-actions">
+            <a href="/" class="st-action">Back to home →</a>
+            <a href="/#audit" class="st-alt">Free AI listing audit</a>
           </div>
         </div>
+        <nav class="cv-links" aria-label="Suggested destinations">
+      <a href="/amazon-marketing"><span>Amazon</span>Seller Central, listings and ads</a>
+      <a href="/walmart-marketing"><span>Walmart</span>Item setup, fulfillment and ads</a>
+      <a href="/blog"><span>Field guides</span>Practical marketplace advice</a>
+      <a href="/questions"><span>Common questions</span>How the team works</a>
+      <a href="/marketplace-agency-pricing"><span>Pricing</span>Compare services and costs</a>
+      <a href="/about"><span>About SellTru</span>Meet the team</a>
+    </nav>
       </div>
     </section>
-
-    <!-- Quick links -->
-    <section class="e404-links-section">
-      <div class="container">
-        <p class="e404-links-label">Where would you like to go?</p>
-        <div class="e404-grid">
-          <a href="amazon-marketing" class="e404-card">
-            <div class="e404-card-icon">📦</div>
-            <div class="e404-card-label">Amazon Marketing</div>
-            <div class="e404-card-desc">Full Amazon management & PPC advertising</div>
-          </a>
-          <a href="walmart-marketing" class="e404-card">
-            <div class="e404-card-icon">🛒</div>
-            <div class="e404-card-label">Walmart Marketing</div>
-            <div class="e404-card-desc">Walmart.com management & Connect ads</div>
-          </a>
-          <a href="/blog" class="e404-card">
-            <div class="e404-card-icon">📝</div>
-            <div class="e404-card-label">Blog</div>
-            <div class="e404-card-desc">Amazon & Walmart strategy guides</div>
-          </a>
-          <a href="questions" class="e404-card">
-            <div class="e404-card-icon">💬</div>
-            <div class="e404-card-label">FAQ</div>
-            <div class="e404-card-desc">Straight answers to common questions</div>
-          </a>
-          <a href="marketplace-agency-pricing" class="e404-card">
-            <div class="e404-card-icon">💰</div>
-            <div class="e404-card-label">Agency Pricing</div>
-            <div class="e404-card-desc">What marketplace agencies actually cost</div>
-          </a>
-          <a href="/about" class="e404-card">
-            <div class="e404-card-icon">🏢</div>
-            <div class="e404-card-label">About SellTru</div>
-            <div class="e404-card-desc">Our story, credentials & team</div>
-          </a>
-        </div>
-      </div>
-    </section>
-
   </main>
-
-  <!-- ===== FOOTER ===== -->
   <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

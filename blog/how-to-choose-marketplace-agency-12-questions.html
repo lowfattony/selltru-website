@@ -186,69 +186,7 @@
 }
   </script>
 
-  <!-- Sticky Blog CTA Bar -->
-  <style>
-    #blog-sticky-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 800;
-      background: var(--navy);
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      transform: translateY(100%);
-      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
-      box-shadow: 0 -4px 24px rgba(0,0,0,0.35);
-    }
-    #blog-sticky-bar.bar-visible { transform: translateY(0); }
-    #blog-sticky-bar.bar-hidden { display: none; }
-    .bar-text {
-      color: rgba(255,255,255,0.85);
-      font-size: 14px;
-      font-family: 'Inter',-apple-system,sans-serif;
-      line-height: 1.4;
-    }
-    .bar-text strong { color: var(--white); font-weight: 700; }
-    .bar-cta {
-      display: inline-block;
-      background: var(--orange);
-      color: var(--white);
-      font-family: 'Plus Jakarta Sans',-apple-system,sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 10px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.2s;
-      flex-shrink: 0;
-    }
-    .bar-cta:hover { background: var(--orange-hover); }
-    .bar-dismiss {
-      background: none;
-      border: none;
-      color: rgba(255,255,255,0.45);
-      cursor: pointer;
-      font-size: 20px;
-      line-height: 1;
-      padding: 4px 6px;
-      border-radius: 4px;
-      flex-shrink: 0;
-      transition: color 0.2s;
-    }
-    .bar-dismiss:hover { color: rgba(255,255,255,0.85); }
-    @media (max-width: 600px) {
-      #blog-sticky-bar { flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
-      .bar-text { font-size: 13px; }
-    }
-    @keyframes bar-shake { 0%,100%{transform:translateX(0)} 15%,45%,75%{transform:translateX(-5px)} 30%,60%{transform:translateX(5px)} }
-    .bar-cta-shake { animation:bar-shake 0.55s ease-in-out; }
-  </style>
+
   <!-- OpenAI Ads Pixel -->
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -256,6 +194,8 @@
   </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/guides.css">
+  <script src="/js/guides.js" defer></script>
 </head>
 <body>
 
@@ -264,57 +204,37 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
-  <!-- Sticky Blog CTA Bar -->
-  <div id="blog-sticky-bar" aria-label="Free audit offer">
-    <p class="bar-text">Want a second look at your product page?</p>
-    <a class="bar-cta" href="/#audit">Free AI listing audit →</a>
-    <button class="bar-dismiss" id="bar-close" aria-label="Dismiss">&times;</button>
-  </div>
-  <script>
-    (function(){
-      var bar = document.getElementById('blog-sticky-bar');
-      if (!bar) return;
-      if (sessionStorage.getItem('bar-dismissed') === '1') { bar.classList.add('bar-hidden'); return; }
-      var shown = false;
-      function onScroll() {
-        if (!shown && window.scrollY > 300) {
-          shown = true;
-          bar.classList.add('bar-visible');
-          window.removeEventListener('scroll', onScroll);
-          setTimeout(function(){var btn=bar.querySelector('.bar-cta');if(btn){btn.classList.add('bar-cta-shake');btn.addEventListener('animationend',function(){btn.classList.remove('bar-cta-shake');},{once:true});setTimeout(function(){btn.classList.add('bar-cta-shake');btn.addEventListener('animationend',function(){btn.classList.remove('bar-cta-shake');},{once:true});},8000);}},2500);
-        }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      document.getElementById('bar-close').addEventListener('click', function() {
-        bar.classList.remove('bar-visible');
-        setTimeout(function(){ bar.classList.add('bar-hidden'); }, 350);
-        sessionStorage.setItem('bar-dismissed', '1');
-      });
-    })();
-  </script>
-
 
   <main>
-    <div class="blog-article">
+    <article class="blog-article">
       <div class="st-read" aria-hidden="true"></div>
-
-      <p class="blog-breadcrumb"><a href="/blog">Blog</a> &nbsp;/&nbsp; Amazon Strategy</p>
-      <p class="section-tag blog-tag">Amazon Strategy</p>
-      <h1>Choose a Marketplace Agency: 12 Questions Before You Sign</h1>
-      <div class="blog-meta">
-        <span>By Andrew Deramo</span>
-        <span class="blog-meta-dot"></span>
-        <span>October 27, 2026</span>
-        <span class="blog-meta-dot"></span>
-        <span>10 min read</span>
+      <div class="guide-heading">
+        <nav class="guide-crumb" aria-label="Breadcrumb">
+          <a href="/blog">Field guides</a><span aria-hidden="true">/</span>Agency selection
+        </nav>
+        <h1>Choose a Marketplace Agency: 12 Questions Before You Sign</h1>
+        <p class="guide-summary">Use these questions in a sales meeting to clarify who does the work, what the fee covers and what happens if the relationship ends.</p>
+        <div class="guide-byline">
+          <img src="/img/andrew-avatar.webp" width="44" height="44" alt="">
+          <a href="/about#founder-story">Andrew Deramo</a>
+          <span>October 27, 2026</span><span>10 min read</span>
+        </div>
       </div>
-      <details class="st-toc" hidden><summary>In this guide</summary><nav aria-label="In this guide"></nav></details>
 
-      <p>The sales call is the wrong place to decide. By then someone has already told you they are different, and the agreement in your inbox is where the actual job is defined. These 12 questions are for that document, and for the call you have after you have read it. They are not a second copy of the interview list.</p>
+      <div class="guide-layout">
+        <aside class="guide-rail" aria-label="Article navigation">
+          <details class="st-toc" hidden>
+            <summary>In this guide</summary>
+            <nav aria-label="In this guide"></nav>
+          </details>
+          <a class="guide-tool" href="/marketplace-agency-pricing">Compare agency fees <span aria-hidden="true">→</span></a>
+        </aside>
+        <div class="guide-copy">
+          <p>The sales call is the wrong place to decide. By then someone has already told you they are different, and the agreement in your inbox is where the actual job is defined. These 12 questions are for that document, and for the call you have after you have read it. They are not a second copy of the interview list.</p>
       <p>If you are still picking who to talk to, start with <a href="/blog/how-to-choose-marketplace-agency" class="blog-inline-link">how to choose a marketplace agency</a>. If you want the questions to ask on the first call, with examples of a strong answer and a weak one, use <a href="/blog/questions-to-ask-marketplace-agency" class="blog-inline-link">questions to ask a marketplace agency</a>. This page is the step after both of those: what has to be true before you sign.</p>
       <p>SellTru is an agency, and we publish this. Weigh it the way you would weigh any firm writing about how to hire a firm. The company figures we will cite are the ones already on the site: $150M+ in marketplace sales managed, 200+ brands, 90% retention, a 45% average ACOS reduction in the first 90 days, and membership in the Amazon Ads Partner Network. None of those is a forecast for your catalog.</p>
 
@@ -345,8 +265,6 @@
       <h3>6. Which metric is the retainer judged on?</h3>
       <p>ACOS grades ad-attributed sales. TACoS grades ad spend against total sales, including organic. A contract that promises an ACOS drop, and says nothing about total sales, can be "won" by cutting the campaigns that were feeding rank. Ask which number is in the review: ACOS, TACoS, contribution, or total sales. Ask to see it defined. The 45% average ACOS reduction we publish is a company figure for the first 90 days on the accounts behind that stat. It is not a clause you should let anyone paste into your agreement as a promise.</p>
 
-      <p class="blog-cta-mid"><a class="blog-cta-mid-link" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=how-to-choose-marketplace-agency-12-questions" target="_blank" rel="noopener">Book a free 30-minute strategy call</a></p>
-
       <h3>7. What is the onboarding window, and what happens after it?</h3>
       <p>Marketplace results need time. SellTru uses a 90-day onboarding period, then month to month. Retention after that window is 90%, which is a company figure, not a lock-in. Ask any firm you are comparing: how long is the first term, what notice do you owe, and can you leave if the work is not there? A 12-month contract with no performance exit is a different product from a 90-day start. The fee itself belongs on the <a href="/marketplace-agency-pricing" class="blog-inline-link">Marketplace agency pricing</a> guide, not in a verbal range on the call.</p>
 
@@ -370,7 +288,6 @@
       <p>Bring the draft to someone who runs the channel, not only to counsel. A lawyer will see the term and the liability. They will not see that "optimization" left FBA, account health, and Walmart outside the fee. If you want that read from us, the call is 30 minutes and the audit is free. We will tell you if the scope should be smaller.</p>
       <p>One more filter. Ask whether the person on the sales call is the person who will log in. The interview guide covers how many accounts that manager holds. This question is simpler: will you meet them before you sign, and is their name in the agreement? If the name is "the team," you are buying a queue.</p>
 
-
       <div class="blog-proof-strip reveal">
         <h2>Company figures we will stand behind on a call</h2>
         <div class="blog-proof-grid">
@@ -392,36 +309,29 @@
 
       <hr class="blog-divider">
       <p>Sign the scope you can point at. If the agreement cannot answer these 12 questions, you are not choosing an agency yet. You are choosing a pitch.</p>
-<div class="blog-note reveal"><p>Have experience with this? The SellTru blog accepts guest posts from Amazon sellers, agency pros, and ecommerce operators. <a href="/write-for-us" class="blog-inline-link">See our submission guidelines &rarr;</a></p>
-      </div>
 
-    </div>
-
-    <section class="blog-trust-band" aria-label="Credentials">
-      <div class="container">
-        <div class="trust-badges">
-          <div class="trust-badge"><span class="trust-badge-text">Amazon Ads Partner Network member</span></div><div class="trust-badge"><span class="trust-badge-text">Upwork Top Rated Plus</span></div><div class="trust-badge"><span class="trust-badge-text">$150M+ sales managed</span></div>
         </div>
       </div>
-    </section>
-
-    <section class="cta-section" aria-label="Call to action">
-      <div class="container">
-        <h2>Bring the Scope, or the Lack of One.</h2>
-        <p>Thirty minutes. We will tell you whether the draft matches the work, and whether we should be the ones doing it.</p>
-        <div class="cta-buttons">
-          <a class="btn btn-primary btn-lg" href="/about#contact-form" data-modal-trigger="audit">Get Your Free Audit</a>
-          <a class="btn btn-outline-white btn-lg" href="tel:+19548692034">Call (954) 869-2034</a>
+      <aside class="guide-invite" aria-label="Talk to SellTru">
+        <strong>What is missing from your proposal?</strong>
+        <p>Bring your current scope and budget to a free call. We’ll walk through the work your brand needs and what that might cost.</p>
+        <div><a class="st-action" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=how-to-choose-marketplace-agency-12-questions" target="_blank" rel="noopener">Book a free 30-minute call →</a>
+        <a href="/about#contact-form" data-modal-trigger="audit">Request an account review →</a></div>
+      </aside>
+      <nav class="guide-more" aria-label="Related field guides">
+        <strong>Keep reading</strong>
+        <div>
+          <a href="/blog/how-to-judge-marketplace-agency-reviews"><span>Agency selection</span><strong>How to verify agency reviews</strong><b aria-hidden="true">→</b></a>
+          <a href="/blog/marketplace-agency-vs-in-house"><span>Agency selection</span><strong>Building a team or hiring an agency</strong><b aria-hidden="true">→</b></a>
         </div>
-        <p class="blog-cta-calendly">Prefer a call on the calendar? <a href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=how-to-choose-marketplace-agency-12-questions" target="_blank" rel="noopener">Book a free 30-minute strategy call</a></p>
-      </div>
-    </section>
-
+      </nav>
+      <div class="guide-close"><a href="/blog">← All field guides</a><a href="/write-for-us">Write for SellTru</a></div>
+    </article>
   </main>
 
   <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

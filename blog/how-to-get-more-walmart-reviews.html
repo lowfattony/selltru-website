@@ -124,20 +124,7 @@
   </script>
 
   <!-- Sticky CTA Bar — do not edit -->
-  <style>
-    #blog-sticky-bar { position:fixed;bottom:0;left:0;right:0;z-index:800;background:#0D1B2A;border-top:1px solid rgba(255,255,255,0.08);padding:14px 24px;display:flex;align-items:center;justify-content:center;gap:16px;transform:translateY(100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:0 -4px 24px rgba(0,0,0,0.35); }
-    #blog-sticky-bar.bar-visible { transform:translateY(0); }
-    #blog-sticky-bar.bar-hidden { display:none; }
-    .bar-text { color:rgba(255,255,255,0.85);font-size:14px;font-family:'Inter',-apple-system,sans-serif;line-height:1.4; }
-    .bar-text strong { color:#fff;font-weight:700; }
-    .bar-cta { display:inline-block;background:#FF6B35;color:#fff;font-family:'Plus Jakarta Sans',-apple-system,sans-serif;font-size:14px;font-weight:700;padding:10px 22px;border-radius:8px;text-decoration:none;white-space:nowrap;transition:background 0.2s;flex-shrink:0; }
-    .bar-cta:hover { background:#E55A28; }
-    .bar-dismiss { background:none;border:none;color:rgba(255,255,255,0.45);cursor:pointer;font-size:20px;line-height:1;padding:4px 6px;border-radius:4px;flex-shrink:0;transition:color 0.2s; }
-    .bar-dismiss:hover { color:rgba(255,255,255,0.85); }
-    @media (max-width:600px) { #blog-sticky-bar { flex-wrap:wrap;gap:10px;padding:12px 16px; } .bar-text { font-size:13px; } }
-    @keyframes bar-shake { 0%,100%{transform:translateX(0)} 15%,45%,75%{transform:translateX(-5px)} 30%,60%{transform:translateX(5px)} }
-    .bar-cta-shake { animation:bar-shake 0.55s ease-in-out; }
-  </style>
+
   <!-- OpenAI Ads Pixel -->
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -145,6 +132,8 @@
   </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/guides.css">
+  <script src="/js/guides.js" defer></script>
 </head>
 <body>
 
@@ -152,54 +141,39 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
 
   <!-- Sticky CTA Bar — do not edit -->
-  <div id="blog-sticky-bar" aria-label="Free audit offer">
-    <p class="bar-text">Want a second look at your product page?</p>
-    <a class="bar-cta" href="/#audit">Free AI listing audit →</a>
-    <button class="bar-dismiss" id="bar-close" aria-label="Dismiss">&times;</button>
-  </div>
-  <script>
-    (function(){
-      var bar = document.getElementById('blog-sticky-bar');
-      if (!bar) return;
-      if (sessionStorage.getItem('bar-dismissed') === '1') { bar.classList.add('bar-hidden'); return; }
-      var shown = false;
-      function onScroll() {
-        if (!shown && window.scrollY > 300) { shown = true; bar.classList.add('bar-visible'); window.removeEventListener('scroll', onScroll); setTimeout(function(){var btn=bar.querySelector('.bar-cta');if(btn){btn.classList.add('bar-cta-shake');btn.addEventListener('animationend',function(){btn.classList.remove('bar-cta-shake');},{once:true});setTimeout(function(){btn.classList.add('bar-cta-shake');btn.addEventListener('animationend',function(){btn.classList.remove('bar-cta-shake');},{once:true});},8000);}},2500); }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      document.getElementById('bar-close').addEventListener('click', function() {
-        bar.classList.remove('bar-visible');
-        setTimeout(function(){ bar.classList.add('bar-hidden'); }, 350);
-        sessionStorage.setItem('bar-dismissed', '1');
-      });
-    })();
-  </script>
 
   <main>
-    <div class="blog-article">
+    <article class="blog-article">
       <div class="st-read" aria-hidden="true"></div>
-
-      <p class="blog-breadcrumb"><a href="/blog">← Blog</a> &nbsp;/&nbsp; Walmart</p>
-      <p class="section-tag" style="margin-bottom:12px;">Walmart</p>
-
-      <h1>How to Get More Walmart Reviews (2026 Guide)</h1>
-
-      <div class="blog-meta">
-        <span>By Andrew Deramo</span>
-        <span class="blog-meta-dot"></span>
-        <span>June 2026</span>
-        <span class="blog-meta-dot"></span>
-        <span>10 min read</span>
+      <div class="guide-heading">
+        <nav class="guide-crumb" aria-label="Breadcrumb">
+          <a href="/blog">Field guides</a><span aria-hidden="true">/</span>Walmart growth
+        </nav>
+        <h1>How to Get More Walmart Reviews (2026 Guide)</h1>
+        <p class="guide-summary">Understand which reviews can appear on your items, what syndication requires and how to build early feedback without putting the account at risk.</p>
+        <div class="guide-byline">
+          <img src="/img/andrew-avatar.webp" width="44" height="44" alt="">
+          <a href="/about#founder-story">Andrew Deramo</a>
+          <span>June 2026</span><span>10 min read</span>
+        </div>
       </div>
-      <details class="st-toc" hidden><summary>In this guide</summary><nav aria-label="In this guide"></nav></details>
 
-      <p>If you came from Amazon, you already know the cold-start problem by heart: a brand-new listing with zero reviews barely converts, no matter how good the product is or how sharp the price looks. On Amazon you'd reach for the Vine program to seed those first reviews. So when sellers expand to Walmart and go looking for the Walmart version, most assume it doesn't exist — or that getting reviews on Walmart is slow, expensive, and complicated.</p>
+      <div class="guide-layout">
+        <aside class="guide-rail" aria-label="Article navigation">
+          <details class="st-toc" hidden>
+            <summary>In this guide</summary>
+            <nav aria-label="In this guide"></nav>
+          </details>
+          <a class="guide-tool" href="/#audit">Try the AI listing audit <span aria-hidden="true">→</span></a>
+        </aside>
+        <div class="guide-copy">
+          <p>If you came from Amazon, you already know the cold-start problem by heart: a brand-new listing with zero reviews barely converts, no matter how good the product is or how sharp the price looks. On Amazon you'd reach for the Vine program to seed those first reviews. So when sellers expand to Walmart and go looking for the Walmart version, most assume it doesn't exist — or that getting reviews on Walmart is slow, expensive, and complicated.</p>
 
       <p>It used to be. Not anymore. Walmart now gives sellers several legitimate, compliant ways to build reviews on a new listing — including a Vine-style program and a <strong>free</strong> way to import the reviews you've already earned on your own website. This guide covers every option, the order I'd use them in on a launch, how reviews actually work on Walmart, and how to stay firmly inside Walmart's rules while you do it.</p>
 
@@ -276,11 +250,6 @@
 
       <p>If you'd rather run a structured sampling campaign than manage enrollment yourself, Walmart permits product sampling only through its approved third-party vendors. As of 2026 that approved list includes <strong>Field Agent</strong>, <strong>The Brand Power Company</strong>, and <strong>Bazaarvoice</strong> — and Walmart's Vine-style sampling actually runs through Field Agent. The hard rule with any of them: you can never use Walmart branding in the outreach, and you can never condition the free sample on a positive review. The ask is always for honest feedback, full stop.</p>
 
-
-      <div class="selltru-mid-cta" style="background:rgba(26,86,219,0.06);border-left:3px solid #1A56DB;border-radius:0 10px 10px 0;padding:18px 22px;margin:28px 0;">
-        <p style="margin:0;color:#0D1B2A;font-size:15px;line-height:1.65;"><strong>Want this applied to your account?</strong> <a href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&utm_source=selltru.com&utm_medium=cta&utm_content=how-to-get-more-walmart-reviews" target="_blank" rel="noopener" style="color:#1A56DB;font-weight:700;">Book a free 30-minute strategy call</a> or <a href="/about#contact-form" data-modal-trigger="audit" style="color:#1A56DB;font-weight:700;">get a free audit</a>.</p>
-      </div>
-
       <h2>The order I'd attack reviews on a new launch</h2>
 
       <p>Here's the simple framework I use. The sequence matters as much as the tactics — each step builds the trust the next one needs.</p>
@@ -353,24 +322,31 @@
             <p>Reviews are one piece of Walmart growth. If you are weighing outside help on the whole account, we ranked the <a href="/blog/best-walmart-connect-agencies-2026" style="color:var(--blue);">best Walmart Connect agencies for 2026</a>.</p>
 
       <p>Reviews are step one. The rest of the Walmart channel, from approval to Connect, is on the <a href="/walmart-marketplace-agency" style="color:var(--blue);">Walmart marketplace agency</a> page.</p>
-<div class="blog-cta-box">
-        <h3>Need More Walmart Reviews?</h3>
-        <p>If your listings are stuck at zero reviews or have no clear review strategy, it's hurting both your conversion and your ad performance. SellTru builds compliant, launch-focused review plans using syndication, the Recognized Reviewer program, and Post-Purchase Reviews — so your products have the foundation they need before you spend more on ads.</p>
-        <a class="btn btn-primary" href="/about#contact-form" data-modal-trigger="audit" style="display:inline-block;padding:14px 32px;background:var(--orange);color:#fff;font-weight:700;border-radius:10px;text-decoration:none;font-size:15px;">Book a Walmart Review Strategy Audit</a>
-        <a class="btn btn-primary" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&utm_source=selltru.com&utm_medium=cta&utm_content=how-to-get-more-walmart-reviews" target="_blank" rel="noopener" style="margin-top:12px;margin-left:8px;">Book a free 30-minute strategy call</a>
-      </div>
 
       <!-- Guest post invite — do not edit -->
-      <div style="margin-top:40px;padding:18px 22px 18px 26px;background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #10B981;border-radius:0 12px 12px 0;" class="reveal">
-        <p style="margin:0;font-size:14px;color:#64748B;line-height:1.65;">Have experience with this? The SellTru blog accepts guest posts from Amazon sellers, agency pros, and ecommerce operators. <a href="../write-for-us" style="color:#1A56DB;font-weight:600;text-decoration:none;">See our submission guidelines &rarr;</a></p>
-      </div>
 
-    </div>
+        </div>
+      </div>
+      <aside class="guide-invite" aria-label="Talk to SellTru">
+        <strong>What is holding back your first reviews?</strong>
+        <p>Bring a product link to a free call. Our team will look at the listing with you and help choose the first improvement to test.</p>
+        <div><a class="st-action" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=how-to-get-more-walmart-reviews" target="_blank" rel="noopener">Book a free 30-minute call →</a>
+        <a href="/about#contact-form" data-modal-trigger="audit">Request an account review →</a></div>
+      </aside>
+      <nav class="guide-more" aria-label="Related field guides">
+        <strong>Keep reading</strong>
+        <div>
+          <a href="/blog/how-to-rank-on-walmart-search-2026"><span>Walmart growth</span><strong>Improving Walmart search visibility</strong><b aria-hidden="true">→</b></a>
+          <a href="/blog/how-to-expand-amazon-brand-to-walmart"><span>Walmart growth</span><strong>Expanding an Amazon catalog to Walmart</strong><b aria-hidden="true">→</b></a>
+        </div>
+      </nav>
+      <div class="guide-close"><a href="/blog">← All field guides</a><a href="/write-for-us">Write for SellTru</a></div>
+    </article>
   </main>
 
   <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

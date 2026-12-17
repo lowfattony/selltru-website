@@ -288,7 +288,7 @@ p {
   width: 16%;
 }
 .block {
-  padding-block: clamp(68px, 7vw, 112px);
+  padding-block: clamp(52px, 6vw, 94px);
 }
 #results {
   background: #f1f7fd;
@@ -1648,7 +1648,7 @@ blockquote {
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.55fr 1fr 0.75fr 1fr;
+  grid-template-columns: 1.35fr 1fr 1fr 1fr;
   gap: 4%;
   padding-bottom: 50px;
 }
@@ -1782,3 +1782,17 @@ blockquote {
 }
 #confirmation p { margin: 0 auto 16px; font-size:16px; overflow-wrap:anywhere }
 #restart {display:block;margin:10px auto 0}
+
+#services{align-items:center;grid-template-columns:38% 58%}
+.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.channels>div{border-radius:22px;background:#f4f8ff;padding:clamp(16px,2vw,34px);border:1px solid #dce7f7}
+.channels h3{position:relative;font:750 clamp(24px,2vw,34px)/1 Tight;letter-spacing:-.045em;width:fit-content;margin:0 0 28px}
+.channels svg{position:absolute;top:100%;left:5%;width:90%;height:auto}
+.channels div+div svg{left:105%;top:5%;width:23%}
+.channels a{display:block;padding:15px 0;font-size:16px;border-bottom:1px solid #d9e3f3;color:#223857}
+.channels a:last-child{color:var(--blue);border:0;font-weight:650;padding-bottom:0}
+.channels a:hover,#faq details a{text-decoration:underline;text-underline-offset:4px;color:var(--blue)}
+.team-links{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px}
+#team .team-links a{margin:0}
+@media(max-width:960px){#services{grid-template-columns:100%;gap:25px}}
+@media(max-width:600px){.channels{grid-template-columns:100%}.channels>div{padding:24px}.channels a{padding:11px 0}.channels h3{margin-bottom:18px}}

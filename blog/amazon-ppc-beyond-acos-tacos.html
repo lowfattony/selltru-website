@@ -87,20 +87,7 @@
   </script>
 
   <!-- Sticky CTA Bar — do not edit -->
-  <style>
-    #blog-sticky-bar { position:fixed;bottom:0;left:0;right:0;z-index:800;background:#0D1B2A;border-top:1px solid rgba(255,255,255,0.08);padding:14px 24px;display:flex;align-items:center;justify-content:center;gap:16px;transform:translateY(100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:0 -4px 24px rgba(0,0,0,0.35); }
-    #blog-sticky-bar.bar-visible { transform:translateY(0); }
-    #blog-sticky-bar.bar-hidden { display:none; }
-    .bar-text { color:rgba(255,255,255,0.85);font-size:14px;font-family:'Inter',-apple-system,sans-serif;line-height:1.4; }
-    .bar-text strong { color:#fff;font-weight:700; }
-    .bar-cta { display:inline-block;background:#FF6B35;color:#fff;font-family:'Plus Jakarta Sans',-apple-system,sans-serif;font-size:14px;font-weight:700;padding:10px 22px;border-radius:8px;text-decoration:none;white-space:nowrap;transition:background 0.2s;flex-shrink:0; }
-    .bar-cta:hover { background:#E55A28; }
-    .bar-dismiss { background:none;border:none;color:rgba(255,255,255,0.45);cursor:pointer;font-size:20px;line-height:1;padding:4px 6px;border-radius:4px;flex-shrink:0;transition:color 0.2s; }
-    .bar-dismiss:hover { color:rgba(255,255,255,0.85); }
-    @media (max-width:600px) { #blog-sticky-bar { flex-wrap:wrap;gap:10px;padding:12px 16px; } .bar-text { font-size:13px; } }
-    @keyframes bar-shake { 0%,100%{transform:translateX(0)} 15%,45%,75%{transform:translateX(-5px)} 30%,60%{transform:translateX(5px)} }
-    .bar-cta-shake { animation:bar-shake 0.55s ease-in-out; }
-  </style>
+
   <!-- OpenAI Ads Pixel -->
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -108,6 +95,8 @@
   </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/guides.css">
+  <script src="/js/guides.js" defer></script>
 </head>
 <body>
 
@@ -115,54 +104,39 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
 
   <!-- Sticky CTA Bar — do not edit -->
-  <div id="blog-sticky-bar" aria-label="Free audit offer">
-    <p class="bar-text">Want a second look at your product page?</p>
-    <a class="bar-cta" href="/#audit">Free AI listing audit →</a>
-    <button class="bar-dismiss" id="bar-close" aria-label="Dismiss">&times;</button>
-  </div>
-  <script>
-    (function(){
-      var bar = document.getElementById('blog-sticky-bar');
-      if (!bar) return;
-      if (sessionStorage.getItem('bar-dismissed') === '1') { bar.classList.add('bar-hidden'); return; }
-      var shown = false;
-      function onScroll() {
-        if (!shown && window.scrollY > 300) { shown = true; bar.classList.add('bar-visible'); window.removeEventListener('scroll', onScroll); setTimeout(function(){var btn=bar.querySelector('.bar-cta');if(btn){btn.classList.add('bar-cta-shake');btn.addEventListener('animationend',function(){btn.classList.remove('bar-cta-shake');},{once:true});setTimeout(function(){btn.classList.add('bar-cta-shake');btn.addEventListener('animationend',function(){btn.classList.remove('bar-cta-shake');},{once:true});},8000);}},2500); }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      document.getElementById('bar-close').addEventListener('click', function() {
-        bar.classList.remove('bar-visible');
-        setTimeout(function(){ bar.classList.add('bar-hidden'); }, 350);
-        sessionStorage.setItem('bar-dismissed', '1');
-      });
-    })();
-  </script>
 
   <main>
-    <div class="blog-article">
+    <article class="blog-article">
       <div class="st-read" aria-hidden="true"></div>
-
-      <p class="blog-breadcrumb"><a href="/blog">← Blog</a> &nbsp;/&nbsp; Amazon PPC</p>
-      <p class="section-tag" style="margin-bottom:12px;">Amazon PPC</p>
-
-      <h1>Rethinking Amazon PPC: Beyond ACoS to TACoS for Maximum Profitability</h1>
-
-      <div class="blog-meta">
-        <span>By Andrew Deramo</span>
-        <span class="blog-meta-dot"></span>
-        <span>July 2026</span>
-        <span class="blog-meta-dot"></span>
-        <span>5 min read</span>
+      <div class="guide-heading">
+        <nav class="guide-crumb" aria-label="Breadcrumb">
+          <a href="/blog">Field guides</a><span aria-hidden="true">/</span>Amazon PPC
+        </nav>
+        <h1>Rethinking Amazon PPC: Beyond ACoS to TACoS for Maximum Profitability</h1>
+        <p class="guide-summary">An ad can look expensive while helping a product earn organic sales. Compare the two measures before cutting a campaign that may be working.</p>
+        <div class="guide-byline">
+          <img src="/img/andrew-avatar.webp" width="44" height="44" alt="">
+          <a href="/about#founder-story">Andrew Deramo</a>
+          <span>July 2026</span><span>5 min read</span>
+        </div>
       </div>
-      <details class="st-toc" hidden><summary>In this guide</summary><nav aria-label="In this guide"></nav></details>
 
-      <p>Optimizing to your advertising cost of sale — your ACoS — is the completely wrong way to run Amazon PPC. I say that as someone who has watched hundreds of accounts, and the single most common mistake I see, from solo sellers to brands managing thousands of SKUs, is an obsession with ACoS. It drives me a little crazy, because chasing a lower ACoS is often the very thing keeping an account from scaling. Let me rewire how you think about this, because once the concept clicks, it changes the game.</p>
+      <div class="guide-layout">
+        <aside class="guide-rail" aria-label="Article navigation">
+          <details class="st-toc" hidden>
+            <summary>In this guide</summary>
+            <nav aria-label="In this guide"></nav>
+          </details>
+          <a class="guide-tool" href="/amazon-tacos-calculator">Calculate your TACoS <span aria-hidden="true">→</span></a>
+        </aside>
+        <div class="guide-copy">
+          <p>Optimizing to your advertising cost of sale — your ACoS — is the completely wrong way to run Amazon PPC. I say that as someone who has watched hundreds of accounts, and the single most common mistake I see, from solo sellers to brands managing thousands of SKUs, is an obsession with ACoS. It drives me a little crazy, because chasing a lower ACoS is often the very thing keeping an account from scaling. Let me rewire how you think about this, because once the concept clicks, it changes the game.</p>
 
       <h2>Why ACoS Is the Wrong North Star</h2>
 
@@ -214,24 +188,30 @@
 
       <p>ACoS is a rear-view mirror on one campaign. TACoS is the windshield on your entire business — and profit lives on the back end, not the first click.</p>
 
-      <div class="blog-cta-box">
-        <h3>Is a "bad" ACoS hiding your best campaigns?</h3>
-        <p>We'll audit your account for the high-ACoS campaigns quietly driving down your TACoS — and the low-ACoS ones that aren't building anything. Free, no obligation, done in about 15 minutes.</p>
-        <a class="btn btn-primary" href="/about#contact-form" data-modal-trigger="audit" style="display:inline-block;padding:14px 32px;background:var(--orange);color:#fff;font-weight:700;border-radius:10px;text-decoration:none;font-size:15px;">Get a Free Audit</a>
-        <a class="btn btn-primary" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&utm_source=selltru.com&utm_medium=cta&utm_content=amazon-ppc-beyond-acos-tacos" target="_blank" rel="noopener" style="margin-top:12px;margin-left:8px;">Book a free 30-minute strategy call</a>
-      </div>
-
       <!-- Guest post invite — do not edit -->
-      <div style="margin-top:40px;padding:18px 22px 18px 26px;background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #10B981;border-radius:0 12px 12px 0;" class="reveal">
-        <p style="margin:0;font-size:14px;color:#64748B;line-height:1.65;">Have experience with this? The SellTru blog accepts guest posts from Amazon sellers, agency pros, and ecommerce operators. <a href="../write-for-us" style="color:#1A56DB;font-weight:600;text-decoration:none;">See our submission guidelines &rarr;</a></p>
-      </div>
 
-    </div>
+        </div>
+      </div>
+      <aside class="guide-invite" aria-label="Talk to SellTru">
+        <strong>Is your PPC spend helping total sales?</strong>
+        <p>Bring your monthly sales and ad spend. Our team will help you work through which campaigns to protect and where to look for savings.</p>
+        <div><a class="st-action" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=amazon-ppc-beyond-acos-tacos" target="_blank" rel="noopener">Book a free 30-minute call →</a>
+        <a href="/about#contact-form" data-modal-trigger="audit">Request an account review →</a></div>
+      </aside>
+      <nav class="guide-more" aria-label="Related field guides">
+        <strong>Keep reading</strong>
+        <div>
+          <a href="/blog/amazon-tacos-advertising"><span>Amazon PPC</span><strong>Calculating and interpreting TACoS</strong><b aria-hidden="true">→</b></a>
+          <a href="/blog/how-to-reduce-amazon-acos"><span>Amazon PPC</span><strong>Lowering ACoS without shrinking the budget</strong><b aria-hidden="true">→</b></a>
+        </div>
+      </nav>
+      <div class="guide-close"><a href="/blog">← All field guides</a><a href="/write-for-us">Write for SellTru</a></div>
+    </article>
   </main>
 
   <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

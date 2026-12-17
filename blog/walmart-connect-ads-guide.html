@@ -157,69 +157,7 @@
   <script src="/js/components.js" defer></script>
   <script src="/js/main.js" defer></script>
 
-  <!-- Sticky Blog CTA Bar -->
-  <style>
-    #blog-sticky-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 800;
-      background: #0D1B2A;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      transform: translateY(100%);
-      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
-      box-shadow: 0 -4px 24px rgba(0,0,0,0.35);
-    }
-    #blog-sticky-bar.bar-visible { transform: translateY(0); }
-    #blog-sticky-bar.bar-hidden { display: none; }
-    .bar-text {
-      color: rgba(255,255,255,0.85);
-      font-size: 14px;
-      font-family: 'Inter',-apple-system,sans-serif;
-      line-height: 1.4;
-    }
-    .bar-text strong { color: #fff; font-weight: 700; }
-    .bar-cta {
-      display: inline-block;
-      background: #FF6B35;
-      color: #fff;
-      font-family: 'Plus Jakarta Sans',-apple-system,sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 10px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.2s;
-      flex-shrink: 0;
-    }
-    .bar-cta:hover { background: #E55A28; }
-    .bar-dismiss {
-      background: none;
-      border: none;
-      color: rgba(255,255,255,0.45);
-      cursor: pointer;
-      font-size: 20px;
-      line-height: 1;
-      padding: 4px 6px;
-      border-radius: 4px;
-      flex-shrink: 0;
-      transition: color 0.2s;
-    }
-    .bar-dismiss:hover { color: rgba(255,255,255,0.85); }
-    @media (max-width: 600px) {
-      #blog-sticky-bar { flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
-      .bar-text { font-size: 13px; }
-    }
-    @keyframes bar-shake { 0%,100%{transform:translateX(0)} 15%,45%,75%{transform:translateX(-5px)} 30%,60%{transform:translateX(5px)} }
-    .bar-cta-shake { animation:bar-shake 0.55s ease-in-out; }
-  </style>
+
   <!-- OpenAI Ads Pixel -->
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -227,6 +165,8 @@
   </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/guides.css">
+  <script src="/js/guides.js" defer></script>
 </head>
 <body>
 
@@ -234,77 +174,39 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
-  <!-- Sticky Blog CTA Bar -->
-  <div id="blog-sticky-bar" aria-label="Free audit offer">
-    <p class="bar-text">Want a second look at your product page?</p>
-    <a class="bar-cta" href="/#audit">Free AI listing audit →</a>
-    <button class="bar-dismiss" id="bar-close" aria-label="Dismiss">&times;</button>
-  </div>
-  <script>
-    (function(){
-      var bar = document.getElementById('blog-sticky-bar');
-      if (!bar) return;
-      if (sessionStorage.getItem('bar-dismissed') === '1') { bar.classList.add('bar-hidden'); return; }
-      var shown = false;
-      function onScroll() {
-        if (!shown && window.scrollY > 300) {
-          shown = true;
-          bar.classList.add('bar-visible');
-          window.removeEventListener('scroll', onScroll);
-          setTimeout(function(){var btn=bar.querySelector('.bar-cta');if(btn){btn.classList.add('bar-cta-shake');btn.addEventListener('animationend',function(){btn.classList.remove('bar-cta-shake');},{once:true});setTimeout(function(){btn.classList.add('bar-cta-shake');btn.addEventListener('animationend',function(){btn.classList.remove('bar-cta-shake');},{once:true});},8000);}},2500);
-        }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      document.getElementById('bar-close').addEventListener('click', function() {
-        bar.classList.remove('bar-visible');
-        setTimeout(function(){ bar.classList.add('bar-hidden'); }, 350);
-        sessionStorage.setItem('bar-dismissed', '1');
-      });
-    })();
-  </script>
 
   <main>
-    <div class="blog-article">
+    <article class="blog-article">
       <div class="st-read" aria-hidden="true"></div>
-
-      <p class="blog-breadcrumb"><a href="/blog">← Blog</a> &nbsp;/&nbsp; Walmart Marketplace</p>
-
-      <p class="section-tag" style="margin-bottom:12px;">Walmart Marketplace</p>
-      <h1>Walmart Connect Ads Guide (2026): How the Platform Works, Campaign Setup, and Optimization</h1>
-      <div class="blog-meta">
-        <span>By Andrew Deramo</span>
-        <span class="blog-meta-dot"></span>
-        <span>May 2026</span>
-        <span class="blog-meta-dot"></span>
-        <span>22 min read</span>
+      <div class="guide-heading">
+        <nav class="guide-crumb" aria-label="Breadcrumb">
+          <a href="/blog">Field guides</a><span aria-hidden="true">/</span>Walmart Connect
+        </nav>
+        <h1>Walmart Connect Ads Guide (2026): How the Platform Works, Campaign Setup, and Optimization</h1>
+        <p class="guide-summary">Work through ad formats, campaign setup, keyword selection and bidding. Then use the reporting checklist to decide when to adjust spend.</p>
+        <div class="guide-byline">
+          <img src="/img/andrew-avatar.webp" width="44" height="44" alt="">
+          <a href="/about#founder-story">Andrew Deramo</a>
+          <span>May 2026</span><span>22 min read</span>
+        </div>
       </div>
-      <details class="st-toc" hidden><summary>In this guide</summary><nav aria-label="In this guide"></nav></details>
 
-      <p>Walmart Connect is the most underused paid advertising channel in e-commerce right now. The platform is real, the traffic is real, and the competition is a fraction of what you face on Amazon. Most brands either aren't running it at all, or they're running it wrong, copying their Amazon campaign structure into Walmart without adjusting for the platform's different mechanics.</p>
+      <div class="guide-layout">
+        <aside class="guide-rail" aria-label="Article navigation">
+          <details class="st-toc" hidden>
+            <summary>In this guide</summary>
+            <nav aria-label="In this guide"></nav>
+          </details>
+          <a class="guide-tool" href="/walmart-connect-calculator">Plan your ad budget <span aria-hidden="true">→</span></a>
+        </aside>
+        <div class="guide-copy">
+          <p>Walmart Connect is the most underused paid advertising channel in e-commerce right now. The platform is real, the traffic is real, and the competition is a fraction of what you face on Amazon. Most brands either aren't running it at all, or they're running it wrong, copying their Amazon campaign structure into Walmart without adjusting for the platform's different mechanics.</p>
 
       <p>This guide covers how Walmart Connect actually works in 2026: the ad types, how the auction functions, campaign structure, keyword strategy, bidding, weekly optimization, and what good performance actually looks like. If you're starting from scratch or trying to fix campaigns that aren't performing, this is the reference.</p>
-
-      <div class="toc">
-        <p class="toc-title">In This Guide</p>
-        <ol>
-          <li><a href="#how-it-works">How Walmart Connect Works (and How It Differs From Amazon)</a></li>
-          <li><a href="#ad-types">The Three Walmart Connect Ad Types</a></li>
-          <li><a href="#cost">How Much Do Walmart Connect Ads Cost?</a></li>
-          <li><a href="#before-you-advertise">Before You Advertise: Listing Quality Requirements</a></li>
-          <li><a href="#campaign-setup">Campaign Setup: Structure for Scale</a></li>
-          <li><a href="#keyword-strategy">Keyword Strategy for Walmart</a></li>
-          <li><a href="#bidding">Bidding Strategy: How to Set Starting Bids</a></li>
-          <li><a href="#optimization">The Weekly Optimization Process</a></li>
-          <li><a href="#track-roas">How to Track and Measure ROAS on Walmart Connect</a></li>
-          <li><a href="#benchmarks">Performance Benchmarks</a></li>
-          <li><a href="#mistakes">Common Mistakes That Drain ROAS</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ol>
-      </div>
 
       <h2 id="how-it-works">How Walmart Connect Works (and How It Differs From Amazon)</h2>
 
@@ -350,7 +252,9 @@
 
       <p><strong>Walmart DSP (off-site)</strong>, Programmatic display ads served across the broader web, powered by Walmart's first-party shopper data. The DSP is Walmart's most powerful upper-funnel tool, it can target people who have visited Walmart.com, purchased in specific categories, or match lookalike audience profiles. Off-site DSP is a scale play, not a starting point. Most brands shouldn't touch DSP until their Sponsored Products foundation is performing well and they have budget to invest in upper-funnel brand building. We go deep on onsite vs. offsite Display, the 2026 self-serve changes, and when it's actually worth running in our <a href="walmart-connect-display-ads" style="color:var(--blue);">Walmart Connect Display Ads guide</a>.</p>
 
-      <table class="compare-table">
+      <div class="guide-table">
+        <div class="guide-scroll" tabindex="0" role="region" aria-label="The Three Walmart Connect Ad Types">
+          <table class="compare-table">
         <thead>
           <tr>
             <th>Ad Type</th>
@@ -392,6 +296,9 @@
           </tr>
         </tbody>
       </table>
+        </div>
+        <span class="guide-hint" hidden>Scroll sideways to compare all columns →</span>
+      </div>
 
       <h2 id="cost">How Much Do Walmart Connect Ads Cost?</h2>
 
@@ -479,11 +386,6 @@
       </ul>
 
       <p>The structural principle: use exact match for your highest-value proven converters, phrase match for category-level coverage, and broad match/auto for ongoing discovery. Don't run all three match types for the same keyword in the same campaign, the match types will compete with each other for the same search terms, making your data unreadable.</p>
-
-
-      <div class="selltru-mid-cta" style="background:rgba(26,86,219,0.06);border-left:3px solid #1A56DB;border-radius:0 10px 10px 0;padding:18px 22px;margin:28px 0;">
-        <p style="margin:0;color:#0D1B2A;font-size:15px;line-height:1.65;"><strong>Want this applied to your account?</strong> <a href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&utm_source=selltru.com&utm_medium=cta&utm_content=walmart-connect-ads-guide" target="_blank" rel="noopener" style="color:#1A56DB;font-weight:700;">Book a free 30-minute strategy call</a> or <a href="/about#contact-form" data-modal-trigger="audit" style="color:#1A56DB;font-weight:700;">get a free audit</a>.</p>
-      </div>
 
       <h2 id="bidding">Bidding Strategy: How to Set Starting Bids</h2>
 
@@ -613,27 +515,32 @@
 
       <p><strong>Do I need WFS for Walmart Connect to work?</strong> WFS is not required, but it improves ad performance. Walmart's algorithm gives preference to WFS items in placement decisions and WFS items display the "Fast Shipping" badge, which improves conversion rate. Non-WFS ads can still run effectively but will typically convert at a lower rate than WFS competitors in the same search results.</p>
 
-      <p style="font-size:15px;color:#64748B;margin-bottom:16px;">Have more questions about Walmart Connect advertising? <a href="/questions#walmart" style="color:var(--blue);font-weight:600;">See our full Walmart FAQ →</a></p>
             <p>If you would rather hand this to someone who runs Walmart Connect daily, we compared the field in our breakdown of the <a href="/blog/best-walmart-connect-agencies-2026" style="color:var(--blue);">best Walmart Connect agencies in 2026</a>.</p>
 
       <p>Connect ads are one piece of the channel. Approval, listings, WFS, and reviews sit with them on the <a href="/walmart-marketplace-agency" style="color:var(--blue);">Walmart marketplace agency</a> page.</p>
-<div class="blog-cta-box">
-        <h3>Want Someone to Run This For You?</h3>
-        <p>We manage Walmart Connect Ads for brands doing $1M to $20M on Walmart.com. Audit, setup, weekly optimization, and monthly reporting, all flat fee, no percentage of spend. Start with a free account review.</p>
-        <a data-modal-trigger="audit" class="btn btn-primary" href="/about#contact-form">Request a Free Walmart Audit</a>
-        <a class="btn btn-primary" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&utm_source=selltru.com&utm_medium=cta&utm_content=walmart-connect-ads-guide" target="_blank" rel="noopener" style="margin-top:12px;margin-left:8px;">Book a free 30-minute strategy call</a>
+          <nav class="guide-references" aria-label="More resources"><a href="/questions#walmart">More questions about Walmart</a></nav>
+        </div>
       </div>
-
-      <div style="margin-top:40px;padding:18px 22px 18px 26px;background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #10B981;border-radius:0 12px 12px 0;" class="reveal">
-        <p style="margin:0;font-size:14px;color:#64748B;line-height:1.65;">Have experience with this? The SellTru blog accepts guest posts from Amazon sellers, agency pros, and ecommerce operators. <a href="../write-for-us" style="color:#1A56DB;font-weight:600;text-decoration:none;">See our submission guidelines &rarr;</a></p>
-      </div>
-
-    </div>
+      <aside class="guide-invite" aria-label="Talk to SellTru">
+        <strong>What should change in your campaigns?</strong>
+        <p>Tell us your average order value and target margin. We’ll work through a starting budget and which Walmart items to test first.</p>
+        <div><a class="st-action" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=walmart-connect-ads-guide" target="_blank" rel="noopener">Book a free 30-minute call →</a>
+        <a href="/about#contact-form" data-modal-trigger="audit">Request an account review →</a></div>
+      </aside>
+      <nav class="guide-more" aria-label="Related field guides">
+        <strong>Keep reading</strong>
+        <div>
+          <a href="/blog/how-to-advertise-on-walmart"><span>Walmart Connect</span><strong>Your first 90 days of Walmart ads</strong><b aria-hidden="true">→</b></a>
+          <a href="/blog/walmart-connect-vs-amazon-ads"><span>Marketplace advertising</span><strong>Comparing Walmart and Amazon advertising</strong><b aria-hidden="true">→</b></a>
+        </div>
+      </nav>
+      <div class="guide-close"><a href="/blog">← All field guides</a><a href="/write-for-us">Write for SellTru</a></div>
+    </article>
   </main>
 
   <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

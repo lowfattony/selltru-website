@@ -23,611 +23,7 @@
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="/css/style.css">
   <script src="/js/components.js" defer></script>
-<style>
 
-/* g-rev4: self-hosted Jakarta 700/800 so headings never hit metric Arial Fallback */
-@font-face{
-  font-family:'Plus Jakarta Sans';
-  font-style:normal;
-  font-weight:700;
-  font-display:optional;
-  src:url('/fonts/plus-jakarta-sans-700.woff2') format('woff2');
-
-  ascent-override:95%;
-  descent-override:24%;
-  line-gap-override:0%;
-  size-adjust:100%;
-}
-@font-face{
-  font-family:'Plus Jakarta Sans';
-  font-style:normal;
-  font-weight:800;
-  font-display:optional;
-  src:url('/fonts/plus-jakarta-sans-800.woff2') format('woff2');
-
-  ascent-override:95%;
-  descent-override:24%;
-  line-gap-override:0%;
-  size-adjust:100%;
-}
-@font-face{
-  font-family:'Plus Jakarta Sans Fallback';
-  src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('sans-serif');
-  size-adjust:105.5%;
-  ascent-override:95%;
-  descent-override:24%;
-  line-gap-override:0%;
-}
-
-:root{
-  --navy:#0D1B2A;--navy-light:#162235;--navy-mid:#1D3045;
-  --blue:#1A56DB;--orange:#FF6B35;--orange-hover:#E55A28;
-  --white:#fff;--font-head:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;
-  --font-body:'Inter',ui-sans-serif,system-ui,sans-serif;
-  --radius-sm:10px;--radius:14px;--radius-lg:20px;--radius-xl:28px;
-  --container:1180px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-html:has(.cx-a), body:has(.cx-a){min-height:0!important;height:auto!important;margin:0;padding:0}
-body:has(.cx-a){
-  font-family:var(--font-body);
-  background:#070B12;color:rgba(255,255,255,.86);
-  line-height:1.6;-webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-.cx-a a{color:inherit;text-decoration:none}
-.cx-a img, .cx-a svg{display:block;max-width:100%}
-.cx-a .cx-wrap{max-width:var(--container);margin:0 auto;padding:0 28px;width:100%;box-sizing:border-box}
-@media(max-width:480px){.cx-a .cx-wrap{padding:0 18px}}
-.cx-a h1,.cx-a h2,.cx-a h3,.cx-a p,.cx-a li,.cx-a a,.cx-a span{
-  overflow-wrap:break-word;word-break:normal;hyphens:manual;
-}
-
-/* Site header/footer cold-load */
-body:has(.cx-a) selltru-header,
-html:has(.cx-a) selltru-header{display:contents}
-body:has(.cx-a) selltru-header:not(:defined){display:contents}
-body:has(.cx-a) selltru-footer:not(:defined),
-body:has(.cx-a) selltru-footer{display:block}
-body:has(.cx-a) selltru-footer .footer,
-body:has(.cx-a) .footer{
-  background:#0D1B2A!important;color:rgba(255,255,255,.55);
-  margin:0!important;min-height:0!important;
-}
-body:has(.cx-a) selltru-footer::after{display:none!important;content:none!important}
-body:has(.cx-a) .footer a{color:rgba(255,255,255,.55)}
-body:has(.cx-a) .footer a:hover{color:#fff}
-body:has(.cx-a) selltru-footer #sticky-strip,
-body:has(.cx-a) #email-bar,
-body:has(.cx-a) #sticky-strip{display:none!important}
-
-/* Sticky (after hero) */
-body:has(.cx-a) #cx-a-sticky{
-  position:fixed;left:0;right:0;bottom:0;z-index:999;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:14px 24px;
-  background:linear-gradient(90deg,#0d1f38 0,#162a48 100%);
-  border-top:3px solid var(--orange);
-  box-shadow:0 8px 24px rgba(0,0,0,.25);
-  transform:translateY(100%);
-  transition:transform .12s cubic-bezier(.16,1,.3,1);
-}
-body:has(.cx-a) #cx-a-sticky.cx-a-sticky-on{transform:translateY(0)}
-body.cx-a-has-sticky-pad{padding-bottom:var(--cx-a-sticky-h, 72px)}
-
-/* g23 sticky clearance: sections clear the sticky band; sticky hides near final CTA */
-.cx-a section.sec,
-.cx-a .cx-a-cta,
-.cx-a h2,
-.cx-a-cta-box {
-  scroll-margin-bottom: calc(var(--cx-a-sticky-h, 72px) + 16px);
-}
-
-/* Reserve sticky height for in-page jumps and keep headings clear of the bar */
-html{scroll-padding-bottom:var(--cx-a-sticky-h, 72px)}
-body:has(.cx-a) .sec,
-body:has(.cx-a) .cx-a-proof,
-body:has(.cx-a) .cx-a-cta,
-body:has(.cx-a) .cx-a-cta-box,
-body:has(.cx-a) #process,
-body:has(.cx-a) #faq,
-body:has(.cx-a) #whats-included,
-body:has(.cx-a) #why-account,
-body:has(.cx-a) footer.footer{
-  scroll-margin-bottom:var(--cx-a-sticky-h, 72px);
-}
-body:has(.cx-a) #cx-a-sticky .cx-a-sticky-copy{min-width:0}
-body:has(.cx-a) #cx-a-sticky .cx-a-sticky-headline{
-  font-family:var(--font-head);font-size:14px;font-weight:800;color:#fff;
-}
-body:has(.cx-a) #cx-a-sticky .cx-a-sticky-sub{font-size:12px;color:rgba(255,255,255,.5)}
-body:has(.cx-a) #cx-a-sticky .cx-a-sticky-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
-body:has(.cx-a) #cx-a-sticky .cx-a-sticky-cta{
-  font-family:var(--font-head);font-size:13px;font-weight:800;
-  background:var(--orange);color:#fff;border:none;border-radius:var(--radius-sm);
-  padding:9px 18px;text-decoration:none;white-space:nowrap;
-}
-body:has(.cx-a) #cx-a-sticky .cx-a-sticky-x{
-  width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);
-  border:none;color:rgba(255,255,255,.4);font-size:14px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-}
-
-@media(max-width:560px){
-  body:has(.cx-a) #cx-a-sticky{padding:12px 16px}
-  body:has(.cx-a) #cx-a-sticky .cx-a-sticky-sub{display:none}
-}
-
-/* Buttons: gold .btn system (h56, pad 14/30, 15/700, radius 10)  -  no one-off pad */
-.cx-a .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  font-family:var(--font-head);font-weight:700;font-size:15px;
-  padding:14px 30px;min-height:56px;height:56px;box-sizing:border-box;
-  border-radius:10px;border:2px solid transparent;cursor:pointer;
-  transition:transform .2s,background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
-.cx-a .btn-primary{background:var(--orange);border-color:var(--orange);color:#fff}
-.cx-a .btn-primary:hover{background:var(--orange-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,107,53,.28)}
-.cx-a .btn-lg{padding:14px 30px;font-size:15px;min-height:56px;height:56px}
-.cx-a .btn-outline-white{background:transparent;border:2px solid rgba(255,255,255,.35);color:#fff;
-  padding:14px 30px;font-size:15px;font-weight:700;border-radius:10px;font-family:var(--font-head);
-  min-height:56px;height:56px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
-
-/* Hero A: dark glow + live ops widget */
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;
-  letter-spacing:.06em;text-transform:uppercase;color:#FFC220;margin-bottom:18px;
-  padding:6px 12px;border-radius:999px;border:1px solid rgba(255,194,32,.25);background:rgba(255,194,32,.06)}
-
-/* Keep .trust-badge for selfcheck; force mockup chip look over global square badge */
-/* Trust pills: same wording every width; mobile 2+1 wrap */
-
-
-/* Dark week widget (distinct from B light board) */
-
-/* Proof band: light surface for contrast rhythm */
-.cx-a-proof{padding:72px 0 64px;background:#F4F6FA;border-top:1px solid #D8DEE8;border-bottom:1px solid #D8DEE8}
-.cx-a-proof-claims{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
-.cx-a-proof-claims .n{font-family:var(--font-head);font-weight:800;font-size:clamp(32px,4vw,44px);letter-spacing:0;color:#0D1B2A;text-align:center}
-.cx-a-proof-claims .l{font-size:13px;color:#4B5563;text-align:center;margin-top:6px}
-.cx-a-logos{display:flex;flex-wrap:wrap;gap:20px 36px;justify-content:space-evenly;align-items:center;margin-bottom:40px}
-.cx-a-logos img{height:30px;width:140px;max-width:140px;aspect-ratio:140/30;object-fit:contain;opacity:1;
-  /* Single slate tone #64748B on #F4F6FA  -  black + white logos */
-  filter:brightness(0) saturate(100%) invert(48%) sepia(12%) saturate(643%) hue-rotate(176deg) brightness(93%) contrast(87%)}
-.cx-a-stat-card{max-width:720px;margin:0 auto;background:#fff;
-  border:1px solid #D8DEE8;border-radius:20px;padding:32px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
-.cx-a-stat-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;align-items:end}
-.cx-a-stat-pair > div{min-width:0}
-.cx-a-stat-value{white-space:nowrap;font-variant-numeric:tabular-nums}
-.cx-a-stat-value{font-family:var(--font-head);font-weight:800;font-size:clamp(36px,5vw,52px);letter-spacing:0;color:#0D1B2A;line-height:1}
-.cx-a-stat-value.up{color:#059669}
-.cx-a-stat-label{margin-top:10px;font-size:14px;font-weight:600;color:#4B5563}
-.cx-a .cx-a-stat-source{grid-column:1/-1;margin:0;font-size:13px;line-height:1.4;color:#6B7280}
-
-/* Sections: more vertical air + clear dividers */
-.cx-a .sec{padding:104px 0;border-top:1px solid rgba(255,255,255,.1)}
-.cx-a .sec-tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
-.cx-a .sec h2{font-family:var(--font-head);font-weight:800;font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:normal;color:#fff;margin:0 0 16px}
-
-/* g-rev4: real Plus Jakarta Sans; no metric Arial fallback on headings */
-.cx-a h1, .cx-a h2, .cx-a h3,
-.cx-a .sec h2, .cx-a .svc-feature h3, .cx-a .bento-card h3, .cx-a .pstep h3,
-.cx-a .cx-a-cta-box h2, .cx-a .faq-intro h2 {
-  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: normal;
-  font-kerning: normal;
-  font-feature-settings: "kern" 1;
-  word-spacing: normal;
-  font-synthesis: none;
-}
-
-/* g-rev4: Plus Jakarta Sans 800 period has ~0.15em left side bearing - pull terminal dots tight (~0.085em; >=0.5px ink, never touch) */
-.h-punct{
-  margin-left:-0.085em;
-  margin-right:0;
-}
-/* DR: even wraps, no hard breaks */
-.cx-a h1,.cx-a h2{text-wrap:balance}
-.cx-a .cx-a-cta-box h2{font-family:var(--font-head);font-weight:800;font-size:clamp(26px,3.2vw,38px);
-  line-height:1.15;letter-spacing:normal;color:#fff;margin:0 0 14px;text-wrap:balance}
-
-
-.cx-a .svc-lead{font-size:18px;font-weight:700;color:#fff;margin:0 0 12px;max-width:36ch;text-wrap:balance}
-
-.cx-a .sec-sub{font-size:16.5px;color:rgba(255,255,255,.72);max-width:58ch;margin:0 0 44px;line-height:1.7}
-.cx-a .sec-sub a{color:#93C5FD;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.cx-a p,.cx-a li{font-size:16.5px;line-height:1.7;color:rgba(255,255,255,.72)}
-
-/* Bento Why cards: raised surface + WCAG AA text */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;align-items:stretch}
-.bento-card{grid-column:span 2;background:#1A2740;
-  border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-lg);padding:26px;min-height:0;height:100%;
-  box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:flex-start}
-.bento-card.wide{grid-column:span 3}
-.bento-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-  margin-bottom:14px;color:#93C5FD;background:rgba(26,86,219,.22);border:1px solid rgba(147,197,253,.35)}
-.bento-icon.orange{color:#FFB38A;background:rgba(255,107,53,.2);border-color:rgba(255,179,138,.4)}
-.bento-card h3{font-family:var(--font-head);font-size:17px;font-weight:700;margin:0 0 8px;color:#FFFFFF;letter-spacing:normal}
-.bento-card p{font-size:16px;color:#D1D9E6;line-height:1.65;margin:0}
-.bento-card a{color:#93C5FD;font-weight:600}
-
-/* Services as horizontal feature list (different from B cards) */
-.svc-feature{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;align-items:start}
-.svc-feature h3{font-family:var(--font-head);font-size:clamp(22px,2.5vw,28px);font-weight:800;color:#fff;margin:0 0 12px;letter-spacing:normal}
-.svc-list{list-style:none;margin:0;padding:0}
-.svc-list li{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:16px;color:rgba(255,255,255,.78)}
-.svc-list li:last-child{border-bottom:0}
-.svc-list .n{font-family:var(--font-head);font-weight:800;font-size:13px;color:var(--orange);min-width:28px;padding-top:2px}
-.svc-item{min-width:0;display:flex;flex-direction:column;gap:4px}
-.svc-title{font-weight:700;color:#fff;font-size:16px;line-height:1.35}
-h3.svc-title{font-family:inherit;font-weight:700;color:#fff;font-size:16px;line-height:1.35;margin:0;}
-.svc-body{font-size:16px;line-height:1.65;color:rgba(255,255,255,.72)}
-.svc-list a{color:#93C5FD;font-weight:600}
-
-/* Process: lighter navy band */
-#process{background:#152338;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
-.process{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step;margin-top:8px}
-.pstep{padding:30px 26px;border-radius:var(--radius-lg);border:1px solid rgba(255,255,255,.14);background:#1C2E48}
-.pstep::before{counter-increment:step;content:counter(step, decimal-leading-zero);font-family:var(--font-head);font-weight:800;font-size:13px;color:var(--orange);display:block;margin-bottom:14px}
-.pstep h3{font-family:var(--font-head);font-size:18px;font-weight:700;margin:0 0 8px;color:#fff;letter-spacing:normal}
-.pstep p{font-size:16px;color:#D1D9E6;margin:0}
-
-/* FAQ: indicators aligned inside each question row */
-.faq-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
-.faq-intro p{color:rgba(255,255,255,.72);margin:12px 0 22px;max-width:36ch;font-size:16.5px}
-.cx-a .faq-intro p a{color:#93C5FD;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.faq-item{border-bottom:1px solid rgba(255,255,255,.12)}
-.faq-q{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;cursor:pointer;
-  font-family:var(--font-head);font-weight:700;font-size:16px;color:#fff;background:none;border:0;width:100%;text-align:left;
-  box-sizing:border-box;overflow:visible}
-.cx-a .faq-q h3{margin:0;font:inherit;flex:1 1 auto;min-width:0;line-height:1.35;color:#fff}
-.cx-a .faq-q:hover h3{color:#fff}
-.cx-a .faq-arrow{flex:0 0 28px;align-self:center;display:inline-flex;align-items:center;justify-content:center;
-  width:28px;min-width:28px;max-width:28px;height:28px;box-sizing:border-box;overflow:hidden;
-  line-height:28px;color:rgba(255,255,255,.75);font-size:0;font-weight:500;margin-left:8px;
-  background:transparent;border-radius:0;transform:none;transition:none}
-.cx-a .faq-arrow::before{content:"+";font-size:18px;line-height:28px;color:rgba(255,255,255,.75)}
-.cx-a .faq-item.open .faq-arrow{background:transparent;color:rgba(255,255,255,.75);transform:none}
-.cx-a .faq-item.open .faq-arrow::before{content:"\2212"}
-.faq-a{display:none;padding:0 0 18px}
-.faq-item.open .faq-a{display:block;max-height:none}
-.faq-a p{font-size:16px;color:rgba(255,255,255,.72);line-height:1.7;margin:0}
-.faq-a a{color:#93C5FD;font-weight:600}
-
-/* CTA + end nav (fills sparse dark band with real page links) */
-.cx-a-cta{padding:56px 0 28px;position:relative;overflow:hidden}
-.cx-a-cta::before{content:"";position:absolute;left:0;right:0;top:-30%;
-  background:radial-gradient(ellipse at 50% 0%,rgba(255,107,53,.16),transparent 55%),
-    radial-gradient(ellipse at 80% 100%,rgba(26,86,219,.18),transparent 50%);pointer-events:none}
-.cx-a-cta-box{position:relative;text-align:center;max-width:720px;margin:0 auto;padding:40px 32px;
-  border-radius:var(--radius-xl);border:1px solid rgba(255,255,255,.1);
-  background:linear-gradient(180deg,rgba(22,34,53,.9),rgba(13,27,42,.95));box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.cx-a-end-nav{position:relative;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;
-  max-width:720px;margin:22px auto 0;padding:0 16px 8px}
-.cx-a-end-nav a{font-size:14px;font-weight:600;color:#E2E8F0;text-decoration:none;
-  padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
-.cx-a-end-nav a:hover{color:#fff;border-color:rgba(255,255,255,.28)}
-body:has(.cx-a) .footer{padding:48px 0 28px !important;min-height:0 !important}
-body:has(.cx-a) .footer-top{gap:32px;padding-bottom:32px;align-items:start}
-.cx-a-cta-box h2{font-family:var(--font-head);font-weight:800;font-size:clamp(26px,3.2vw,38px);
-  line-height:1.15;letter-spacing:normal;color:#fff;margin:0 0 14px}
-.cx-a-cta-box > p{color:rgba(255,255,255,.6);margin:0 auto 28px;font-size:16.5px;max-width:46ch}
-.cx-a-cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-
-@media(max-width:960px){
-  .faq-layout,.svc-feature{grid-template-columns:1fr;gap:32px}
-  .bento-card,.bento-card.wide{grid-column:span 3}
-  .cx-a-proof-claims,.process{grid-template-columns:1fr 1fr}
-  .cx-a .sec{padding:72px 0}
-}
-@media(max-width:720px){
-  /* Mobile: stack week board; Cadence as strip */
-  .cx-a-stat-pair{grid-template-columns:1fr 1fr;gap:16px 20px;align-items:end}
-  .cx-a-stat-value{font-size:clamp(28px,8vw,40px)}
-  .svc-item{display:flex;flex-direction:column;gap:6px}
-  .svc-title{display:block;width:100%}
-  .svc-body{display:block;width:100%}
-}
-
-@media(max-width:560px){
-  .bento-card,.bento-card.wide{grid-column:span 6}
-  .cx-a-proof-claims,.process{grid-template-columns:1fr}
-  /* hero h1 width kept for 3-line cap */
-  .cx-a .btn-primary,.cx-a-cta-actions .btn,.cx-a-cta-actions .btn-outline-white{width:100%;justify-content:center}
-  .cx-a-logos img{height:24px;width:auto}
-}
-
-/* Production: keep Concept A dark with gold page-hero hooks for selfcheck */
-.cta-section.cx-a-cta{ background: transparent; padding: 0; }
-.cta-section.cx-a-cta .cta-calendly-link{ color: var(--white, #fff); font-weight: 700; text-decoration: underline; }
-
-/* DR: help balance avoid single-word last lines on hero/CTA */
-@media (max-width:480px){
-  .cx-a-cta-box h2{font-size:clamp(22px,6vw,28px);max-width:16.5em;margin-left:auto;margin-right:auto}
-}
-@media (min-width:1000px){
-  .cx-a-cta-box h2{max-width:14.5em;margin-left:auto;margin-right:auto}
-}
-
-/* === 9+ Design + Web Review (page-only) === */
-/* Logos: 24px (Web Review; Design asked ~28, using 24), one grey ~60% opacity */
-.cx-a-logos{display:flex;flex-wrap:nowrap;gap:28px 36px;justify-content:space-between;align-items:center;margin:0 auto 40px;max-width:720px}
-.cx-a-logos img,
-.cx-a-logos img.logo-door,
-.cx-a-logos img.logo-avs,
-.cx-a-logos img.logo-vb,
-.cx-a-logos img.logo-nds,
-.cx-a-logos img.logo-light,
-.cx-a-logos img.logo-mint{height:24px !important;width:auto;max-width:140px;object-fit:contain;opacity:.6 !important;
-  filter:brightness(0) saturate(100%) invert(40%) sepia(8%) saturate(500%) hue-rotate(176deg) brightness(95%) contrast(90%) !important}
-@media(max-width:720px){
-  .cx-a-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;justify-items:center;align-items:center;max-width:100%}
-  .cx-a-logos img,.cx-a-logos img.logo-door,.cx-a-logos img.logo-avs,.cx-a-logos img.logo-vb,
-  .cx-a-logos img.logo-nds,.cx-a-logos img.logo-light,.cx-a-logos img.logo-mint{height:24px;max-width:110px;opacity:.6}
-}
-
-/* Proof: center card + claims at same max-width; no inset screenshot (big nums + caption) */
-.cx-a-proof-claims{max-width:720px;margin:0 auto 40px}
-.cx-a-stat-card{max-width:720px;margin:0 auto;background:#fff;border:1px solid #D8DEE8;border-radius:20px;padding:32px;
-  box-shadow:0 8px 24px rgba(0,0,0,.12)}
-.cx-a-stat-source{margin:20px 0 0;font-size:13px;line-height:1.4;color:#6B7280;text-align:center}
-.cx-a-stat-full-link{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:#1A56DB;text-align:center;width:100%}
-.cx-a-stat-value.up{color:var(--orange,#FF6B35)}
-
-/* Section padding scale: 128 @1440 / 72 @390 */
-.cx-a .sec{padding:128px 0;border-top:1px solid rgba(255,255,255,.1)}
-.cx-a-proof{padding:128px 0;background:#F4F6FA;border-top:1px solid #D8DEE8;border-bottom:1px solid #D8DEE8}
-@media(max-width:960px){
-  .cx-a .sec{padding:88px 0}
-  .cx-a-proof{padding:88px 0}
-}
-@media(max-width:480px){
-  .cx-a .sec{padding:72px 0}
-  .cx-a-proof{padding:72px 0}
-}
-
-/* Hero: vertically center board vs copy; soft glow; 32px gap pills->board @390 */
-
-/* Why cards */
-.bento-card{padding:28px;border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.bento-card p{font-size:15px;line-height:1.55;color:#D1D9E6}
-
-/* CTA band */
-.cx-a-cta-box{box-shadow:0 8px 24px rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12)}
-.cx-a-cta-box h2{line-height:1.15;max-width:18em;margin-left:auto;margin-right:auto;width:auto}
-.cx-a-cta-actions{margin-bottom:8px}
-/* Move end-nav pills inside the card */
-.cx-a-cta-box .cx-a-end-nav{margin:16px auto 0;padding:0;max-width:100%}
-.cx-a-cta > .cx-a-end-nav{display:none}
-
-/* FAQ sticky left + +/- match text */
-@media(min-width:961px){
-  .faq-intro{position:sticky;top:96px}
-}
-.cx-a .faq-arrow,.cx-a .faq-arrow::before,
-.cx-a .faq-item.open .faq-arrow,.cx-a .faq-item.open .faq-arrow::before{
-  color:#fff;font-weight:700;opacity:1
-}
-.cx-a .faq-q h3{font-weight:700;color:#fff}
-
-/* Focus-visible rings (brand orange) */
-.cx-a .btn:focus-visible,
-.cx-a a.btn:focus-visible,
-.cx-a .btn-primary:focus-visible,
-.cx-a .btn-outline-white:focus-visible,
-#cx-a-sticky a:focus-visible,
-#cx-a-sticky button:focus-visible,
-.cx-a-sticky a:focus-visible,
-.cx-a-sticky button:focus-visible,
-.cx-a input:focus-visible,
-.cx-a textarea:focus-visible,
-.cx-a select:focus-visible,
-#audit-modal input:focus-visible,
-#audit-modal textarea:focus-visible,
-#audit-modal select:focus-visible,
-#audit-modal button:focus-visible,
-[data-modal] input:focus-visible,
-[data-modal] textarea:focus-visible,
-.modal input:focus-visible,
-.modal textarea:focus-visible,
-.modal button:focus-visible{
-  outline:2px solid var(--orange,#FF6B35);
-  outline-offset:2px
-}
-
-/* Soften heavy shadows / borders on dark cards */
-.pstep,.svc-list li{border-color:rgba(255,255,255,.12)}
-.pstep{box-shadow:none;border:1px solid rgba(255,255,255,.12)}
-.cx-a .btn-primary{box-shadow:0 8px 24px rgba(255,107,53,.28)}
-
-/* Trust row: center; no sep bars (mockup has none) */
-
-/* Footer services: 2-col when capped */
-
-/* Process equal height @390; single accent on numerals */
-@media(max-width:560px){
-  .process{grid-template-columns:1fr;align-items:stretch}
-  .pstep{height:100%;min-height:0;display:flex;flex-direction:column}
-}
-.pstep::before{color:var(--orange,#FF6B35)}
-
-/* PPC services pricing link card */
-.cx-a .svc-pricing-card{display:block;margin-top:20px;padding:16px 18px;border-radius:12px;
-  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);text-decoration:none;max-width:32ch}
-.cx-a .svc-pricing-card strong{display:block;color:#fff;font-size:15px;margin-bottom:4px}
-.cx-a .svc-pricing-card span{display:block;color:rgba(255,255,255,.65);font-size:13px;line-height:1.45}
-.cx-a .svc-pricing-card:hover{border-color:rgba(255,255,255,.28)}
-@media(min-width:961px){
-  .svc-feature{align-items:start}
-}
-
-/* AMS services chip */
-.cx-a .svc-stat-chip{display:inline-block;margin-top:14px;padding:8px 12px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);
-  font-size:13px;font-weight:600;color:rgba(255,255,255,.9);line-height:1.35;max-width:42ch}
-
-/* WMA: narrow H1 column for 3 even lines @1440 */
-@media(min-width:1000px){
-  body:has(.walmart-hero) .hero-grid,
-  .page-hero.walmart-hero .hero-grid{grid-template-columns:.9fr 1.1fr;gap:40px 40px;align-items:center}
-}
-
-
-/* === Design Review r5 (2026-10-30) — page-only === */
-
-/* 1) Services @1440: eyebrow ~12px above H2; top-align left col (no vertical center) */
-#whats-included > .cx-wrap > .sec-tag{
-  margin:0 0 12px !important;
-}
-@media (min-width:961px){
-  .cx-a .svc-feature,
-  .svc-feature{
-    align-items:start !important;
-  }
-  .svc-feature > div:first-child{
-    align-self:start !important;
-    position:sticky;
-    top:96px;
-  }
-}
-
-/* 2) Footer services: single column, no wrap; widen services col */
-
-/* 3) Logo strip @390: 2x2 equal cells (4 logos); optical size around 24px nominal */
-@media (max-width:720px){
-  .cx-a-logos{
-    display:grid !important;
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-    gap:18px 12px !important;
-    justify-items:center !important;
-    align-items:center !important;
-    width:100% !important;
-  }
-  .cx-a-logos img{
-    width:auto !important;
-    max-width:100% !important;
-    object-fit:contain !important;
-    justify-self:center !important;
-  }
-  /* wide wordmarks larger */
-  .cx-a-logos img.logo-door,
-  .cx-a-logos img[alt="Door Daddy"]{height:28px !important;max-width:100% !important}
-  .cx-a-logos img.logo-avs,
-  .cx-a-logos img[alt="Applied Vision Sports"]{height:26px !important;max-width:100% !important}
-  .cx-a-logos img.logo-light,
-  .cx-a-logos img[alt="Light.bio"]{height:26px !important;max-width:100% !important}
-  /* square / compact marks smaller */
-  .cx-a-logos img.logo-vb,
-  .cx-a-logos img[alt="Veeboards"]{height:20px !important;max-width:72px !important}
-  .cx-a-logos img.logo-mint,
-  .cx-a-logos img[alt="Mint"]{height:20px !important;max-width:72px !important}
-  .cx-a-logos img.logo-nds,
-  .cx-a-logos img[alt="NDS"]{height:22px !important;max-width:88px !important}
-  /* default remaining around 24 */
-  .cx-a-logos img:not(.logo-door):not(.logo-avs):not(.logo-vb):not(.logo-nds):not(.logo-light):not(.logo-mint){height:24px !important}
-}
-
-/* Desktop logos stay nominal 24px */
-@media (min-width:721px){
-  .cx-a-logos img,
-  .cx-a-logos img.logo-door,
-  .cx-a-logos img.logo-avs,
-  .cx-a-logos img.logo-vb,
-  .cx-a-logos img.logo-nds,
-  .cx-a-logos img.logo-light,
-  .cx-a-logos img.logo-mint{height:24px !important;width:auto;max-width:140px;object-fit:contain}
-}
-
-/* 4) Why-card body @1440: 15px / 1.55 / pad 28 — win over later rules */
-.cx-a .bento-card,
-.bento-card{
-  padding:28px !important;
-}
-.cx-a .bento-card p,
-.bento-card p{
-  font-size:15px !important;
-  line-height:1.55 !important;
-}
-
-/* 5) Proof caption: 12px @ ~70% opacity, centered under both numbers */
-.cx-a-stat-source,
-.cx-a .cx-a-stat-source{
-  font-size:12px !important;
-  opacity:.7 !important;
-  text-align:center !important;
-  color:#4B5563 !important;
-  margin:14px 0 0 !important;
-  width:100% !important;
-}
-
-/* 6) #39 pricing link card: clearer border + arrow, whole card is link */
-.cx-a .svc-pricing-card,
-a.svc-pricing-card{
-  display:flex !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  gap:12px !important;
-  margin-top:20px !important;
-  padding:16px 18px !important;
-  border-radius:12px !important;
-  border:1px solid rgba(255,255,255,.22) !important;
-  background:rgba(255,255,255,.05) !important;
-  text-decoration:none !important;
-  max-width:34ch !important;
-  transition:border-color .15s ease, background .15s ease;
-}
-.cx-a .svc-pricing-card:hover,
-a.svc-pricing-card:hover{
-  border-color:rgba(255,107,53,.55) !important;
-  background:rgba(255,107,53,.08) !important;
-}
-.cx-a .svc-pricing-card .svc-pricing-copy{flex:1;min-width:0}
-.cx-a .svc-pricing-card strong{display:block;color:#fff;font-size:15px;margin-bottom:4px}
-.cx-a .svc-pricing-card span{display:block;color:rgba(255,255,255,.65);font-size:13px;line-height:1.45}
-.cx-a .svc-pricing-card .svc-pricing-arrow{
-  flex:0 0 auto;
-  color:var(--orange,#FF6B35);
-  font-size:18px;
-  line-height:1;
-  font-weight:700;
-}
-
-/* 7) #40 ACOS chip: 13px + subtle orange-tinted border */
-.cx-a .svc-stat-chip,
-.svc-stat-chip{
-  font-size:13px !important;
-  line-height:1.35 !important;
-  border:1px solid rgba(255,107,53,.35) !important;
-  background:rgba(255,107,53,.08) !important;
-  color:rgba(255,255,255,.92) !important;
-}
-
-
-
-/* === Design Review r6 (2026-10-30) — page-only === */
-/* 1) Logos @390 with 4 marks: centered 2x2 equal cells (keep optical sizes) */
-@media (max-width:720px){
-  .cx-a-logos{
-    display:grid !important;
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-    gap:18px 16px !important;
-    justify-items:center !important;
-    align-items:center !important;
-    width:100% !important;
-    max-width:320px !important;
-    margin-left:auto !important;
-    margin-right:auto !important;
-  }
-}
-/* Optional: sticky CTA under services intro @1440 */
-@media (min-width:901px){
-  .svc-feature > div:first-child .svc-sticky-cta{
-    display:inline-flex !important;
-    margin-top:20px;
-    align-items:center;
-  }
-}
-.svc-sticky-cta{display:none}
-
-</style>
 
 <script type="application/ld+json">
 {
@@ -657,50 +53,42 @@ a.svc-pricing-card:hover{
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What does Amazon account management include?",
+      "name": "Do we keep access to Seller Central?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The day-to-day of a Seller Central or Vendor Central brand: catalog, ads, inventory signals, account health, and a monthly plan. Creative and A+ sit in the same retainer when you want them. We do not sell a separate login for each function."
+        "text": "Yes. Your business retains control of the account. At kickoff we agree on permissions for the work you want us to handle, including Amazon Ads and Brand Registry where needed."
       }
     },
     {
       "@type": "Question",
-      "name": "Who is this for?",
+      "name": "Can you manage Vendor Central too?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Brands doing $1M to $20M a year that want one team on Amazon, and often Walmart too. Below that range we are usually not the right fit. Above it, the work still fits when the catalog is focused."
+        "text": "Yes. We define the vendor responsibilities and reporting separately so that wholesale costs and retail performance are clear."
       }
     },
     {
       "@type": "Question",
-      "name": "How is pricing structured?",
+      "name": "How often will we hear from you?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Flat monthly retainers starting at $3K. Ad spend is paid to Amazon and is separate. We do not bill by the hour. Retainer models are on the pricing guide."
+        "text": "You receive a written update each week and a monthly plan with priorities for the next period. We identify account issues that need a decision from your team."
       }
     },
     {
       "@type": "Question",
-      "name": "Do you take over existing campaigns?",
+      "name": "Can we start with advertising alone?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. We audit live campaigns before we change them. The first weeks are diagnosis and cleanup, not a full rebuild for its own sake."
+        "text": "Yes. If you already have a team covering catalog, operations and inventory, we can focus on managing your advertising campaigns."
       }
     },
     {
       "@type": "Question",
-      "name": "Seller Central and Vendor Central?",
+      "name": "How much does management cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Both. Seller Central is the default for most brands we support. Vendor Central work is scoped separately when you sell 1P. See Vendor Central management."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How fast do we start?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "After the audit and a signed retainer, onboarding is access, a baseline report, and the first 30-day plan. We do not promise overnight rank jumps."
+        "text": "Flat monthly retainers start at $3,000. We typically work with brands doing $1 million to $20 million in annual sales. The scope determines your fee, and you pay ad spend directly to the marketplace."
       }
     }
   ]
@@ -734,186 +122,257 @@ a.svc-pricing-card:hover{
 </script>
 
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/engagements.css">
   <script src="/js/site.js" defer></script>
 </head>
 <body>
-<div class="cx-a" data-audit-marketplace="amazon">
 <a class="st-skip" href="#st-content">Skip to content</a>
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
-<div id="st-content" tabindex="-1"></div>
-
-<main>
+<main class="eg" id="st-content" tabindex="-1">
   <section class="st-hero">
-  <div class="st-layout">
-    <div>
-      <span class="st-kicker">Amazon account management</span>
-      <h1>One team for your <em>entire Amazon account.</em></h1>
-      <p>Your catalog, ads and inventory affect one another. We run them together and show you which decisions changed sales and margin.</p>
-      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="/#audit">Free AI listing audit</a></div>
-    </div>
-    <div class="st-panel st-steps"><span class="st-kicker">Our approach</span><strong>Where we start</strong><ol><li>Check account health and stock</li><li>Review traffic and conversion</li><li>Agree on next week’s priorities</li></ol><a class="st-go" href="/case-studies">See client results →</a></div>
-  </div>
-</section>
-
-  <div class="cx-a-proof" aria-label="SellTru proof">
-    <div class="cx-wrap">
-      <div class="cx-a-proof-claims">
-        <div><div class="n">$150M+</div><div class="l">Sales managed</div></div>
-        <div><div class="n">200+</div><div class="l">Brands supported</div></div>
-        <div><div class="n">90%</div><div class="l">Client retention</div></div>
-      </div>
-      <div class="cx-a-logos" aria-label="Brands SellTru has worked with">
-        <img src="/img/clients/processed/door-daddy.webp" alt="Door Daddy" class="logo-door" width="140" height="30" loading="lazy">
-        <img src="/img/brand-marks/applied-vision-sports.webp" alt="Applied Vision Sports" class="logo-avs" width="140" height="30" loading="lazy">
-        <img src="/img/brand-marks/veeboards.webp" alt="Veeboards" class="logo-vb" width="140" height="30" loading="lazy">
-        <img src="/img/clients/processed/nds-logo.webp" alt="NDS" class="logo-nds" width="140" height="30" loading="lazy">
-</div>
-      <div class="cx-a-stat-card" role="group" aria-label="Amazon Ads ACOS result">
-        <div class="cx-a-stat-pair">
-          <div>
-            <div class="cx-a-stat-value">12.18%</div>
-            <div class="cx-a-stat-label">Account ACOS</div>
-          </div>
-          <div>
-            <div class="cx-a-stat-value">$169,242</div>
-            <div class="cx-a-stat-label">Ad-attributed sales</div>
-          </div>
+    <div class="st-layout">
+      <div>
+        <span class="st-kicker">Amazon account management</span>
+        <h1>One team for your <em>Amazon account.</em></h1>
+        <p>
+          Your catalog, ads and inventory affect one another. We run them together and show you which
+          decisions changed sales and margin.
+        </p>
+        <div class="st-actions">
+          <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a
+          ><a class="st-alt" href="/#audit">Free AI listing audit</a>
         </div>
-        <p class="cx-a-stat-source">Seller Central · Jan 1 to May 11, 2026</p>
-        <a class="cx-a-stat-full-link" href="/img/amazon-account-management-services/amazon-acos-full.webp" target="_blank" rel="noopener">Open full screenshot</a>
-
       </div>
-    </div>
-  </div>
-
-  <section class="sec" id="why-account" aria-label="Why Amazon account management">
-    <div class="cx-wrap">
-      <p class="sec-tag">Why account management</p>
-      <h2>Split Vendors Create Gaps<span class="h-punct">.</span> One Team Closes Them<span class="h-punct">.</span></h2>
-      <p class="sec-sub"><a href="/services">Channel strategy</a> beyond the day-to-day sits on <a href="/amazon-marketing">Amazon marketing</a>. Day-to-day ops live here: what gets checked, who owns the fix, and how you hear about it.</p>
-      <div class="bento">
-        <article class="bento-card"><div class="bento-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506L3 20l.859-3.513a2 2 0 0 1 .506-.854z"/></svg></div><h3>One Team Owns the Channel</h3>
-            <p>Listings, PPC, inventory signals, and account health sit with the same people. You are not bouncing between three vendors who each blame the other.</p></article>
-        <article class="bento-card"><div class="bento-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div><h3>Daily Health, Weekly Moves</h3>
-            <p>Account health, Buy Box, and campaign anomalies get a daily look. Bigger listing and bid changes land on a weekly cadence with a written note.</p></article>
-        <article class="bento-card"><div class="bento-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg></div><h3>Ads and Listings Together</h3>
-            <p>A paid click that lands on a weak listing wastes spend. The same team that writes the page also runs Sponsored Products and Brands.</p></article>
-        <article class="bento-card"><div class="bento-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><h3>Inventory Tied to Demand</h3>
-            <p>Restock and FBA signals feed the ad plan. We do not raise bids into a week where the ASIN will go dark.</p></article>
-        <article class="bento-card"><div class="bento-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div><h3>Reporting You Can Act On</h3>
-            <p>You get the numbers that change a decision: TACOS, organic share, stranded units, and the next three moves. Not a 40-tab dump.</p></article>
-        <article class="bento-card"><div class="bento-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Retention Over Churn</h3>
-            <p>90% client retention. Flat monthly retainers from $3K for brands doing $1M to $20M. Amazon Ads Partner Network member with $150M+ managed across 200+ brands.</p></article>
-      </div>
+      <figure class="st-panel eg-report">
+        <figcaption>
+          <span class="st-kicker">Amazon Ads</span><strong>$169,242</strong>in ad-attributed sales at 12.18%
+          ACOS
+        </figcaption>
+        <div class="eg-chart">
+          <img
+            src="/img/amazon-account-management-services/amazon-acos-full.webp"
+            width="1280"
+            height="493"
+            alt="Amazon Ads performance chart"
+          />
+        </div>
+        <small>One account spent $20,620.68 from January 1 to May 11, 2026.</small>
+        <a
+          class="st-go"
+          href="/img/amazon-account-management-services/amazon-acos-full.webp"
+          target="_blank"
+          rel="noopener"
+          >Open full report image →</a
+        >
+      </figure>
     </div>
   </section>
-
-  <section class="sec" id="whats-included" aria-label="What is included">
-    <div class="cx-wrap">
-      <p class="sec-tag">Services</p>
-      <div class="svc-feature">
+  <div class="eg-trust eg-wrap">
+    <span><b>$150M+</b> Sales managed</span><span><b>200+</b> Brands supported</span
+    ><span><b>90%</b> Client retention</span
+    ><a class="st-go" href="/case-studies">View case studies <span aria-hidden="true">→</span></a>
+  </div>
+  <section class="eg-band eg-scope" id="whats-included">
+    <div class="eg-wrap eg-split">
+      <div id="why-account">
         <div>
-          <h2>Amazon Account Management Services<span class="h-punct">.</span></h2>
-          <p class="sec-sub svc-lead">One retainer. One owner for listings, ads, inventory, and health.</p>
-          <p class="sec-sub" style="margin-bottom:0">SellTru runs Seller Central for brands doing $1M to $20M. See the <a href="/marketplace-agency-pricing">pricing guide</a>.</p>
-          <p class="svc-stat-chip">Average ACOS drop of 45% in 90 days across the book.</p>
-          <a class="btn btn-primary svc-sticky-cta" href="/about#contact-form" data-modal-trigger="audit">Get Your Free Amazon Audit</a>
+          <span class="st-kicker">Working with SellTru</span>
+          <h2>Your Amazon team’s weekly priorities</h2>
+          <p>
+            We watch account health daily and review ads, listings and inventory together each week. You get
+            the changes in writing, with the next action and who owns it.
+          </p>
         </div>
-        <ul class="svc-list">
-          <li><span class="n">01</span><div class="svc-item"><h3 class="svc-title">Seller Central Ops</h3><span class="svc-body">Catalog hygiene, suppressed listings, policy flags, and tickets that keep the account healthy.</span></div></li>
-          <li><span class="n">02</span><div class="svc-item"><h3 class="svc-title">Advertising Management</h3><span class="svc-body">Sponsored Products, Brands, and Display with TACOS targets.</span></div></li>
-          <li><span class="n">03</span><div class="svc-item"><h3 class="svc-title">Listing and Content</h3><span class="svc-body">Titles, bullets, images, A+, and <a href="/blog/amazon-keyword-research-guide" style="color:#93C5FD;font-weight:600;text-decoration:underline;text-underline-offset:3px">backend terms</a>. Full rewrites live on listing optimization.</span></div></li>
-          <li><span class="n">04</span><div class="svc-item"><h3 class="svc-title">Inventory and FBA</h3><span class="svc-body">Restock planning and shipment timing tied to the ad plan so you do not buy rank you cannot supply.</span></div></li>
-          <li><span class="n">05</span><div class="svc-item"><h3 class="svc-title">Brand and Account Health</h3><span class="svc-body">Hijacker signals, Brand Registry tools, and suspension risk watched with the same weekly cadence.</span></div></li>
-          <li><span class="n">06</span><div class="svc-item"><h3 class="svc-title">Monthly Strategy</h3><span class="svc-body">A written plan for the next month: what to push, what to cut, and what to test. Flat retainer.</span></div></li>
-        </ul>
+        <div class="eg-summary">
+          <strong>Your first month</strong>
+          <p>
+            We confirm access, record health and sales metrics, then assign the three most urgent fixes. Your
+            first monthly plan shows what changed and what we’ll test next.
+          </p>
+        </div>
+        <a class="st-go" href="/services">Compare all services <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="eg-work">
+        <article>
+          <span aria-hidden="true">01</span>
+          <div>
+            <h3>Account health</h3>
+            <p>
+              We track suppressed offers, policy warnings and unexpected changes to the Featured Offer. We
+              open support cases and follow them through resolution.
+            </p>
+            <a class="st-go" href="/amazon-brand-protection-services"
+              >Brand protection <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </article>
+        <article>
+          <span aria-hidden="true">02</span>
+          <div>
+            <h3>Catalog and content</h3>
+            <p>
+              We check variation families, titles, images and search terms. A+ content and full creative
+              updates can be included in your plan.
+            </p>
+            <a class="st-go" href="/blog/amazon-keyword-research-guide"
+              >Keyword research guide <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </article>
+        <article>
+          <span aria-hidden="true">03</span>
+          <div>
+            <h3>Advertising</h3>
+            <p>
+              Our specialists review bids, budgets and search terms against total sales to see whether paid
+              growth is improving the account’s economics.
+            </p>
+            <a class="st-go" href="/amazon-ppc-management"
+              >Amazon PPC management <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </article>
+        <article>
+          <span aria-hidden="true">04</span>
+          <div>
+            <h3>Inventory and FBA</h3>
+            <p>
+              We flag stranded units, compare sell-through with inbound shipments and plan around the dates
+              stock will actually be available.
+            </p>
+            <a class="st-go" href="/amazon-fba-management-services"
+              >How we manage FBA <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </article>
       </div>
     </div>
   </section>
-
-  <section class="sec" id="process" aria-label="Process">
-    <div class="cx-wrap">
-      <p class="sec-tag">Process</p>
-      <h2>Here's How Account Management Starts<span class="h-punct">.</span></h2>
-      <div class="process">
-        <div class="pstep"><h3>Free Account Audit</h3>
-            <p>We pull listings, ads, health, and inventory signals. You get a short written read of what is costing you money.</p></div>
-        <div class="pstep"><h3>Access and Baseline</h3>
-            <p>Seller Central, ads, and Brand Registry access. We freeze risky changes until the baseline is clear.</p></div>
-        <div class="pstep"><h3>Operate and Report</h3>
-            <p>Weekly work in the console, a written plan, and the next three moves. You always know who owns the fix.</p></div>
+  <section class="eg-band" id="process">
+    <div class="eg-wrap">
+      <div>
+        <span class="st-kicker">Marketplace AI · Example decision</span>
+        <h2>Your bestseller has a week of stock left.</h2>
+        <p>
+          The next shipment is two weeks away. Sales are strong, but increasing bids could leave your
+          highest-traffic page without an offer.
+        </p>
+      </div>
+      <ol class="eg-process">
+        <li>
+          <h3>Catch the gap</h3>
+          <p>
+            AI compares recent order velocity with available units and expected replenishment dates. The team
+            checks whether inbound stock can arrive sooner.
+          </p>
+        </li>
+        <li>
+          <h3>Protect availability</h3>
+          <p>
+            We reduce discovery spend on the at-risk item and look for an in-stock size or bundle that can
+            meet the same customer need.
+          </p>
+        </li>
+        <li>
+          <h3>Restore the budget</h3>
+          <p>
+            Once Amazon receives the shipment and the offer is live, we restore bids in steps and check margin
+            and conversion against the earlier baseline.
+          </p>
+        </li>
+      </ol>
+      <a class="st-go" href="/#ai">How we use marketplace AI <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="eg-band eg-questions" id="faq">
+    <div class="eg-wrap eg-split">
+      <div>
+        <div>
+          <span class="st-kicker">Amazon accounts</span>
+          <h2>Before you book</h2>
+        </div>
+        <a class="st-go" href="/marketplace-agency-pricing"
+          >See pricing and scope <span aria-hidden="true">→</span></a
+        >
+      </div>
+      <div>
+        <details>
+          <summary>Do we keep access to Seller Central?</summary>
+          <p>
+            Yes. Your business retains control of the account. At kickoff we agree on permissions for the work
+            you want us to handle, including Amazon Ads and Brand Registry where needed.
+          </p>
+        </details>
+        <details>
+          <summary>Can you manage Vendor Central too?</summary>
+          <p>
+            Yes. We define the vendor responsibilities and reporting separately so that wholesale costs and
+            retail performance are clear.
+          </p>
+        </details>
+        <details>
+          <summary>How often will we hear from you?</summary>
+          <p>
+            You receive a written update each week and a monthly plan with priorities for the next period. We
+            identify account issues that need a decision from your team.
+          </p>
+        </details>
+        <details>
+          <summary>Can we start with advertising alone?</summary>
+          <p>
+            Yes. If you already have a team covering catalog, operations and inventory, we can focus on
+            managing your advertising campaigns.
+          </p>
+        </details>
+        <details>
+          <summary>How much does management cost?</summary>
+          <p>
+            Flat monthly retainers start at $3,000. We typically work with brands doing $1 million to $20
+            million in annual sales. The scope determines your fee, and you pay ad spend directly to the
+            marketplace.
+          </p>
+        </details>
       </div>
     </div>
   </section>
-
-  <section class="sec" id="faq" aria-label="Account management FAQ">
-    <div class="cx-wrap faq-layout">
-      <div class="faq-intro">
-        <p class="sec-tag">FAQ</p>
-        <h2>Account Management FAQ<span class="h-punct">.</span></h2>
-        <p>Pricing, rebuilds, and who this is for. Channel ops sit on <a href="/amazon-account-management-services">account management</a>.</p>
-        <a class="btn btn-primary" href="/about#contact-form" data-modal-trigger="audit">Get a free Amazon audit</a>
-      </div>
-      <div class="faq-list">
-
-        <div class="faq-item">
-          <button type="button" class="faq-q"><h3>What does Amazon account management include?</h3><span class="faq-arrow">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>The day-to-day of a Seller Central or Vendor Central brand: catalog, ads, inventory signals, account health, and a monthly plan. Creative and A+ sit in the same retainer when you want them. We do not sell a separate login for each function.</p></div></div>
-        </div>
-<div class="faq-item">
-          <button type="button" class="faq-q"><h3>Who is this for?</h3><span class="faq-arrow">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>Brands doing $1M to $20M a year that want one team on Amazon, and often Walmart too. Below that range we are usually not the right fit. Above it, the work still fits when the catalog is focused.</p></div></div>
-        </div>
-<div class="faq-item">
-          <button type="button" class="faq-q"><h3>How is pricing structured?</h3><span class="faq-arrow">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>Flat monthly retainers starting at $3K. Ad spend is paid to Amazon and is separate. We do not bill by the hour. Retainer models are on the <a href="/marketplace-agency-pricing">pricing guide</a>.</p></div></div>
-        </div>
-<div class="faq-item">
-          <button type="button" class="faq-q"><h3>Do you take over existing campaigns?</h3><span class="faq-arrow">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>Yes. We audit live campaigns before we change them. The first weeks are diagnosis and cleanup, not a full rebuild for its own sake.</p></div></div>
-        </div>
-<div class="faq-item">
-          <button type="button" class="faq-q"><h3>Seller Central and Vendor Central?</h3><span class="faq-arrow">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>Both. Seller Central is the default for most brands we support. Vendor Central work is scoped separately when you sell 1P. See <a href="/amazon-vendor-central-management">Vendor Central management</a>.</p></div></div>
-        </div>
-<div class="faq-item">
-          <button type="button" class="faq-q"><h3>How fast do we start?</h3><span class="faq-arrow">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>After the audit and a signed retainer, onboarding is access, a baseline report, and the first 30-day plan. We do not promise overnight rank jumps.</p></div></div>
-        </div>
+  <section class="eg-band eg-dir">
+    <div class="eg-wrap">
+      <h2>Related services</h2>
+      <div class="eg-links">
+        <a class="st-go" href="/amazon-marketing">Amazon marketing <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-vendor-central-management"
+          >Vendor Central <span aria-hidden="true">→</span></a
+        ><a class="st-go" href="/amazon-listing-optimization-services"
+          >Listing optimization <span aria-hidden="true">→</span></a
+        >
       </div>
     </div>
   </section>
-
-  <section class="cta-section cx-a-cta" aria-label="Amazon account management audit CTA">
-    <div class="cx-wrap">
-      <div class="cx-a-cta-box">
-        <h2>If the Channel Feels Like Three Vendors and No Owner, Start With the Audit<span class="h-punct">.</span></h2>
-        <p>We look at listings, ads, health, and inventory before we talk about a retainer. No pitch decks. No obligation.</p>
-        <div class="cx-a-cta-actions cta-buttons">
-          <a class="btn btn-primary btn-lg" href="/about#contact-form" data-modal-trigger="audit">Get Your Free Amazon Audit</a>
-          <a class="btn btn-outline-white btn-lg" href="tel:+19548692034">Call (954) 869-2034</a>
-        </div>
-        <p class="cta-calendly" style="margin-top:16px;text-align:center"><a class="cta-calendly-link" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=amazon-account-management-services" target="_blank" rel="noopener">Book a free 30-minute strategy call</a></p>
-      <nav class="cx-a-end-nav" aria-label="Page sections">
-        <a href="#whats-included">Services</a>
-        <a href="#process">Process</a>
-        <a href="#faq">FAQ</a>
-        <a href="/about#contact-form" data-modal-trigger="audit">Get a free Amazon audit</a>
-      </nav>
+  <section class="eg-close">
+    <div class="eg-wrap">
+      <div>
+        <span class="st-kicker">Free 30-minute strategy call</span>
+        <h2>What’s taking up your time in Seller Central?</h2>
+        <p>
+          Bring the ASIN or account issue you want off your desk. We’ll identify who can own it and what we’d
+          need to get started.
+        </p>
       </div>
-
+      <div class="st-actions">
+        <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a
+        ><a class="st-alt" href="/about#contact-form">Send a question</a>
+      </div>
     </div>
   </section>
 </main>
-
 <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>
@@ -937,366 +396,6 @@ a.svc-pricing-card:hover{
   <div class="st-bottom"><span>© 2026 SellTru</span><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About us</a><a href="/">Home</a></div>
   <small>Amazon, Amazon Ads, and all related logos are trademarks of Amazon.com, Inc., or its affiliates.</small>
 </footer>
-</div>
-
-<div id="cx-a-sticky" role="complementary" aria-label="Free audit offer">
-  <div class="cx-a-sticky-copy">
-    <div class="cx-a-sticky-headline">Free Amazon audit</div>
-    <div class="cx-a-sticky-sub">We'll find what's costing you. No obligation.</div>
-  </div>
-  <div class="cx-a-sticky-actions">
-    <a class="cx-a-sticky-cta" href="/about#contact-form" data-modal-trigger="audit">Get the free audit</a>
-    <button type="button" class="cx-a-sticky-x" id="cx-a-sticky-x" aria-label="Dismiss">&times;</button>
-  </div>
-</div>
-
-
 <script src="/js/main.js" defer></script>
-
-<script>
-(function () {
-  var KEY = 'strip-dismissed-' + location.pathname;
-  var pastStats = false;
-  var endInView = false;
-  var coverInBand = false;
-  var coverLatched = false;
-  var everShown = false;
-  var shownClean = false;
-  var showStartedAt = 0;
-  var coverIo = null;
-  var coverTargets = null;
-
-  function bar() { return document.getElementById('cx-a-sticky'); }
-
-  function barHeight() {
-    var el = bar();
-    if (!el) return 72;
-    var h = Math.ceil(el.getBoundingClientRect().height || el.offsetHeight || 0);
-    return h > 0 ? h : 72;
-  }
-
-  function publishHeight() {
-    var h = barHeight();
-    document.documentElement.style.setProperty('--cx-a-sticky-h', h + 'px');
-    return h;
-  }
-
-  function setPad(on) {
-    publishHeight();
-    if (on) document.body.classList.add('cx-a-has-sticky-pad');
-    else document.body.classList.remove('cx-a-has-sticky-pad');
-  }
-
-  function coverNow() {
-    var sticky = bar();
-    var h = 72;
-    if (sticky && sticky.classList.contains('cx-a-sticky-on')) {
-      var bh = Math.ceil(sticky.getBoundingClientRect().height || 0);
-      if (bh > 8) h = bh;
-    }
-    var top = window.innerHeight - h;
-    var nodes = criticalNodes();
-    for (var i = 0; i < nodes.length; i++) {
-      var r = nodes[i].getBoundingClientRect();
-      if (!r.width || !r.height) continue;
-      if (r.bottom <= top || r.top >= window.innerHeight) continue;
-      if (r.right <= 0 || r.left >= window.innerWidth) continue;
-      return true;
-    }
-    return false;
-  }
-
-  function shouldShow() {
-    if (sessionStorage.getItem(KEY)) return false;
-    if (!pastStats) {
-      coverLatched = false;
-      everShown = false;
-      shownClean = false;
-      showStartedAt = 0;
-      return false;
-    }
-    if (endInView) return false;
-    var cover = coverInBand || coverNow();
-    if (cover) {
-      if (shownClean) coverLatched = true;
-      return false;
-    }
-    if (coverLatched) return false;
-    return true;
-  }
-
-  var showTimer = null;
-  var SHOW_DEBOUNCE_MS = 180;
-  var DWELL_MS = 1000;
-
-  function apply() {
-    var el = bar();
-    if (!el) return;
-    if (shouldShow()) {
-      var now = performance.now();
-      if (el.classList.contains('cx-a-sticky-on')) {
-        if (showStartedAt && (now - showStartedAt) >= DWELL_MS) shownClean = true;
-        return;
-      }
-      if (showTimer) return;
-      showTimer = setTimeout(function () {
-        showTimer = null;
-        var barEl = bar();
-        if (!barEl || !shouldShow()) return;
-        showStartedAt = performance.now();
-        barEl.classList.add('cx-a-sticky-on');
-        everShown = true;
-        requestAnimationFrame(function () { setPad(true); });
-      }, SHOW_DEBOUNCE_MS);
-    } else {
-      if (showTimer) { clearTimeout(showTimer); showTimer = null; }
-      el.classList.remove('cx-a-sticky-on');
-      showStartedAt = 0;
-      setPad(false);
-      publishHeight();
-    }
-  }
-
-  function bind() {
-    var x = document.getElementById('cx-a-sticky-x');
-    if (!x || x.dataset.bound) return;
-    x.dataset.bound = '1';
-    x.addEventListener('click', function () {
-      var el = bar();
-      if (el) el.classList.remove('cx-a-sticky-on');
-      setPad(false);
-      publishHeight();
-      sessionStorage.setItem(KEY, '1');
-    });
-  }
-
-  function hideEmail() {
-    var e = document.getElementById('email-bar');
-    if (e) e.style.display = 'none';
-    var s = document.getElementById('sticky-strip');
-    if (s) s.style.display = 'none';
-  }
-
-  /* Section-boundary sticky + cover IO with latch hysteresis.
-     Show after stats leave the top; hide at final CTA/footer.
-     Cover uses IntersectionObserver on critical nodes in the sticky band
-     (not per-scroll querySelectorAll). Once cover hits after pastStats,
-     latch hide until the reader scrolls back above the stats. */
-  function bandRootMargin() {
-    var h = barHeight();
-    var top = Math.max(0, window.innerHeight - h - 1);
-    return '-' + top + 'px 0px 0px 0px';
-  }
-
-  function criticalNodes() {
-    var sticky = bar();
-    var sel = 'h2, h3, button, .btn, a.btn, .cx-a-cta-box, .cx-a-stat-card, .cx-a-stat-value';
-    return Array.prototype.filter.call(document.querySelectorAll(sel), function (n) {
-      return !(sticky && sticky.contains(n));
-    });
-  }
-
-  function observeCover() {
-    if (!('IntersectionObserver' in window)) return;
-    if (coverIo) coverIo.disconnect();
-    var seen = new Set();
-    coverIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) seen.add(e.target);
-        else seen.delete(e.target);
-      });
-      coverInBand = seen.size > 0;
-      if (coverInBand && pastStats && !endInView && everShown) coverLatched = true;
-      apply();
-    }, { root: null, rootMargin: bandRootMargin(), threshold: 0 });
-    coverTargets = criticalNodes();
-    coverTargets.forEach(function (n) { coverIo.observe(n); });
-  }
-
-  function observeSections() {
-    var stats = document.querySelector('.cx-a-stat-card') || document.querySelector('.cx-a-proof');
-    var cta = document.querySelector('.cx-a-cta-box');
-    var foot = document.querySelector('footer.footer');
-
-    function fallback() {
-      if (stats) {
-        var sb = stats.getBoundingClientRect().bottom;
-        if (sb <= 48) pastStats = true;
-        else if (sb > 80) pastStats = false;
-      }
-      var end = false;
-      [cta, foot].forEach(function (n) {
-        if (!n) return;
-        var r = n.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) end = true;
-      });
-      endInView = end;
-      /* fallback cover scan only when IO unavailable */
-      var sticky = bar();
-      var h = barHeight();
-      var top = window.innerHeight - h;
-      coverInBand = false;
-      criticalNodes().forEach(function (n) {
-        var r = n.getBoundingClientRect();
-        if (r.bottom <= top || r.top >= window.innerHeight) return;
-        if (r.right <= 0 || r.left >= window.innerWidth) return;
-        coverInBand = true;
-      });
-      if (coverInBand && pastStats && !endInView && everShown) coverLatched = true;
-      apply();
-    }
-
-    if (!('IntersectionObserver' in window)) {
-      window.addEventListener('scroll', fallback, { passive: true });
-      fallback();
-      return;
-    }
-
-    if (stats) {
-      new IntersectionObserver(function (entries) {
-        var e = entries[0];
-        if (!e) return;
-        var bottom = e.boundingClientRect.bottom;
-        /* Hysteresis: latch once the card has nearly left the top; clear only when clearly back */
-        if (bottom <= 48) pastStats = true;
-        else if (bottom > 80) pastStats = false;
-        if (!pastStats) coverLatched = false;
-        apply();
-      }, { threshold: [0, 0.01, 0.1, 1] }).observe(stats);
-    }
-
-    var endBits = { cta: false, footer: false };
-    function syncEnd() {
-      endInView = endBits.cta || endBits.footer;
-      apply();
-    }
-    var endIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        var key = (cta && e.target === cta) ? 'cta' : 'footer';
-        endBits[key] = !!e.isIntersecting;
-      });
-      syncEnd();
-    }, { threshold: [0, 0.01, 0.1], rootMargin: '96px 0px 96px 0px' });
-    if (cta) endIo.observe(cta);
-    if (foot) endIo.observe(foot);
-
-    observeCover();
-
-    /* Light scroll sync for pastStats hysteresis only (not cover). Ensures
-       section-boundary latch keeps up with programmatic/step scrolls. */
-    var scrollEndTimer = null;
-    function onScrollSync() {
-      if (!stats) return;
-      var sb = stats.getBoundingClientRect().bottom;
-      var next = pastStats;
-      if (sb <= 48) next = true;
-      else if (sb > 80) next = false;
-      if (next !== pastStats) {
-        pastStats = next;
-        if (!pastStats) coverLatched = false;
-        apply();
-      } else {
-        var el = bar();
-        if (el && el.classList.contains('cx-a-sticky-on') && showStartedAt &&
-            (performance.now() - showStartedAt) >= 1000) {
-          shownClean = true;
-        }
-      }
-      if (scrollEndTimer) clearTimeout(scrollEndTimer);
-      scrollEndTimer = setTimeout(function () {
-        scrollEndTimer = null;
-        apply();
-      }, 120);
-    }
-    window.addEventListener('scroll', onScrollSync, { passive: true });
-  }
-
-  function boot() {
-    hideEmail();
-    bind();
-    publishHeight();
-    observeSections();
-    apply();
-    window.addEventListener('resize', function () {
-      publishHeight();
-      observeCover();
-      apply();
-    });
-  }
-
-  hideEmail();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
-  window.addEventListener('load', function () { hideEmail(); bind(); publishHeight(); apply(); });
-})();
-</script>
-
-
-
-
-<script>
-/* Page-scoped: Amazon audit modal title + footer year. Does not edit shared components.js.
-   One-shot year/modal fix (no live DOM observer; prior innerHTML loop froze the page). */
-(function () {
-  var AUDIT_TITLE = 'Get a free Amazon audit';
-  var YEAR = String(new Date().getFullYear());
-
-  function fixModal() {
-    var t = document.getElementById('modal-title');
-    if (!t) return;
-    var cur = t.textContent || '';
-    if (cur !== AUDIT_TITLE) t.textContent = AUDIT_TITLE;
-  }
-
-  function fixYear() {
-    var nodes = document.querySelectorAll('footer.footer .footer-bottom p, footer.footer p');
-    nodes.forEach(function (p) {
-      var walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null);
-      var n;
-      while ((n = walk.nextNode())) {
-        var raw = n.nodeValue;
-        if (!raw) continue;
-        var next = raw.replace(/©\s*20\d{2}/g, '© ' + YEAR);
-        if (next !== raw) n.nodeValue = next;
-      }
-    });
-  }
-
-  function runOnce() {
-    fixYear();
-    fixModal();
-  }
-
-  function afterFooter() {
-    var p = (window.customElements && customElements.whenDefined)
-      ? customElements.whenDefined('selltru-footer').catch(function () {})
-      : Promise.resolve();
-    Promise.resolve(p).then(function () {
-      requestAnimationFrame(function () {
-        runOnce();
-        requestAnimationFrame(runOnce);
-      });
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', afterFooter);
-  } else {
-    afterFooter();
-  }
-  window.addEventListener('load', runOnce);
-
-  /* Modal title is set when the dialog opens (shared CE still says Amazon). */
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest) return;
-    if (t.closest('[data-modal-trigger="audit"], [data-modal-trigger="contact"]')) {
-      requestAnimationFrame(fixModal);
-      setTimeout(fixModal, 40);
-    }
-  }, true);
-})();
-</script>
-
 </body>
 </html>

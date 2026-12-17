@@ -56,19 +56,7 @@
     }
   }
   </script>
-  <style>
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.revealed { opacity: 1; transform: none; }
-    .amazon-accent { color: var(--orange); }
-
-    .why-icon svg, .smc-icon svg { width: 22px; height: 22px; display: block; }
-    .why-icon.blue { color: var(--blue); }
-    .why-icon.orange { color: var(--orange); }
-    .why-icon.green { color: var(--blue); }
-    .smc-icon { color: var(--blue); display: flex; align-items: center; }
-    .detail-check svg { width: 14px; height: 14px; display: block; }
-  </style>
-  <script src="/js/components.js" defer></script>
+<script src="/js/components.js" defer></script>
   <!-- OpenAI Ads Pixel -->
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -85,6 +73,7 @@
   }
   </script>
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/marketplace.css">
   <script src="/js/site.js" defer></script>
 </head>
 <body>
@@ -94,320 +83,140 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
 
 
-  <main>
-
-    <!-- ===== PAGE HERO ===== -->
+  <main class="mk amazon-marketing">
     <section class="st-hero">
-  <div class="st-layout">
-    <div>
-      <span class="st-kicker">Amazon management</span>
-      <h1>Grow Amazon sales <em>with margin in mind.</em></h1>
-      <p>Our team uses AI to find wasted ad spend, then checks fees, stock and conversion before moving budget to products that can earn more.</p>
-      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="/#audit">Free AI listing audit</a></div>
-    </div>
-    <a class="st-panel st-report" href="/case-studies#amazon-peak">
-  <span class="st-kicker">Amazon · Client report</span>
-  <strong>$617K in 30 days</strong>
-  <img width="780" height="546" src="/img/amazon-marketing-report.webp" alt="Amazon Seller Central sales by day">
-  <span class="st-go">Read the case study →</span></a>
-  </div>
-</section>
-
-    <!-- ===== STATS BAND ===== -->
-    <div class="stats-band">
-      <div class="container">
-        <div class="stats-inner">
-          <div class="stat-item">
-            <div class="stat-number">$150M+</div>
-            <div class="stat-label">Amazon Sales Managed</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">150+</div>
-            <div class="stat-label">Amazon Brands Served</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">-45%</div>
-            <div class="stat-label">Avg. ACOS Reduction</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">3.2×</div>
-            <div class="stat-label">Avg. Revenue Growth</div>
+      <div class="st-layout">
+        <div>
+          <span class="st-kicker">Amazon marketing agency</span>
+          <h1>Grow Amazon sales <em>with margin in mind.</em></h1>
+          <p>We run Seller Central and Vendor Central for brands doing $1M to $20M a year. Our team uses AI to spot wasted ad spend, then checks fees, stock and conversion before moving your budget.</p>
+          <div class="st-actions">
+            <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+            <a class="st-alt" href="/#audit">Free AI listing audit</a>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- ===== SERVICE CARDS ===== -->
-    <section class="service-detail-section" id="services" aria-label="Amazon services overview">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag">Our Amazon Services</p>
-          <h2 class="section-title">We Handle Every Part of Amazon.</h2>
-          <p class="section-sub">Available individually or as a <a href="/services" style="color:var(--blue);">fully managed end-to-end solution</a>. Most clients do everything, because everything is connected. The day-to-day scope is on <a href="/amazon-account-management-services" style="color:var(--blue);">Amazon account management services</a>. Wholesale 1P accounts are on <a href="/amazon-vendor-central-management" style="color:var(--blue);">Amazon Vendor Central management</a>.</p>
-        </div>
-        <div class="services-cards-grid">
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 20h9"/>
-    <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506L3 20l.859-3.513a2 2 0 0 1 .506-.854z"/>
-  </svg></div>
-            <h3>Listing Optimization</h3>
-            <p>Keyword research, title optimization, bullet points, product descriptions, and backend search terms built to rank and convert, not just look good. See <a href="/amazon-listing-optimization-services" style="color:var(--blue);">Amazon listing optimization services</a>.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="10"/>
-    <circle cx="12" cy="12" r="6"/>
-    <circle cx="12" cy="12" r="2"/>
-  </svg></div>
-            <h3>Amazon PPC &amp; Sponsored Ads</h3>
-            <p>Full Sponsored Products, Sponsored Brands, and Sponsored Display management. We optimize weekly, not quarterly, because the algorithm doesn't wait. Not sure which ad type to prioritize? Read our guide: <a href="blog/amazon-sponsored-products-vs-sponsored-brands" style="color:var(--blue);">Sponsored Products vs. Sponsored Brands →</a> Run a low-margin consumable? See <a href="blog/amazon-ppc-for-beverage-cpg-brands" style="color:var(--blue);">Amazon PPC for beverage &amp; CPG brands →</a></p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
-    <path d="M20 3v4"/>
-    <path d="M22 5h-4"/>
-  </svg></div>
-            <h3>A+ Content &amp; EBC</h3>
-            <p>Premium A+ module design that tells your brand story, answers objections, and converts browsers into buyers. Brands with A+ typically see 10%+ conversion lift. See <a href="/amazon-a-plus-content" style="color:var(--blue);">Amazon A+ content services</a>.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/>
-    <path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9"/>
-    <path d="M12 3v6"/>
-  </svg></div>
-            <h3>Amazon Brand Store</h3>
-            <p>A dedicated Amazon storefront that looks like your brand, not a generic template. Drives repeat visits, loyalty, and higher average order value. See <a href="/amazon-brand-store-design-services" style="color:var(--blue);">Amazon brand store design services</a>.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
-    <path d="m9 12 2 2 4-4"/>
-  </svg></div>
-            <h3>Brand Registry &amp; Protection</h3>
-            <p>Amazon Brand Registry enrollment, hijacker monitoring, and IP violation management. Your brand stays yours. See <a href="/amazon-brand-protection-services" style="color:var(--blue);">Amazon brand protection services</a>.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M16.5 9.4 7.55 4.24"/>
-    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-    <polyline points="3.29 7 12 12 20.71 7"/>
-    <line x1="12" y1="22" x2="12" y2="12"/>
-  </svg></div>
-            <h3>FBA Strategy &amp; Management</h3>
-            <p>FBA setup, inventory forecasting, reorder planning, and stranded listing resolution. No more stockouts. No more suppressed listings killing your rank. New to fulfillment? Start with our <a href="blog/what-is-amazon-fba" style="color:var(--blue);">guide to what Amazon FBA is</a>. For the ongoing work, see <a href="/amazon-fba-management-services" style="color:var(--blue);">Amazon FBA management services</a>.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
-  </svg></div>
-            <h3>Account Health Management</h3>
-            <p>Proactive monitoring of seller health metrics, performance notifications, and rapid response to policy violations before they become account suspensions. Day-to-day operating detail is on <a href="/amazon-account-management-services" style="color:var(--blue);">Amazon account management services</a>. A suspension that has already landed is <a href="/amazon-account-suspension-reinstatement" style="color:var(--blue);">Amazon account reinstatement</a>.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <line x1="12" y1="20" x2="12" y2="10"/>
-    <line x1="18" y1="20" x2="18" y2="4"/>
-    <line x1="6" y1="20" x2="6" y2="16"/>
-  </svg></div>
-            <h3>Analytics &amp; Reporting</h3>
-            <p>Regular reporting on sales, ad performance, search ranking, and competitive positioning. In plain language. No dashboards that require a decoder ring.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
-    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
-    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
-    <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
-  </svg></div>
-            <h3>New Product Launches</h3>
-            <p>Strategic launch sequencing from pre-launch listing optimization to launch-day advertising and early momentum. First 30 days matter more than most brands realize.</p>
-          </div>
-        </div>
+        <a class="st-panel st-report" href="/case-studies#amazon-peak">
+          <span class="st-kicker">Amazon · Client report</span>
+          <strong>$617K in 30 days</strong>
+          <img width="780" height="546" src="/img/amazon-marketing-report.webp" alt="Amazon sales by day">
+          <span class="st-go">See how we moved ad spend →</span>
+        </a>
       </div>
     </section>
-
-    <!-- ===== LISTING OPTIMIZATION DETAIL ===== -->
-    <section class="service-detail-section alt" id="listing-optimization" aria-label="Listing optimization">
-      <div class="container">
-        <div class="detail-grid">
-          <div class="detail-content reveal">
-            <p class="section-tag">Listing Optimization</p>
-            <h2 class="section-title">Listings That Rank.<br>Pages That Convert.</h2>
-            <p class="section-sub">Your Amazon listing is your digital shelf. If it isn't optimized for search AND conversion, you're leaving money on the table every single day.</p>
-            <div class="detail-list">
-              <div class="detail-item">
-                <div class="detail-check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M20 6 9 17l-5-5"/>
-  </svg></div>
-                <div class="detail-item-text">
-                  <h4>Keyword Research &amp; Strategy</h4>
-                  <p>We identify the exact keywords your customers actually use, with Amazon-specific tools and competitor analysis, then prioritize by search volume and buying intent.</p>
-                </div>
-              </div>
-              <div class="detail-item">
-                <div class="detail-check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M20 6 9 17l-5-5"/>
-  </svg></div>
-                <div class="detail-item-text">
-                  <h4>Title, Bullets &amp; Description</h4>
-                  <p>Keyword-rich titles that follow Amazon best practices, benefit-led bullet points, and product descriptions that close the sale. No keyword stuffing. No corporate filler.</p>
-                </div>
-              </div>
-              <div class="detail-item">
-                <div class="detail-check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M20 6 9 17l-5-5"/>
-  </svg></div>
-                <div class="detail-item-text">
-                  <h4>Backend Search Terms</h4>
-                  <p>Full utilization of all backend keyword fields: subject matter, intended use, target audience, and more. Most brands leave these half-empty. We don't.</p>
-                </div>
-              </div>
-              <div class="detail-item">
-                <div class="detail-check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M20 6 9 17l-5-5"/>
-  </svg></div>
-                <div class="detail-item-text">
-                  <h4>Image &amp; Creative Direction</h4>
-                  <p>Guidance on main image, lifestyle shots, infographics, and video. Amazon's algorithm rewards good creative. So do shoppers.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="detail-visual reveal">
-            <p style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-light);margin-bottom:20px;">Listing Performance Impact</p>
-            <div class="metric-card-group">
-              <div class="metric-box">
-                <div class="metric-val green">+68%</div>
-                <div class="metric-lbl">Organic Click-Through Rate</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-val blue">+41%</div>
-                <div class="metric-lbl">Conversion Rate Lift</div>
-              </div>
-            </div>
-            <div class="metric-card-group">
-              <div class="metric-box">
-                <div class="metric-val orange">Top 10</div>
-                <div class="metric-lbl">Avg. Keyword Ranking Achieved</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-val green">+2.8×</div>
-                <div class="metric-lbl">Sales Growth (90 days)</div>
-              </div>
-            </div>
-            <p style="font-size:12px;color:var(--text-light);margin-top:16px;text-align:center;">Average results across SellTru Amazon clients</p>
-          </div>
+    <section class="mk-wrap mk-section" id="services">
+      <div class="mk-intro">
+        <div><span class="st-kicker">Amazon services</span>
+        <h2>What do you need help with?</h2></div>
+        <p>Choose a specific project or work with us across your entire Amazon account. Each service page explains the work involved and what we need from your team.</p>
+      </div>
+      <div class="mk-catalog">
+        <a href="/amazon-account-management-services">
+          <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z M9 4v16 M9 10h11"/></svg>
+          <h3>Account management</h3><p>Get one team to oversee account health, catalog changes and weekly sales decisions.</p>
+        </a>
+        <a href="/amazon-ppc-management">
+          <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10h4v10H4ZM10 20V4h4v16h-4ZM16 20v-7h4v7h-4Z"/></svg>
+          <h3>Sponsored ads</h3><p>See which search terms deserve more budget and which clicks to stop buying.</p>
+        </a>
+        <a href="/amazon-listing-optimization-services">
+          <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z M5 18l6-6 3 3 2-2 4 4 M15 8h.2"/></svg>
+          <h3>Listing optimization</h3><p>Use the words shoppers search for and make size, fit and quantity easy to check.</p>
+        </a>
+        <a href="/amazon-fba-management-services">
+          <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10M8 5l9 5"/></svg>
+          <h3>FBA and inventory</h3><p>Plan inbound shipments against demand, storage fees and receiving delays.</p>
+        </a>
+        <a href="/amazon-brand-protection-services">
+          <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6l9-4ZM8 12l3 3 5-6"/></svg>
+          <h3>Brand protection</h3><p>Monitor listing changes and document suspected violations for Brand Registry.</p>
+        </a>
+        <a href="/amazon-brand-store-design-services">
+          <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16v12H4z M2 9l3-6h14l3 6 M9 21v-7h6v7"/></svg>
+          <h3>Brand Stores</h3><p>Guide shoppers from a Sponsored Brands ad to the right collection and product.</p>
+        </a>
+      </div>
+      <div class="mk-extra"><a class="mk-link" href="/amazon-vendor-central-management">Vendor Central<span aria-hidden="true"> →</span></a><a class="mk-link" href="/amazon-account-suspension-reinstatement">Reinstatement<span aria-hidden="true"> →</span></a><a class="mk-link" href="/amazon-dsp-management">Amazon DSP<span aria-hidden="true"> →</span></a></div>
+    </section>
+    <section id="listing-optimization" class="mk-pale">
+      <div class="mk-wrap mk-section mk-duo">
+        <div>
+          <span class="st-kicker">Amazon listing optimization</span>
+        <h2>What would make a shopper hesitate?</h2>
+          <p>A shopper looking for a leakproof bottle shouldn’t have to read every review to find out whether it fits in a bag. We use AI to group questions, verify the answers against product specs and put the key details where shoppers can see them.</p>
+          <ul class="mk-tests"><li><b>Title</b> Include capacity and lid type.</li><li><b>Images</b> Show the seal, the opening and the dimensions.</li><li><b>A+ content</b> Compare the sizes and explain how to clean the lid.</li></ul>
+          <a class="mk-link" href="/amazon-a-plus-content">Explore A+ content<span aria-hidden="true"> →</span></a>
         </div>
+        <figure class="mk-bottle">
+          <figcaption>Illustrative listing</figcaption>
+          <div class="mk-product">
+            <svg width="148" height="258" viewBox="0 0 148 258" role="img" aria-label="Illustration of a blue bottle with a carry loop">
+              <defs>
+                <linearGradient id="paint"><stop stop-color="#093ab1"/><stop offset=".23" stop-color="#317bff"/><stop offset=".4" stop-color="#286df4"/><stop offset=".81" stop-color="#064ac5"/><stop offset="1" stop-color="#142c84"/></linearGradient>
+                <linearGradient id="lid"><stop stop-color="#061530"/><stop offset=".3" stop-color="#364363"/><stop offset=".9" stop-color="#081633"/></linearGradient>
+              </defs>
+              <g transform="rotate(9 74 129)">
+                <path d="M53 38V26a21 21 0 0142 0v12" fill="none" stroke="#15264a" stroke-width="9"/>
+                <path d="M42 56h64v6q19 10 19 31v135q0 21-18 21H41q-18 0-18-21V93q0-22 19-31Z" fill="url(#paint)"/>
+                <rect x="37" y="31" width="74" height="28" rx="6" fill="url(#lid)"/>
+                <path d="M42 61h64" stroke="#dae5f2" stroke-width="4"/>
+                <path d="M49 144l17-15 8 8 10-9 15 16" fill="none" stroke="white" stroke-width="4"/>
+              </g>
+            </svg>
+            <div>
+              <h3>Insulated water bottle</h3>
+              <p>24 oz · Leakproof lid</p>
+              <dl>
+                <dt>Material</dt><dd>Stainless steel</dd>
+                <dt>Color</dt><dd>Ocean blue</dd>
+              </dl>
+            </div>
+          </div>
+          <div class="mk-question"><b>Shopper question</b>“Can I put it in my bag without it leaking?”</div>
+        </figure>
       </div>
     </section>
-
-    <!-- ===== PPC DETAIL ===== -->
-    <section class="service-detail-section" id="ppc" aria-label="Amazon PPC advertising">
-      <div class="container">
-        <div class="detail-grid reverse">
-          <div class="detail-content reveal">
-            <p class="section-tag">Amazon Advertising</p>
-            <h2 class="section-title">PPC That Drives Revenue,<br>Not Just Clicks.</h2>
-            <p class="section-sub">Amazon is increasingly pay-to-play. We build and manage campaigns that put your products in front of ready-to-buy shoppers while keeping ACOS in check. We check the numbers every week, not once a quarter.</p>
-            <div class="detail-list">
-              <div class="detail-item">
-                <div class="detail-check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M20 6 9 17l-5-5"/>
-  </svg></div>
-                <div class="detail-item-text">
-                  <h4>Sponsored Products Campaigns</h4>
-                  <p>Auto and manual campaigns structured for discovery and profitability, with continuous keyword harvesting and bid optimization. No set-and-forget.</p>
-                </div>
-              </div>
-              <div class="detail-item">
-                <div class="detail-check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M20 6 9 17l-5-5"/>
-  </svg></div>
-                <div class="detail-item-text">
-                  <h4>Sponsored Brands &amp; Video</h4>
-                  <p>Top-of-search placement for brand awareness and new customer acquisition. Video ads that stop the scroll. We build the strategy and manage the spend.</p>
-                </div>
-              </div>
-              <div class="detail-item">
-                <div class="detail-check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M20 6 9 17l-5-5"/>
-  </svg></div>
-                <div class="detail-item-text">
-                  <h4>Sponsored Display Retargeting</h4>
-                  <p>Reach customers who viewed your products on Amazon and off, to recapture lost sales and grow repeat purchase rates without burning budget on cold traffic.</p>
-                </div>
-              </div>
-              <div class="detail-item">
-                <div class="detail-check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M20 6 9 17l-5-5"/>
-  </svg></div>
-                <div class="detail-item-text">
-                  <h4>Weekly Bid &amp; Budget Management</h4>
-                  <p>Every week we pull the data, find what's working, cut what isn't, and adjust. Small consistent improvements compound fast at scale.</p>
-                  <p>The weekly cadence, the retainer, and who it fits are on the <a href="/amazon-ppc-management" style="color:var(--blue);">Amazon PPC management</a> page. South Florida brands can also start at the <a href="/marketplace-agency-fort-lauderdale" style="color:var(--blue);">Fort Lauderdale office</a>.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="detail-visual dark reveal">
-            <p style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:20px;">Ad Performance Dashboard</p>
-            <div class="metric-card-group">
-              <div class="metric-box dark-bg">
-                <div class="metric-val white">45%</div>
-                <div class="metric-lbl light">average ACOS drop in 90 days</div>
-              </div>
-              <div class="metric-box dark-bg">
-                <div class="metric-val green">5.4×</div>
-                <div class="metric-lbl light">ROAS</div>
-              </div>
-            </div>
-            <div class="metric-card-group">
-              <div class="metric-box dark-bg">
-                <div class="metric-val orange">$48K</div>
-                <div class="metric-lbl light">Monthly Ad Revenue</div>
-              </div>
-              <div class="metric-box dark-bg">
-                <div class="metric-val green">+122%</div>
-                <div class="metric-lbl light">YoY Revenue Growth</div>
-              </div>
-            </div>
-            <p style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:16px;text-align:center;">Sample client dashboard. Results vary</p>
-          </div>
-        </div>
+    <section id="ppc" class="mk-wrap mk-section mk-duo mk-reverse">
+      <div>
+        <span class="st-kicker">Sponsored Products</span>
+        <h2>Which campaign should get the next $100?</h2>
+        <p>A higher return on ad spend can hide a lower profit. In this example, a $100 investment in campaign B earns more after variable costs, even though A generates more sales.</p>
+        <a class="mk-link" href="/amazon-tacos-calculator">Calculate your own TACoS<span aria-hidden="true"> →</span></a>
+      </div>
+      <figure class="mk-budget">
+          <figcaption>Example · $100 in ad spend per campaign</figcaption>
+          <table>
+            <thead><tr><td></td><th scope="col">A</th><th scope="col">B</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Sales from ads</th><td>$500</td><td>$400</td></tr>
+              <tr><th scope="row">Margin before ads</th><td>25%</td><td>40%</td></tr>
+              <tr><th scope="row">After ad spend</th><td>$25</td><td><strong>$60</strong></td></tr>
+            </tbody>
+          </table>
+          <p>At these margins, B leaves $35 more to cover overhead and profit. Check inventory and the cost of the next click before raising bids.</p>
+        </figure>
+    </section>
+    <section class="mk-wrap mk-duo mk-reading">
+      <h2>More on Amazon</h2>
+      <div class="mk-directory"><a href="/blog/amazon-sponsored-products-vs-sponsored-brands"><b>Sponsored Products or Sponsored Brands?</b></a><a href="/blog/amazon-ppc-for-beverage-cpg-brands"><b>How pack sizes affect ad strategy</b></a><a href="/blog/what-is-amazon-fba"><b>When to use Fulfillment by Amazon</b></a></div>
+    </section>    <section class="mk-close">
+      <div class="mk-wrap">
+        <div><span class="st-kicker">Free account review</span><h2>Which ASIN should we review first?</h2><p>Pick a product that gets traffic but falls short of your sales or margin target. We’ll look for the first change worth testing.</p></div>
+        <div><a class="st-action" data-modal-trigger="audit" href="/about#contact-form">Request an Amazon audit →</a>
+        <a class="mk-link" href="https://calendly.com/andrewd3/30min">Book a 30-minute call →</a></div>
       </div>
     </section>
-
-    <!-- ===== CTA ===== -->
-    <section class="cta-section" aria-label="Amazon audit CTA">
-      <div class="container">
-        <h2>Let's Pull Up Your Account and See What's Happening.</h2>
-        <p>Free audit. No sales script. We'll look at your listings, ad campaigns, account health, and competitive landscape, and tell you exactly what's costing you money.</p>
-        <div class="cta-buttons">
-          <a data-modal-trigger="audit" class="btn btn-primary btn-lg" href="/about#contact-form">Request Your Free Audit</a>
-          <a class="btn btn-outline-white btn-lg" href="tel:+19548692034">Call (954) 869-2034</a>
-        </div>
-        <p style="margin-top:18px; font-size:15px; color:rgba(255,255,255,0.55);">
-          Prefer a call on the calendar?
-          <a href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=amazon-marketing" target="_blank" rel="noopener" style="color:var(--white); font-weight:700; text-decoration:underline;">Book a free 30-minute strategy call</a>
-        </p>
-      </div>
-    </section>
-
   </main>
 
   <!-- ===== FOOTER ===== -->
   <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

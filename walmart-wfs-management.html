@@ -23,30 +23,6 @@
   <meta property="og:image" content="https://selltru.com/img/og-image.png">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.revealed { opacity: 1; transform: none; }
-    .page-hero.walmart-hero {
-      background: linear-gradient(150deg, #001E6C 0%, #003087 50%, #0041A8 100%);
-    }
-    .walmart-hero .page-hero-bg {
-      background: radial-gradient(ellipse at 80% 40%, rgba(255,194,32,0.12) 0%, transparent 50%),
-                  radial-gradient(ellipse at 10% 80%, rgba(0,48,135,0.6) 0%, transparent 50%);
-    }
-    .stats-band.walmart-band {
-      background: linear-gradient(135deg, #003087 0%, #0052CC 100%);
-    }
-    .walmart-tag { color: #0052CC; }
-
-    .why-icon svg, .smc-icon svg { width: 22px; height: 22px; display: block; }
-    .why-icon.blue { color: var(--blue); }
-    .why-icon.orange { color: var(--orange); }
-    .why-icon.green { color: var(--blue); }
-    .smc-icon { color: var(--blue); display: flex; align-items: center; }
-    .page-hero a.link-on-dark { color: var(--white); font-weight: 700; }
-.cta-section a.cta-calendly-link { color: var(--white); font-weight: 700; text-decoration: underline; }
-    .page-hero .trust-badge-wmt .trust-badge-text { color: var(--white); }
-  </style>
   <script src="/js/components.js" defer></script>
   <script>
     !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
@@ -81,42 +57,42 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "What does Walmart Fulfillment Services do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Walmart stores eligible inventory and ships customer orders. Our team coordinates the seller-side work, including enrollment, shipment plans and replenishment."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "What are WFS fees?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Fulfillment, storage, and nothing to enroll. The WFS guide puts fulfillment about 15% below FBA for most products around one pound and up, storage at $0.75 per cubic foot year-round, and no inbound placement fee. FBA peak storage in that comparison is about $2.40 per cubic foot from October to December. There is no setup fee and no monthly fee to enroll. Confirm the current rate card in Seller Center before you model it. We do not publish a calculator."
+        "text": "Charges depend on the item, including its packaged weight and dimensions, how long it stays in storage and any applicable extra fees. We check current fees against your actual cost per order."
       }
     },
     {
       "@type": "Question",
-      "name": "Is WFS worth it?",
+      "name": "Can I use my Amazon FBA inventory?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For a brand that can replenish a second pool of inventory, and that has items Walmart shoppers will reorder, usually yes. The badge, the 2-day tag, and Walmart's reported conversion gap versus seller-fulfilled items are why the guide recommends it. It is not worth it for a SKU you cannot keep in stock, or for a price Walmart is already suppressing. We will say that on the audit."
+        "text": "FBA and WFS are separate networks. We plan quantities for each channel and help coordinate any required inventory movement with your warehouse."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I use FBA inventory?",
+      "name": "Does WFS guarantee the Buy Box?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Units in FBA stay in Amazon's warehouses. WFS needs its own shipment. Converting the Walmart listing does not move Amazon inventory, and it does not put stock in a Walmart building. The FBA management page is where the two pools get planned so one channel is not emptied to feed the other."
+        "text": "No. Fast, reliable delivery and stock availability can make your offer more competitive. Price and other offer details also matter."
       }
     },
     {
       "@type": "Question",
-      "name": "How does WFS affect the Buy Box?",
+      "name": "How do you charge for WFS management?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Fulfilled by Walmart badge and a faster delivery date are what shoppers and the offer compare. That promise matters for the Buy Box and for conversion. A seller-fulfilled item can still win. It loses more often when a WFS competitor shows a better delivery date. The badge does not help an item with no units received."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I enroll?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Apply in Seller Center. Walmart reviews revenue, SKU count and the share of new products, average selling price, and whether you are the brand owner, an authorized seller, or a reseller. The guide says Walmart recommends at least 50 items and steady replenishment, and that enrollment has no setup or monthly fee. After approval, convert the item, ship the inbound, and wait for received units before you scale ads."
+        "text": "You can request a scoped setup project or ongoing Walmart support. We quote the work after reviewing your item count, inbound volume and inventory needs."
       }
     }
   ]
@@ -150,6 +126,8 @@
 </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/walmart.css">
+  <script src="/js/wfs.js" defer></script>
 </head>
 <body>
 
@@ -158,317 +136,259 @@
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <div id="st-content" tabindex="-1"></div>
-  <main>
-
-    <section class="st-hero">
-  <div class="st-layout">
-    <div>
-      <span class="st-kicker">Walmart fulfillment services</span>
-      <h1>Keep fast delivery <em>within reach.</em></h1>
-      <p>We compare WFS fees with your current costs and plan inbound shipments for items that can benefit from faster delivery.</p>
-      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a><a class="st-alt" href="/#audit">Free AI listing audit</a></div>
-    </div>
-    <div class="st-panel st-steps"><span class="st-kicker">Our approach</span><strong>Where we start</strong><ol><li>Check item eligibility</li><li>Compare fulfillment costs</li><li>Plan stock by demand</li></ol><a class="st-go" href="/case-studies">See client results →</a></div>
-  </div>
-</section>
-
-    <div class="stats-band walmart-band">
-      <div class="container">
-        <div class="stats-inner">
-          <div class="stat-item">
-            <div class="stat-number">$150M+</div>
-            <div class="stat-label">Sales Managed</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">200+</div>
-            <div class="stat-label">Brands Supported</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">90%</div>
-            <div class="stat-label">Client Retention</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">3x</div>
-            <div class="stat-label">Walmart Connect Growth</div>
-          </div>
+  <main class="wm">
+  <section class="st-hero">
+    <div class="st-layout">
+      <div>
+        <span class="st-kicker">Walmart Fulfillment Services</span>
+        <h1>
+          Keep your bestsellers
+          <em>in stock.</em>
+        </h1>
+        <p>
+          We compare fulfillment costs, coordinate inbound shipments and plan when to replenish each Walmart
+          item. Try the stock check with your own numbers.
+        </p>
+        <div class="st-actions">
+          <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+          <a class="st-alt" href="/marketplace-agency-pricing">See pricing</a>
+        </div>
+      </div>
+      <div class="st-panel wm-panel">
+        <span class="st-kicker">Stock check</span>
+        <strong>When should I reorder?</strong>
+        <div class="wm-stock" data-clarity-mask="true">
+          <label>
+            Units ready to sell
+            <input id="wm-units" type="number" min="0" max="100000000" value="360" required />
+          </label>
+          <label>
+            Units sold per day
+            <input id="wm-daily" type="number" min="0.01" max="10000000" step="any" value="12" required />
+          </label>
+          <label>
+            Days to restock, including receiving
+            <input id="wm-lead" type="number" min="0" max="1000" value="21" required />
+          </label>
+          <output aria-live="polite" for="wm-units wm-daily wm-lead">9 days to reorder</output>
+          <small>
+            Estimate at a steady sales rate, with no inbound units or safety stock. Order earlier if demand or
+            lead times vary.
+          </small>
         </div>
       </div>
     </div>
-
-    <section class="service-detail-section" id="why-wfs" aria-label="Why WFS management">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag walmart-tag">Why WFS Management</p>
-          <h2 class="section-title">Walmart Rank Does Not Survive<br>Empty Fulfillment Nodes.</h2>
-          <p class="section-sub wide">
-            Broader Walmart work sits on <a href="/walmart-marketplace-agency" style="color:var(--blue);">Walmart marketplace</a> and <a href="/walmart-marketing" style="color:var(--blue);">Walmart marketing</a>. This page is the fulfillment layer.
-          </p>
-        </div>
-        <div class="why-grid reveal">
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/>
-    <path d="M6 18h12"/>
-    <path d="M6 14h12"/>
-    <rect x="6" y="10" width="12" height="12"/>
-  </svg></div>
-            <h3>WFS Enrollment Done Right</h3>
-            <p>Eligibility, inbound setup, and the first shipments planned so units do not sit in limbo. We do not enroll every SKU by default.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
-    <path d="M15 18H9"/>
-    <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
-    <circle cx="17" cy="18" r="2"/>
-    <circle cx="7" cy="18" r="2"/>
-  </svg></div>
-            <h3>Inbound and Inventory Cadence</h3>
-            <p>Shipment plans tied to sell-through. Stockouts and overstock both hurt rank and margin on Walmart.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <line x1="12" y1="20" x2="12" y2="10"/>
-    <line x1="18" y1="20" x2="18" y2="4"/>
-    <line x1="6" y1="20" x2="6" y2="16"/>
-  </svg></div>
-            <h3>WFS and Search Rank</h3>
-            <p>Fulfillment speed and availability feed Walmart search. Ads without stock are wasted Connect spend.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M16.5 9.4 7.55 4.24"/>
-    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-    <polyline points="3.29 7 12 12 20.71 7"/>
-    <line x1="12" y1="22" x2="12" y2="12"/>
-  </svg></div>
-            <h3>FBA vs WFS Clarity</h3>
-            <p>Different networks, different fees, different lead times. We map which SKUs belong on WFS vs seller-fulfilled.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="m3 11 18-5v12L3 14v-3z"/>
-    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
-  </svg></div>
-            <h3>Tied to Connect Ads</h3>
-            <p>WFS inventory signals feed Walmart Connect. See <a href="/walmart-connect-ads-agency" style="color:var(--blue);">Walmart Connect ads</a>.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
-    <path d="m9 12 2 2 4-4"/>
-  </svg></div>
-            <h3>Same Team as Item Pages</h3>
-            <p>Fulfillment and content share one plan. $150M+ managed across 200+ brands. 90% retention. Flat retainers from $3K.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="service-detail-section alt" id="whats-included" aria-label="What is included">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag walmart-tag">What's Included</p>
-          <h2 class="section-title">Walmart WFS Management.</h2>
-          <p class="section-sub">SellTru enrolls, ships, and restocks WFS for brands that need Walmart speed without guessing at fees. 90% retention. Flat retainers from $3K.</p>
-        </div>
-        <div class="services-cards-grid">
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
-    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-    <path d="M12 11h4"/>
-    <path d="M12 16h4"/>
-    <path d="M8 11h.01"/>
-    <path d="M8 16h.01"/>
-  </svg></div>
-            <h3>Eligibility Review</h3>
-            <p>Which items qualify for WFS, fee impact, and whether seller-fulfilled still wins on margin.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/>
-    <path d="M6 18h12"/>
-    <path d="M6 14h12"/>
-    <rect x="6" y="10" width="12" height="12"/>
-  </svg></div>
-            <h3>Enrollment and Setup</h3>
-            <p>WFS enrollment, ship-node setup, and the first inbound plan with clear unit counts.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
-    <path d="M15 18H9"/>
-    <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
-    <circle cx="17" cy="18" r="2"/>
-    <circle cx="7" cy="18" r="2"/>
-  </svg></div>
-            <h3>Inbound Management</h3>
-            <p>Shipment creation, carrier timing, and receiving follow-up so inventory goes live without surprises.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
-  </svg></div>
-            <h3>Inventory Health</h3>
-            <p>Days of cover, stranded risk, and restock triggers tied to Walmart demand.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/>
-    <path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9"/>
-    <path d="M12 3v6"/>
-  </svg></div>
-            <h3>Item Page Alignment</h3>
-            <p>Fulfillment badges and content that match what shoppers see. See <a href="/walmart-a-plus-content" style="color:var(--blue);">Walmart A+</a>.</p>
-          </div>
-          <div class="service-mini-card reveal">
-            <div class="smc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-    <circle cx="9" cy="7" r="4"/>
-    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-  </svg></div>
-            <h3>Flat Retainer Pricing</h3>
-            <p>WFS ops inside a Walmart retainer or scoped project. Models on the <a href="/marketplace-agency-pricing" style="color:var(--blue);">pricing guide</a>.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="process-section" aria-label="Process">
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="section-tag light">Getting Started</p>
-          <h2 class="section-title light">Here's How WFS<br>Work Starts.</h2>
-          <p class="section-sub light">Eligibility first. Inbound second. Restock on a cadence.</p>
-        </div>
-        <div class="process-grid">
-          <div class="process-connector" aria-hidden="true"></div>
-          <div class="process-step reveal">
-            <div class="process-num">01</div>
-            <h3>WFS Audit</h3>
-            <p>Fees, eligibility, and which SKUs belong on WFS vs seller-fulfilled.</p>
-          </div>
-          <div class="process-step reveal">
-            <div class="process-num">02</div>
-            <h3>Enroll and Inbound</h3>
-            <p>Ship-node setup and the first inbound plan with clear unit counts.</p>
-          </div>
-          <div class="process-step reveal">
-            <div class="process-num">03</div>
-            <h3>Run Inventory</h3>
-            <p>Restock triggers, receiving follow-up, and ads tied to stock.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq-section" id="faq" aria-label="Walmart WFS FAQ">
-      <div class="container">
-        <div class="faq-layout">
-          <div class="faq-intro reveal">
-            <p class="section-tag">Common Questions</p>
-            <h2 class="section-title">WFS FAQ.</h2>
-            <p>Fees, FBA comparisons, and rank. Full marketplace scope sits on <a href="/walmart-marketplace-agency" style="color:var(--blue);">Walmart marketplace</a>.</p>
-            <a class="btn btn-primary" href="/about#contact-form" data-modal-trigger="audit">Get a Free Audit</a>
-          </div>
-          <div class="faq-list reveal">
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>What is WFS?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Walmart Fulfillment Services. Walmart stores and ships your inventory to customers. Fees and lead times differ from Amazon FBA.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Who should use WFS?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Brands with steady Walmart demand that need two-day speed and want Walmart to handle last-mile. Low-velocity SKUs often stay seller-fulfilled.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Do you compare FBA and WFS?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Yes. Fee math, lead times, and which channel should carry each SKU. We do not move inventory for its own sake.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Does WFS help search rank?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Availability and fulfillment speed are ranking inputs. Stockouts hurt. WFS is one path to stay in stock, not a rank guarantee.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Is Connect included?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>When scoped. Ads and WFS share inventory signals. See <a href="/walmart-connect-ads-agency" style="color:var(--blue);">Walmart Connect ads</a>.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
-                <h3>Pricing?</h3>
-                <span class="faq-arrow">+</span>
-              </div>
-              <div class="faq-a">
-                <div class="faq-a-inner">
-                  <p>Flat monthly retainers from $3K for brands doing $1M to $20M, or a scoped WFS project fee. Quoted after the audit.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-section" aria-label="Walmart WFS audit CTA">
-      <div class="container">
-        <h2>If WFS Enrollment or Inbound<br>Is Stuck, Start With the Audit.</h2>
-        <p>We look at eligibility, fees, and inventory before we talk about a retainer. No pitch decks. No obligation.</p>
-        <div class="cta-buttons">
-          <a class="btn btn-primary btn-lg" href="/about#contact-form" data-modal-trigger="audit">Get Your Free Audit</a>
-          <a class="btn btn-outline-white btn-lg" href="tel:+19548692034">Call (954) 869-2034</a>
-        </div>
-        <p style="margin-top:18px; font-size:15px; color:rgba(255,255,255,0.55);">
-          Prefer a call on the calendar?
-          <a href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=walmart-wfs-management" target="_blank" rel="noopener" class="cta-calendly-link">Book a free 30-minute strategy call</a>
+  </section>
+  <section class="wm-section" id="why-wfs">
+    <div class="wm-width">
+      <div class="wm-intro">
+        <span class="st-kicker">Fulfillment economics</span>
+        <h2>Which products belong in WFS?</h2>
+        <p>
+          Compare each item against the cost and delivery speed of shipping it yourself. Even two variations
+          of the same product can have different answers.
         </p>
       </div>
-    </section>
+      <div class="wm-table">
+        <table aria-label="WFS and seller fulfillment decision guide">
+          <thead>
+            <tr>
+              <th scope="col">Item profile</th>
+              <th scope="col">What we compare</th>
+              <th scope="col">Decision to test</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Steady demand</th>
+              <td data-label="What we compare">WFS fees against your current pick, pack and shipping cost</td>
+              <td data-label="Decision to test">Start with a small inbound shipment.</td>
+            </tr>
+            <tr>
+              <th scope="row">Bulky or slow moving</th>
+              <td data-label="What we compare">Storage expense and packaged dimensions</td>
+              <td data-label="Decision to test">Keep shipping in-house if the savings disappear.</td>
+            </tr>
+            <tr>
+              <th scope="row">Seasonal demand</th>
+              <td data-label="What we compare">Peak sales window against receiving time</td>
+              <td data-label="Decision to test">Send a limited quantity before demand rises.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-  </main>
+  <section class="wm-section wm-dark" id="whats-included">
+    <div class="wm-width">
+      <div class="wm-intro">
+        <span class="st-kicker">Operations</span>
+        <h2>Follow the shipment from start to shelf.</h2>
+      </div>
+      <ol class="wm-phases">
+        <li>
+          <span>01 / Enrollment</span>
+          <h3>Confirm eligibility</h3>
+          <p>
+            We review the item’s category, dimensions and packaging, then confirm the seller account and
+            product are ready for WFS.
+          </p>
+        </li>
+        <li>
+          <span>02 / Inbound</span>
+          <h3>Prepare the shipment</h3>
+          <p>
+            We create the shipment plan, confirm quantities with your warehouse and follow up on receiving
+            discrepancies.
+          </p>
+        </li>
+        <li>
+          <span>03 / Availability</span>
+          <h3>Monitor sellable units</h3>
+          <p>
+            We check which units shoppers can buy, review delivery promises and flag items that need
+            replenishment.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wm-section wm-ice" id="replenishment">
+    <div class="wm-width wm-split">
+      <div class="wm-intro">
+        <span class="st-kicker">An example</span>
+        <h2>A shipment leaves today. When can shoppers buy it?</h2>
+        <p>
+          Consider an item that sells 12 units a day. Our team works backward from when Walmart can actually
+          ship orders.
+        </p>
+      </div>
+      <ol class="wm-rows">
+        <li>
+          <h3>30 days of stock</h3>
+          <p>With 360 units available, current inventory covers 30 days at the same daily sales rate.</p>
+        </li>
+        <li>
+          <h3>21 days to replenish</h3>
+          <p>
+            Allow for supplier preparation, freight and Walmart receiving. If those take 21 days, the last day
+            to place the order is nine days away.
+          </p>
+        </li>
+        <li>
+          <h3>4 days with a buffer</h3>
+          <p>
+            With a five-day safety buffer, reorder in four days. We also review any planned promotions before
+            increasing ad spend.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wm-section" id="faq">
+    <div class="wm-width wm-split">
+      <div class="wm-intro">
+        <span class="st-kicker">Common questions</span>
+        <h2>WFS questions</h2>
+      </div>
+      <div class="wm-answers">
+        <details>
+          <summary>What does Walmart Fulfillment Services do?</summary>
+          <p>
+            Walmart stores eligible inventory and ships customer orders. Our team coordinates the seller-side
+            work, including enrollment, shipment plans and replenishment.
+          </p>
+        </details>
+        <details>
+          <summary>What are WFS fees?</summary>
+          <p>
+            Charges depend on the item, including its packaged weight and dimensions, how long it stays in
+            storage and any applicable extra fees. We check current fees against your actual cost per order.
+          </p>
+        </details>
+        <details>
+          <summary>Can I use my Amazon FBA inventory?</summary>
+          <p>
+            FBA and WFS are separate networks. We plan quantities for each channel and help coordinate any
+            required inventory movement with your warehouse.
+          </p>
+        </details>
+        <details>
+          <summary>Does WFS guarantee the Buy Box?</summary>
+          <p>
+            No. Fast, reliable delivery and stock availability can make your offer more competitive. Price and
+            other offer details also matter.
+          </p>
+        </details>
+        <details>
+          <summary>How do you charge for WFS management?</summary>
+          <p>
+            You can request a scoped setup project or ongoing Walmart support. We quote the work after
+            reviewing your item count, inbound volume and inventory needs.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="wm-section wm-tail" id="next">
+    <div class="wm-width">
+      <div class="wm-end">
+        <div class="wm-intro">
+          <span class="st-kicker">Free account review</span>
+          <h2>Which item should you send first?</h2>
+          <p>
+            Bring the packaged dimensions, current shipping cost and recent sales for one item. We’ll compare
+            the options with you.
+          </p>
+        </div>
+        <div class="wm-actions">
+          <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+          <a class="st-alt" data-modal-trigger="audit" href="/about#contact-form">Request a Walmart audit</a>
+        </div>
+      </div>
+      <nav class="wm-refs" aria-label="Related resources">
+        <h3>Keep exploring</h3>
+        <a class="wm-link" href="/walmart-marketing">
+          Walmart services
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="wm-link" href="/walmart-marketplace-agency">
+          Walmart account management
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="wm-link" href="/walmart-connect-ads-agency">
+          Walmart Connect management
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="wm-link" href="/walmart-a-plus-content">
+          Walmart Brand Highlights
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="wm-link" href="/marketplace-agency-pricing">
+          Compare agency fees
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="wm-link" href="/case-studies#walmart-scale">
+          Walmart growth case study
+          <span aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+</main>
+
 
 <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>

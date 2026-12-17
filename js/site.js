@@ -6,7 +6,11 @@
     const toggle = (open) => {
       menu.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
+      if (open) nav.querySelector('a')?.focus();
     };
+    document.addEventListener('focusin', (event) => {
+      if (!menu.contains(event.target) && !nav.contains(event.target)) toggle(false);
+    });
     menu.onclick = () => toggle(!nav.classList.contains('is-open'));
     document.addEventListener('click', (event) => {
       if (!menu.contains(event.target)) toggle(false);
@@ -161,3 +165,25 @@
     }
   });
 })();
+
+document.querySelectorAll('[data-mk-report]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || !window.HTMLDialogElement) return;
+    event.preventDefault();
+    const dialog = document.createElement('dialog');
+    dialog.className = 'mk-proof';
+    dialog.innerHTML =
+      '<div><a target="_blank" rel="noopener">Open full size →</a><button type="button" aria-label="Close report">×</button></div><img>';
+    const image = dialog.querySelector('img');
+    image.src = dialog.querySelector('a').href = link.href;
+    image.alt = link.querySelector('img')?.alt || link.querySelector('b').innerText;
+    dialog.setAttribute('aria-label', image.alt);
+    dialog.querySelector('button').onclick = () => dialog.close();
+    dialog.onclick = (e) => {
+      if (e.target === dialog) dialog.close();
+    };
+    dialog.onclose = () => dialog.remove();
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+});

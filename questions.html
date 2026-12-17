@@ -23,166 +23,7 @@
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://selltru.com/questions">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.revealed { opacity: 1; transform: none; }
 
-    .q-hero {
-      background: linear-gradient(150deg, #0A1628 0%, #0D1B2A 60%, #112240 100%);
-      padding: 80px 0 72px;
-      position: relative;
-      overflow: hidden;
-    }
-    .q-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 70% 30%, rgba(26,86,219,0.12) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .q-hero h1 {
-      font-family: var(--font-head);
-      font-size: clamp(30px, 4.5vw, 50px);
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.15;
-      margin-bottom: 16px;
-      max-width: 680px;
-    }
-    .q-hero h1 span { color: var(--orange); }
-    .q-hero p {
-      font-size: 17px;
-      color: rgba(255,255,255,0.6);
-      line-height: 1.7;
-      max-width: 560px;
-    }
-
-    .q-nav-bar {
-      background: var(--white);
-      border-bottom: 1px solid var(--gray-100);
-      padding: 0;
-      position: sticky;
-      top: 64px;
-      z-index: 80;
-    }
-    .q-nav-bar-inner {
-      display: flex;
-      gap: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .q-nav-bar-inner::-webkit-scrollbar { display: none; }
-    .q-nav-tab {
-      font-family: var(--font-head);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-light);
-      padding: 16px 20px;
-      text-decoration: none;
-      white-space: nowrap;
-      border-bottom: 2px solid transparent;
-      transition: all 0.2s ease;
-    }
-    .q-nav-tab:hover { color: var(--navy); border-bottom-color: var(--gray-200); }
-    .q-nav-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
-
-    .q-section { padding: 72px 0 80px; }
-    .q-section.alt { background: var(--gray-50); }
-
-    .q-section-header { margin-bottom: 36px; }
-    .q-section-header h2 {
-      font-family: var(--font-head);
-      font-size: clamp(22px, 3vw, 30px);
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-    .q-section-header p {
-      font-size: 15px;
-      color: var(--text-light);
-    }
-
-    .q-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    .q-card {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius-lg);
-      padding: 28px 28px 24px;
-      transition: box-shadow var(--transition);
-    }
-    .q-section.alt .q-card { background: var(--white); }
-    .q-card:hover { box-shadow: var(--shadow-sm); }
-    .q-card-question {
-      font-family: var(--font-head);
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.35;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .q-card-q-mark {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: rgba(26,86,219,0.08);
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-    .q-card-answer {
-      font-size: 14px;
-      color: var(--text);
-      line-height: 1.75;
-    }
-    .q-card-answer strong { color: var(--navy); }
-    .q-card-answer a { color: var(--blue); text-decoration: none; }
-    .q-card-answer a:hover { text-decoration: underline; }
-
-    .q-cta {
-      background: linear-gradient(135deg, #0D1B2A 0%, #1A3A5C 100%);
-      padding: 72px 0;
-    }
-    .q-cta-inner {
-      max-width: 580px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .q-cta-inner h2 {
-      font-family: var(--font-head);
-      font-size: clamp(22px, 3.5vw, 36px);
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 14px;
-    }
-    .q-cta-inner p {
-      font-size: 16px;
-      color: rgba(255,255,255,0.6);
-      line-height: 1.7;
-      margin-bottom: 32px;
-    }
-
-    @media (max-width: 768px) {
-      .q-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 600px) {
-      .q-hero { padding: 56px 0 48px; }
-      .q-section { padding: 48px 0; }
-      .q-cta { padding: 48px 0; }
-    }
-  </style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -193,7 +34,7 @@
       "name": "What is a marketplace agency?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A company that manages and grows your brand's Amazon presence on your behalf. Services include listing optimization, Sponsored Ads management, A+ content, account health, FBA strategy, and brand protection. The best agencies operate as a partner — not a vendor that runs a playbook."
+        "text": "A marketplace agency manages your Amazon or Walmart business. Its work can include product pages, ads, inventory planning and account health. Check the scope of each service before you compare fees."
       }
     },
     {
@@ -201,7 +42,7 @@
       "name": "What does a marketplace agency actually do day-to-day?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every week: review Search Term Reports and add negative keywords, check bids and budgets, monitor account health alerts, and pull sales and rank data. Every month: review competitive positioning, update listings based on new keyword data, report on performance with specific recommendations. Every quarter: reassess campaign structure and growth strategy. It's a lot of work — which is why brands hire out for it."
+        "text": "The team checks urgent account notices, inventory and ad budgets. It reviews search terms, bids and listing performance regularly, then recommends specific changes and checks whether they worked."
       }
     },
     {
@@ -209,7 +50,7 @@
       "name": "How much does a marketplace agency cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Most full-service marketplace agencies charge $2,500–$8,000/month depending on account complexity. Pricing models: flat monthly retainer (most common), percentage of ad spend (10–15%), or a hybrid. Beware agencies under $1,500/month — at that price, your account isn't getting real attention. See our full marketplace agency pricing guide →"
+        "text": "Full Amazon management often runs $2,500–$6,000 per month. Advertising spend and some creative projects can cost extra. Use our pricing calculator to work out the extra sales needed to cover a fee."
       }
     },
     {
@@ -217,7 +58,7 @@
       "name": "Is it worth hiring a marketplace agency?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For brands doing over $500K/year on Amazon — almost always yes. A good agency should reduce ACOS enough and improve conversion rate enough to more than cover their fee within 90 days. The question isn't whether to hire one. It's whether you've found one that actually specializes in your size of brand."
+        "text": "Estimate the profit you could add after product costs, fees and advertising. Compare that with the monthly retainer and the cost of doing the work internally. See how to assess the return."
       }
     },
     {
@@ -225,7 +66,7 @@
       "name": "What questions should I ask before hiring a marketplace agency?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The ones that matter: Who runs my account specifically? Show me 3 recent client results — not your best 3. What does your reporting look like? Can I see an example? What happens to my campaigns if I leave — will you document and transfer cleanly? How do you handle algorithm updates? If any of these questions get vague answers, keep looking."
+        "text": "Ask who will manage your account, how they decide where to move ad spend and what they do when a product goes out of stock. Request a sample report and ask who owns the campaigns. See our full interview guide."
       }
     },
     {
@@ -233,15 +74,15 @@
       "name": "How do I know if my current marketplace agency is underperforming?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Clear signs: ACOS hasn't improved after 90 days. You only hear from them when you reach out first. Reports are just data dumps with no recommendations. They can't explain specific bid or budget decisions. Your organic rank has declined. They've never mentioned negative keywords. You feel like your account is on autopilot. Any of these is a red flag."
+        "text": "Ask for the last three changes, the reason for each and the result. If reports show only traffic and ad sales, request total sales, margin, spend and conversion for the same dates."
       }
     },
     {
       "@type": "Question",
-      "name": "Marketplace agency vs. building an in-house team — which is better?",
+      "name": "When should I hire in-house?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For brands doing under $5M on Amazon, an agency almost always wins on ROI. A senior Amazon specialist in-house costs $80K–$130K/year in salary alone — plus benefits, management overhead, and the risk that they leave. An agency brings a full team with the same expertise for $3K–$6K/month. At over $10M on Amazon, the calculus starts to shift toward hybrid models."
+        "text": "Consider an in-house hire if one specialist can cover the work and your business needs daily coordination. A team can help when you need several specialties at once. Compare costs and responsibilities."
       }
     },
     {
@@ -249,31 +90,31 @@
       "name": "How long does it take to see results from a marketplace agency?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Realistically: 30 days to see ACOS improvement from campaign optimization. 60 days to see organic rank movement from listing optimization. 90 days for a full picture of what the agency can deliver. Agencies that promise results in 2 weeks are overselling. Agencies that can't show any progress in 90 days aren't working hard enough."
+        "text": "Agree on a baseline in the first month. Bid and catalog fixes can show up quickly. For changes in conversion or ranking, compare several weeks of data and account for promotions and seasonality."
       }
     },
     {
       "@type": "Question",
-      "name": "Is hiring a marketplace agency really worth the cost?",
+      "name": "What would a $3,000 retainer need to generate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For brands doing over $500K/year on Amazon, the math almost always works. A good agency typically improves ACOS by 10–20 points, lifts conversion rate by recovering underperforming listings, and adds organic rank through better keyword targeting. Those three levers alone can generate $8,000–$15,000/month in incremental margin for a mid-size brand — well above a $3,500–$6,000 monthly fee. The better question is whether you've found an agency that specializes in your revenue range. Read the full breakdown: Is a marketplace agency worth it? →"
+        "text": "At a 30% contribution margin after ads, a $3,000 retainer requires $10,000 in additional monthly sales to break even. Deduct any verified cost savings from the fee first."
       }
     },
     {
       "@type": "Question",
-      "name": "How much does a marketplace agency actually cost?",
+      "name": "What makes agency fees change as my business grows?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Most full-service agencies charge $3,000–$8,000/month for brands doing $1M–$10M on Amazon. Common pricing models: flat monthly retainer (most common for established brands), percentage of ad spend (10–15%), or a hybrid. One-time engagements for listing optimization or account audits typically run $500–$2,500. Anything under $1,500/month for full management means your account isn't getting real attention. See the full pricing breakdown: marketplace agency pricing guide →"
+        "text": "Some agencies charge a percentage of ad spend or revenue. A percentage can grow when your budget increases, even if profit stays flat. Compare the proposed fee at your current volume and at your next sales target."
       }
     },
     {
       "@type": "Question",
-      "name": "What are the most important questions to ask before hiring a marketplace agency?",
+      "name": "How should I evaluate agency case studies?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The ones that separate good agencies from bad: (1) Who specifically manages my account — not the company in general? (2) Can you show me 3 recent results, not your best 3? (3) What is your onboarding process and timeline? (4) What happens to my campaigns and data if I leave — will you document and transfer cleanly? (5) How do you handle major Amazon policy changes? (6) Can I see a sample report? (7) Are you an Amazon SPN member? Vague answers to any of these are a signal to keep looking. Read the full vetting guide: 12 questions to ask a marketplace agency →"
+        "text": "Ask for a case study in a comparable category. Check the dates, starting point and whether the result includes a promotion. Ask how ad spend, fees and inventory changed during the same period."
       }
     },
     {
@@ -281,7 +122,7 @@
       "name": "What is ACOS on Amazon?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ACOS = Ad Spend ÷ Ad Revenue × 100. A 30% ACOS means you spent $30 to generate $100 in ad revenue. Whether that's good depends entirely on your margins — not on a benchmark. Calculate your target ACOS: Gross Margin % minus your desired net profit %. That's the number to aim for — everything else is arbitrary."
+        "text": "Advertising cost of sales (ACoS) is ad spend divided by sales attributed to those ads. Spending $250 to generate $1,000 in ad sales gives 25% ACoS."
       }
     },
     {
@@ -289,7 +130,7 @@
       "name": "What is a good ACOS on Amazon?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The correct answer: whatever keeps your ads profitable given your specific margins. If your gross margin is 55% and you want 15% net profit from ads, your target ACOS is 40%. \"Under 20%\" isn't a goal — it's a number that may be too conservative and leaving profitable sales on the table, or may still be unprofitable on a thin-margin product."
+        "text": "Subtract your target profit margin from the contribution margin before ads. If 35% remains after product costs, shipping and fees, and you want a 10% margin, your target ACoS is 25%."
       }
     },
     {
@@ -297,7 +138,7 @@
       "name": "What is ROAS on Amazon?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ROAS (Return on Ad Spend) = Ad Revenue ÷ Ad Spend. It's the same metric as ACOS — just inverted. ACOS of 25% = ROAS of 4×. ACOS of 33% = ROAS of 3×. Amazon reports use ACOS by default; some brands prefer ROAS because \"4×\" feels more intuitive than \"25%.\" Same number, different framing."
+        "text": "Return on ad spend is ad-attributed sales divided by ad spend. A $1,000 return on $250 of ads is 4× ROAS. It measures revenue and excludes product costs and marketplace fees."
       }
     },
     {
@@ -305,7 +146,7 @@
       "name": "What is Amazon PPC and how does it work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Amazon PPC is Amazon's advertising system. You bid on keywords (or product targets) and pay when a shopper clicks your ad. Three main types: Sponsored Products (individual product ads in search), Sponsored Brands (banner ads at the top of search with your logo), and Sponsored Display (retargeting on and off Amazon). All managed through Amazon's Campaign Manager. Not sure which to prioritize? Read our guide: Sponsored Products vs. Sponsored Brands → Selling a low-margin consumable? See Amazon PPC for beverage & CPG brands →"
+        "text": "Pay-per-click ads charge you when someone clicks. Compare Sponsored Products and Sponsored Brands before planning a campaign. Our food and beverage guide shows why pack sizes matter."
       }
     },
     {
@@ -313,7 +154,7 @@
       "name": "Why is my Amazon ACOS so high?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Four root causes: (1) Bidding on irrelevant keywords — pull your Search Term Report and look at what you're actually paying for. (2) Low listing conversion rate — the ad is working but the page isn't. (3) Messy campaign structure with all match types mixed together. (4) Bids that are too high relative to each keyword's conversion rate. Fix the targeting before cutting the budget."
+        "text": "Review click costs, conversion and average order value separately. A sudden change can come from an expensive placement, a price change or a listing problem. Start with the PPC audit checklist."
       }
     },
     {
@@ -321,7 +162,7 @@
       "name": "What is the Amazon Search Term Report and why does it matter?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Search Term Report shows you the actual search queries that triggered your ads and what those queries spent and converted on. It's the single most important weekly task in Amazon PPC management. Reviewing it weekly and adding irrelevant terms as negatives is the fastest path to ACOS improvement. Most brands either skip it entirely or review it monthly — that's a significant waste of ad spend. To decide which terms deserve budget in the first place, read How to use Amazon Brand Analytics to find PPC keywords →"
+        "text": "It shows searches that led to ad clicks and orders. Look for high-spend terms with few orders and searches worth testing separately. Check Brand Analytics before adding negative keywords."
       }
     },
     {
@@ -329,7 +170,7 @@
       "name": "What is the Amazon Buy Box?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Buy Box is the \"Add to Cart\" button on an Amazon product page. When multiple sellers offer the same product, Amazon gives the Buy Box to one seller at a time. Over 80% of purchases go through the Buy Box winner. Winning it depends on price, fulfillment method (FBA beats FBM), seller metrics, and inventory availability. Losing the Buy Box is a major revenue problem."
+        "text": "The Buy Box, also called the Featured Offer, is the offer shoppers see by the purchase buttons. Price, availability, delivery speed and seller performance can all affect eligibility."
       }
     },
     {
@@ -337,7 +178,7 @@
       "name": "What is Amazon Brand Registry?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A free program for brand owners with a registered trademark. Enrollment unlocks A+ Content, Amazon Brand Store, Sponsored Brands ads, A/B testing (Manage Your Experiments), the Transparency anti-counterfeiting program, and the ability to remove unauthorized sellers from your listings. Any brand with a trademark should enroll — there is no cost and no reason not to."
+        "text": "Amazon Brand Registry gives eligible brand owners tools to manage content and report suspected infringement. Check trademark eligibility and prepare images showing your brand on the product or packaging."
       }
     },
     {
@@ -345,7 +186,7 @@
       "name": "What is A+ Content on Amazon?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A+ Content replaces the plain-text product description with rich visual modules — image carousels, feature comparison charts, and brand story sections. Available to Brand Registry members. Amazon reports up to 10% conversion rate lift with A+ Content. It doesn't affect SEO directly but increases the time shoppers spend on the listing and answers objections more effectively than plain text."
+        "text": "A+ Content adds images, comparison charts and explanations to eligible product pages. Start with questions shoppers ask repeatedly about size, fit, ingredients or use."
       }
     },
     {
@@ -353,7 +194,7 @@
       "name": "What is Amazon FBA?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "FBA (Fulfillment by Amazon) — you send inventory to Amazon warehouses; Amazon handles storage, packing, shipping, returns, and customer service. FBA products qualify for Prime 2-day delivery, which significantly improves Buy Box eligibility and conversion rate. The cost is FBA fees plus storage fees — almost always worth it for brands above $500K in revenue."
+        "text": "With Fulfillment by Amazon, you send inventory to Amazon and pay for services such as storage, picking, packing and shipping. Compare costs by size and weight against shipping orders yourself."
       }
     },
     {
@@ -361,7 +202,7 @@
       "name": "What is Amazon SPN?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Amazon Service Provider Network (SPN) is Amazon's official directory of vetted agencies. To be listed, an agency must apply, meet expertise requirements, and demonstrate real client results. SPN certification is a credibility signal — it means Amazon has reviewed and approved the agency's capabilities. SellTru is a member of the Amazon Ads Partner Network, a separate Amazon Ads program."
+        "text": "The Amazon Service Provider Network is a directory of third-party providers. Check the service category, scope and references for any firm you consider."
       }
     },
     {
@@ -369,7 +210,7 @@
       "name": "How long does Amazon listing optimization take to show results?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Keyword ranking can move within days of an optimized listing going live. Conversion rate improvement typically shows within 2–4 weeks. Full organic sales impact is usually visible at 60–90 days when the algorithm has had time to re-index the listing and re-evaluate performance signals. Don't judge listing changes in less than 30 days."
+        "text": "Publication and performance are separate checks. Verify that shoppers can see the new copy and images first. Then compare conversion across periods with similar traffic, pricing and stock levels."
       }
     },
     {
@@ -377,7 +218,7 @@
       "name": "What is Walmart Marketplace?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Walmart's third-party seller platform on Walmart.com — similar to Amazon Marketplace. Brands can list products, use Walmart Fulfillment Services (WFS) for 2-day shipping, and advertise through Walmart Connect. Walmart.com receives over 500 million monthly visits, making it the second-largest US online marketplace. Less competition than Amazon in most categories — for now."
+        "text": "Walmart Marketplace lets approved third-party sellers list products on Walmart.com. You manage pricing, item content and availability, and choose a fulfillment method."
       }
     },
     {
@@ -385,7 +226,7 @@
       "name": "Should I sell on Amazon or Walmart.com?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Both. Amazon is larger but more crowded. Walmart.com is growing fast, has lower competition and lower ad costs in most categories, and reaches a distinct customer segment that doesn't fully overlap with Amazon shoppers. Brands that expand to Walmart typically see 15–30% revenue growth from the new channel without cannibalizing Amazon. The time to move is before everyone else figures this out. Ready to make the move? See our step-by-step guide: How to Expand Your Amazon Brand to Walmart.com →"
+        "text": "Start with the products you can supply reliably at a healthy margin. Compare demand, fees, delivery speed and advertising costs. Our expansion guide walks through a second-channel launch."
       }
     },
     {
@@ -393,7 +234,7 @@
       "name": "What is WFS (Walmart Fulfillment Services)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "WFS is Walmart's equivalent of Amazon FBA. Ship inventory to Walmart's fulfillment centers; they handle storage, packing, 2-day delivery, and returns. WFS listings earn a \"2-Day Delivery\" badge, which improves Buy Box eligibility and conversion rate significantly. WFS is the recommended fulfillment method for any brand serious about growing on Walmart.com."
+        "text": "Walmart Fulfillment Services stores inventory and handles fulfillment for eligible orders. Calculate storage and fulfillment costs for your actual package dimensions before deciding what to enroll."
       }
     },
     {
@@ -401,7 +242,7 @@
       "name": "What is Walmart Connect advertising?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Walmart Connect is Walmart's advertising platform for Marketplace sellers. Sponsored Products appear in search results; Display ads run on Walmart.com and offsite. Currently, Walmart Connect CPCs are significantly lower than Amazon's in most categories — making it an efficient early investment. The gap will narrow over time as more brands start using it."
+        "text": "Walmart Connect offers sponsored placements and display ads. Check item availability before raising bids. Use our budget calculator to model a campaign."
       }
     },
     {
@@ -409,7 +250,7 @@
       "name": "What size brands does SellTru work with?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Brands doing $1M to $20M in annual revenue selling physical products on Amazon and/or Walmart.com. This is the range where our work has the highest leverage — established enough to have real data, agile enough to move fast. Brands below $1M are generally better served with a targeted engagement (listing optimization or PPC-only) rather than full management."
+        "text": "We primarily work with brands doing $1M–$20M in annual revenue. The right scope depends on your catalog size, ad budget and which responsibilities your team wants to keep."
       }
     },
     {
@@ -417,7 +258,7 @@
       "name": "Does SellTru work with Walmart.com?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. We manage both Amazon and Walmart.com. Walmart services include account setup, listing optimization, Walmart Connect advertising, WFS strategy, and Buy Box optimization. Many clients work with us on both channels under one retainer — which typically delivers better results because the channel strategies inform each other."
+        "text": "Yes. We help with account setup, listings, Walmart Connect advertising and WFS. We also coordinate stock and budgets for brands selling on both marketplaces."
       }
     },
     {
@@ -425,15 +266,15 @@
       "name": "Is SellTru an Amazon partner?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "SellTru is a member of the Amazon Ads Partner Network and a Walmart Marketplace Partner, and we have managed Amazon and Walmart accounts since 2018. We've also maintained Top Rated Plus status on Upwork with consistent 5-star reviews across marketplace engagements."
+        "text": "SellTru is a member of the Amazon Ads Partner Network. Ask our team about relevant experience managing campaigns in your category."
       }
     },
     {
       "@type": "Question",
-      "name": "Does SellTru do social media, SEO, or website marketing?",
+      "name": "What kinds of marketing does SellTru manage?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. SellTru is marketplace-only. We focus exclusively on Amazon and Walmart.com. No social media, no Google SEO, no website design. This is intentional — marketplace management is complex enough to justify full specialization. The agencies that do everything typically do everything at a mediocre level."
+        "text": "Our marketplace team focuses on Amazon and Walmart. Ask about product search, marketplace advertising and catalog strategy. For broader marketing work, clarify what your existing team or partners can cover."
       }
     },
     {
@@ -441,7 +282,7 @@
       "name": "Does SellTru offer a free audit?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. We offer a free marketplace audit for qualifying brands. We review your listings, ad campaigns, account health, and competitive landscape — and share specific findings and recommendations. Done by a marketplace specialist, not a sales rep. No obligation after the audit. Request yours here →"
+        "text": "Yes. Try the AI listing audit for a public product page or request an account review for a broader look at ads, catalog and account health."
       }
     },
     {
@@ -449,7 +290,7 @@
       "name": "What does the SellTru onboarding process look like?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Week 1: account access, full audit of existing campaigns, listings, and account health. Week 2: strategy presentation and alignment on priorities. Week 3: first optimizations live — negative keywords, bid restructuring, listing improvements. Week 4: first reporting review. Most clients see measurable ACOS improvement within the first 30 days."
+        "text": "We agree on goals, request appropriate account permissions and review campaigns, listings and inventory. We then share a prioritized plan, assign owners and set a reporting schedule."
       }
     },
     {
@@ -457,15 +298,15 @@
       "name": "Is there a marketplace agency in Fort Lauderdale, Florida?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. SellTru is a marketplace agency for brands selling on Amazon and Walmart, based in Fort Lauderdale, FL. We work with brands doing $1M–$20M in annual marketplace revenue, helping them reduce ACOS, increase organic rank, and scale profitably. We work with clients nationwide but are locally based in South Florida and available for in-person meetings."
+        "text": "SellTru is based in Fort Lauderdale, Florida. We work with brands across the US on Amazon and Walmart."
       }
     },
     {
       "@type": "Question",
-      "name": "How long does it take to see results from a marketplace agency?",
+      "name": "How does SellTru use AI to make ad decisions?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Most brands see measurable ACOS improvement within the first 30 days — from ad restructuring, negative keyword cleanup, and bid optimization. Listing improvements and organic rank gains typically show in 60–90 days. Revenue growth from a full strategy becomes clear by month 3. Agencies promising dramatic results in week 1 are showing you vanity metrics, not real business outcomes."
+        "text": "AI helps us group search terms and flag spending that isn’t producing orders. Our specialists check margin, available stock and conversion before deciding where to move the budget. See an example."
       }
     },
     {
@@ -473,7 +314,7 @@
       "name": "What's the difference between a marketplace agency and a freelancer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A freelancer typically handles one function — usually PPC or listing copy — on a project basis. An agency provides integrated account management: advertising, listing optimization, brand strategy, account health, and reporting all working together. Freelancers are cheaper upfront but rarely produce the compounding improvements that come from managing the full account. Agencies make more sense for brands at $1M+ where the integrated lift more than covers the fee."
+        "text": "A freelancer can be a good fit for a focused project such as listing copy. A team helps when ads, inventory and catalog decisions need to happen together."
       }
     }
   ]
@@ -487,461 +328,66 @@
   </script>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/resources.css">
+  <script src="/js/resources.js" defer></script>
 </head>
-<body>
+<body class="resources">
 
 
   <a class="st-skip" href="#st-content">Skip to content</a>
 <header class="st-head" id="st-top">
   <a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a>
   <nav aria-label="Main" id="st-links"><a href="/#ai">Marketplace AI</a><a href="/services">Services</a><a href="/case-studies">Case Studies</a><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About</a><a href="/blog">Insights</a></nav>
-  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call ↗</a>
+  <a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Call →</a>
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
-<div id="st-content" tabindex="-1"></div>
-
-
-  <main>
-
-    <section class="st-hero">
-  <div class="st-layout">
-    <div>
-      <span class="st-kicker">Questions and answers</span>
-      <h1>Before you hire <em>a marketplace team.</em></h1>
-      <p>Explore how fees work, what we need from you and how to tell if your advertising is paying off.</p>
-      <div class="st-actions"><a class="st-go" href="/about#contact-form">Ask our team →</a></div>
-    </div>
-    <form class="st-panel" data-selltru-tracking="1" role="search" id="st-search" action="#matches">
-  <label for="st-query"><strong>Search questions</strong></label>
-  <input id="st-query" type="search" placeholder="Try “agency”" autocomplete="off">
-  <span role="status"></span><button class="st-action">Show results ↓</button></form>
-  </div>
-</section>
-
-    <nav id="matches" class="q-nav-bar" aria-label="Question categories">
-      <div class="container">
-        <div class="q-nav-bar-inner">
-          <a class="q-nav-tab active" href="#marketplace-agencies">Marketplace Agencies</a>
-          <a class="q-nav-tab" href="#amazon-advertising">Amazon Advertising</a>
-          <a class="q-nav-tab" href="#amazon-basics">Amazon Basics</a>
-          <a class="q-nav-tab" href="#walmart">Walmart Marketplace</a>
-          <a class="q-nav-tab" href="#selltru">About SellTru</a>
-        </div>
-      </div>
-    </nav>
-
-    <!-- ===== MARKETPLACE AGENCIES ===== -->
-    <section class="q-section" id="marketplace-agencies" aria-label="Marketplace agency questions">
-      <div class="container">
-        <div class="q-section-header reveal">
-          <p class="section-tag">Marketplace Agencies</p>
-          <h2>Questions About Hiring a Marketplace Agency</h2>
-          <p>What they do, what they cost, and how to tell a good one from a bad one.</p>
-        </div>
-        <div class="q-grid">
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What is a marketplace agency?
-            </div>
-            <div class="q-card-answer">
-              A company that manages and grows your brand's Amazon presence on your behalf. Services include listing optimization, Sponsored Ads management, A+ content, account health, FBA strategy, and brand protection. The best agencies operate as a partner — not a vendor that runs a playbook.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What does a marketplace agency actually do day-to-day?
-            </div>
-            <div class="q-card-answer">
-              Every week: review Search Term Reports and add negative keywords, check bids and budgets, monitor account health alerts, and pull sales and rank data. Every month: review competitive positioning, update listings based on new keyword data, report on performance with specific recommendations. Every quarter: reassess campaign structure and growth strategy. It's a lot of work — which is why brands hire out for it.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              How much does a marketplace agency cost?
-            </div>
-            <div class="q-card-answer">
-              Most full-service marketplace agencies charge <strong>$2,500–$8,000/month</strong> depending on account complexity. Pricing models: flat monthly retainer (most common), percentage of ad spend (10–15%), or a hybrid. Beware agencies under $1,500/month — at that price, your account isn't getting real attention. See our full <a href="marketplace-agency-pricing">Marketplace agency pricing guide →</a>
-            </div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              Is it worth hiring a marketplace agency?
-            </div>
-            <div class="q-card-answer">
-              For brands doing over $500K/year on Amazon — almost always yes. A good agency should reduce ACOS enough and improve conversion rate enough to more than cover their fee within 90 days. The question isn't whether to hire one. It's whether you've found one that actually specializes in your size of brand.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What questions should I ask before hiring a marketplace agency?
-            </div>
-            <div class="q-card-answer">
-              The ones that matter: Who runs my account specifically? Show me 3 recent client results — not your best 3. What does your reporting look like? Can I see an example? What happens to my campaigns if I leave — will you document and transfer cleanly? How do you handle algorithm updates? If any of these questions get vague answers, keep looking.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              How do I know if my current marketplace agency is underperforming?
-            </div>
-            <div class="q-card-answer">
-              Clear signs: ACOS hasn't improved after 90 days. You only hear from them when you reach out first. Reports are just data dumps with no recommendations. They can't explain specific bid or budget decisions. Your organic rank has declined. They've never mentioned negative keywords. You feel like your account is on autopilot. Any of these is a red flag.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              Marketplace agency vs. building an in-house team — which is better?
-            </div>
-            <div class="q-card-answer">
-              For brands doing under $5M on Amazon, an agency almost always wins on ROI. A senior Amazon specialist in-house costs $80K–$130K/year in salary alone — plus benefits, management overhead, and the risk that they leave. An agency brings a full team with the same expertise for $3K–$6K/month. At over $10M on Amazon, the calculus starts to shift toward hybrid models.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              How long does it take to see results from a marketplace agency?
-            </div>
-            <div class="q-card-answer">
-              Realistically: 30 days to see ACOS improvement from campaign optimization. 60 days to see organic rank movement from listing optimization. 90 days for a full picture of what the agency can deliver. Agencies that promise results in 2 weeks are overselling. Agencies that can't show any progress in 90 days aren't working hard enough.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              Is hiring a marketplace agency really worth the cost?
-            </div>
-            <div class="q-card-answer">
-              For brands doing over $500K/year on Amazon, the math almost always works. A good agency typically improves ACOS by 10–20 points, lifts conversion rate by recovering underperforming listings, and adds organic rank through better keyword targeting. Those three levers alone can generate $8,000–$15,000/month in incremental margin for a mid-size brand — well above a $3,500–$6,000 monthly fee. The better question is whether you've found an agency that specializes in your revenue range. Read the full breakdown: <a href="blog/is-marketplace-agency-worth-it">Is a marketplace agency worth it? →</a></div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              How much does a marketplace agency actually cost?
-            </div>
-            <div class="q-card-answer">
-              Most full-service agencies charge <strong>$3,000–$8,000/month</strong> for brands doing $1M–$10M on Amazon. Common pricing models: flat monthly retainer (most common for established brands), percentage of ad spend (10–15%), or a hybrid. One-time engagements for listing optimization or account audits typically run $500–$2,500. Anything under $1,500/month for full management means your account isn't getting real attention. See the full pricing breakdown: <a href="marketplace-agency-pricing">Marketplace agency pricing guide →</a></div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What are the most important questions to ask before hiring a marketplace agency?
-            </div>
-            <div class="q-card-answer">
-              The ones that separate good agencies from bad: (1) Who specifically manages my account — not the company in general? (2) Can you show me 3 recent results, not your best 3? (3) What is your onboarding process and timeline? (4) What happens to my campaigns and data if I leave — will you document and transfer cleanly? (5) How do you handle major Amazon policy changes? (6) Can I see a sample report? (7) Are you an Amazon SPN member? Vague answers to any of these are a signal to keep looking. Read the full vetting guide: <a href="blog/questions-to-ask-marketplace-agency">12 questions to ask a marketplace agency →</a></div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== AMAZON ADVERTISING ===== -->
-    <section class="q-section alt" id="amazon-advertising" aria-label="Amazon advertising questions">
-      <div class="container">
-        <div class="q-section-header reveal">
-          <p class="section-tag">Amazon Advertising</p>
-          <h2>Questions About Amazon PPC and Sponsored Ads</h2>
-          <p>ACOS, ROAS, campaign structure, and what the metrics actually mean.</p>
-        </div>
-        <div class="q-grid">
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What is ACOS on Amazon?
-            </div>
-            <div class="q-card-answer">
-              <strong>ACOS = Ad Spend ÷ Ad Revenue × 100.</strong> A 30% ACOS means you spent $30 to generate $100 in ad revenue. Whether that's good depends entirely on your margins — not on a benchmark. Calculate your target ACOS: Gross Margin % minus your desired net profit %. That's the number to aim for — everything else is arbitrary.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What is a good ACOS on Amazon?
-            </div>
-            <div class="q-card-answer">
-              The correct answer: whatever keeps your ads profitable given your specific margins. If your gross margin is 55% and you want 15% net profit from ads, your target ACOS is 40%. "Under 20%" isn't a goal — it's a number that may be too conservative and leaving profitable sales on the table, or may still be unprofitable on a thin-margin product.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What is ROAS on Amazon?
-            </div>
-            <div class="q-card-answer">
-              ROAS (Return on Ad Spend) = Ad Revenue ÷ Ad Spend. It's the same metric as ACOS — just inverted. ACOS of 25% = ROAS of 4×. ACOS of 33% = ROAS of 3×. Amazon reports use ACOS by default; some brands prefer ROAS because "4×" feels more intuitive than "25%." Same number, different framing.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What is Amazon PPC and how does it work?
-            </div>
-            <div class="q-card-answer">
-              Amazon PPC is Amazon's advertising system. You bid on keywords (or product targets) and pay when a shopper clicks your ad. Three main types: <strong>Sponsored Products</strong> (individual product ads in search), <strong>Sponsored Brands</strong> (banner ads at the top of search with your logo), and <strong>Sponsored Display</strong> (retargeting on and off Amazon). All managed through Amazon's Campaign Manager. Not sure which to prioritize? Read our guide: <a href="blog/amazon-sponsored-products-vs-sponsored-brands">Sponsored Products vs. Sponsored Brands →</a> Selling a low-margin consumable? See <a href="blog/amazon-ppc-for-beverage-cpg-brands">Amazon PPC for beverage &amp; CPG brands →</a></div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              Why is my Amazon ACOS so high?
-            </div>
-            <div class="q-card-answer">
-              Four root causes: (1) Bidding on irrelevant keywords — pull your Search Term Report and look at what you're actually paying for. (2) Low listing conversion rate — the ad is working but the page isn't. (3) Messy campaign structure with all match types mixed together. (4) Bids that are too high relative to each keyword's conversion rate. Fix the targeting before cutting the budget. Run through our <a href="blog/amazon-ppc-account-audit-checklist">Amazon PPC audit checklist →</a> for the full step-by-step process.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What is the Amazon Search Term Report and why does it matter?
-            </div>
-            <div class="q-card-answer">
-              The Search Term Report shows you the actual search queries that triggered your ads and what those queries spent and converted on. It's the single most important weekly task in Amazon PPC management. Reviewing it weekly and adding irrelevant terms as negatives is the fastest path to ACOS improvement. Most brands either skip it entirely or review it monthly — that's a significant waste of ad spend. To decide which terms deserve budget in the first place, read <a href="blog/amazon-brand-analytics-ppc-keywords">How to use Amazon Brand Analytics to find PPC keywords →</a> For the full negative keyword workflow, see our <a href="blog/amazon-negative-keywords-guide">complete guide to Amazon negative keywords →</a></div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== AMAZON BASICS ===== -->
-    <section class="q-section" id="amazon-basics" aria-label="Amazon selling basics">
-      <div class="container">
-        <div class="q-section-header reveal">
-          <p class="section-tag">Amazon Basics</p>
-          <h2>Amazon Selling Fundamentals</h2>
-          <p>The terms and concepts every brand on Amazon should understand cold.</p>
-        </div>
-        <div class="q-grid">
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What is the Amazon Buy Box?
-            </div>
-            <div class="q-card-answer">
-              The Buy Box is the "Add to Cart" button on an Amazon product page. When multiple sellers offer the same product, Amazon gives the Buy Box to one seller at a time. Over 80% of purchases go through the Buy Box winner. Winning it depends on price, fulfillment method (FBA beats FBM), seller metrics, and inventory availability. Losing the Buy Box is a major revenue problem.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What is Amazon Brand Registry?
-            </div>
-            <div class="q-card-answer">
-              A free program for brand owners with a registered trademark. Enrollment unlocks A+ Content, Amazon Brand Store, Sponsored Brands ads, A/B testing (Manage Your Experiments), the Transparency anti-counterfeiting program, and the ability to remove unauthorized sellers from your listings. Any brand with a trademark should enroll — there is no cost and no reason not to.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What is A+ Content on Amazon?
-            </div>
-            <div class="q-card-answer">
-              A+ Content replaces the plain-text product description with rich visual modules — image carousels, feature comparison charts, and brand story sections. Available to Brand Registry members. Amazon reports up to 10% conversion rate lift with A+ Content. It doesn't affect SEO directly but increases the time shoppers spend on the listing and answers objections more effectively than plain text.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What is Amazon FBA?
-            </div>
-            <div class="q-card-answer">
-              FBA (Fulfillment by Amazon) — you send inventory to Amazon warehouses; Amazon handles storage, packing, shipping, returns, and customer service. FBA products qualify for Prime 2-day delivery, which significantly improves Buy Box eligibility and conversion rate. The cost is FBA fees plus storage fees — almost always worth it for brands above $500K in revenue.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What is Amazon SPN?
-            </div>
-            <div class="q-card-answer">
-              The Amazon Service Provider Network (SPN) is Amazon's official directory of vetted agencies. To be listed, an agency must apply, meet expertise requirements, and demonstrate real client results. SPN certification is a credibility signal — it means Amazon has reviewed and approved the agency's capabilities. SellTru is a member of the Amazon Ads Partner Network, a separate Amazon Ads program.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              How long does Amazon listing optimization take to show results?
-            </div>
-            <div class="q-card-answer">
-              Keyword ranking can move within days of an optimized listing going live. Conversion rate improvement typically shows within 2–4 weeks. Full organic sales impact is usually visible at 60–90 days when the algorithm has had time to re-index the listing and re-evaluate performance signals. Don't judge listing changes in less than 30 days.</div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== WALMART ===== -->
-    <section class="q-section alt" id="walmart" aria-label="Walmart marketplace questions">
-      <div class="container">
-        <div class="q-section-header reveal">
-          <p class="section-tag">Walmart Marketplace</p>
-          <h2>Questions About Selling on Walmart.com</h2>
-          <p>What it is, how it compares to Amazon, and why now is the time to move.</p>
-        </div>
-        <div class="q-grid">
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What is Walmart Marketplace?
-            </div>
-            <div class="q-card-answer">
-              Walmart's third-party seller platform on Walmart.com — similar to Amazon Marketplace. Brands can list products, use Walmart Fulfillment Services (WFS) for 2-day shipping, and advertise through Walmart Connect. Walmart.com receives over 500 million monthly visits, making it the second-largest US online marketplace. Less competition than Amazon in most categories — for now.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              Should I sell on Amazon or Walmart.com?
-            </div>
-            <div class="q-card-answer">
-              Both. Amazon is larger but more crowded. Walmart.com is growing fast, has lower competition and lower ad costs in most categories, and reaches a distinct customer segment that doesn't fully overlap with Amazon shoppers. Brands that expand to Walmart typically see 15–30% revenue growth from the new channel without cannibalizing Amazon. The time to move is before everyone else figures this out. Ready to make the move? See our step-by-step guide: <a href="blog/how-to-expand-amazon-brand-to-walmart">How to Expand Your Amazon Brand to Walmart.com →</a></div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What is WFS (Walmart Fulfillment Services)?
-            </div>
-            <div class="q-card-answer">
-              WFS is Walmart's equivalent of Amazon FBA. Ship inventory to Walmart's fulfillment centers; they handle storage, packing, 2-day delivery, and returns. WFS listings earn a "2-Day Delivery" badge, which improves Buy Box eligibility and conversion rate significantly. WFS is the recommended fulfillment method for any brand serious about growing on Walmart.com.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What is Walmart Connect advertising?
-            </div>
-            <div class="q-card-answer">
-              Walmart Connect is Walmart's advertising platform for Marketplace sellers. Sponsored Products appear in search results; Display ads run on Walmart.com and offsite. Currently, Walmart Connect CPCs are significantly lower than Amazon's in most categories — making it an efficient early investment. The gap will narrow over time as more brands start using it. Want to go deeper on Display specifically? See our <a href="blog/walmart-connect-display-ads">Walmart Connect Display Ads guide →</a></div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SELLTRU ===== -->
-    <section class="q-section" id="selltru" aria-label="Questions about SellTru">
-      <div class="container">
-        <div class="q-section-header reveal">
-          <p class="section-tag">About SellTru</p>
-          <h2>Questions About Working With Us</h2>
-          <p>Who we are, who we work with, and what the process looks like.</p>
-        </div>
-        <div class="q-grid">
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What size brands does SellTru work with?
-            </div>
-            <div class="q-card-answer">
-              Brands doing <strong>$1M to $20M in annual revenue</strong> selling physical products on Amazon and/or Walmart.com. This is the range where our work has the highest leverage — established enough to have real data, agile enough to move fast. Brands below $1M are generally better served with a targeted engagement (listing optimization or PPC-only) rather than full management.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              Does SellTru work with Walmart.com?
-            </div>
-            <div class="q-card-answer">
-              Yes. We manage both Amazon and Walmart.com. Walmart services include account setup, listing optimization, Walmart Connect advertising, WFS strategy, and Buy Box optimization. Many clients work with us on both channels under one retainer — which typically delivers better results because the channel strategies inform each other.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              Is SellTru an Amazon partner?
-            </div>
-            <div class="q-card-answer">
-              SellTru is a member of the Amazon Ads Partner Network and a Walmart Marketplace Partner, and we have managed Amazon and Walmart accounts since 2018. We've also maintained Top Rated Plus status on Upwork with consistent 5-star reviews across marketplace engagements.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              Does SellTru do social media, SEO, or website marketing?
-            </div>
-            <div class="q-card-answer">
-              No. SellTru is marketplace-only. We focus exclusively on Amazon and Walmart.com. No social media, no Google SEO, no website design. This is intentional — marketplace management is complex enough to justify full specialization. The agencies that do everything typically do everything at a mediocre level.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              Does SellTru offer a free audit?
-            </div>
-            <div class="q-card-answer">
-              Yes. We offer a free marketplace audit for qualifying brands. We review your listings, ad campaigns, account health, and competitive landscape — and share specific findings and recommendations. Done by a marketplace specialist, not a sales rep. No obligation after the audit. <a href="/about#contact-form">Request yours here →</a></div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What does the SellTru onboarding process look like?
-            </div>
-            <div class="q-card-answer">
-              Week 1: account access, full audit of existing campaigns, listings, and account health. Week 2: strategy presentation and alignment on priorities. Week 3: first optimizations live — negative keywords, bid restructuring, listing improvements. Week 4: first reporting review. Most clients see measurable ACOS improvement within the first 30 days. </div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              Is there a marketplace agency in Fort Lauderdale, Florida?
-            </div>
-            <div class="q-card-answer">
-              Yes. SellTru is a marketplace agency for brands selling on Amazon and Walmart, based in Fort Lauderdale, FL. We work with brands doing $1M–$20M in annual marketplace revenue, helping them reduce ACOS, increase organic rank, and scale profitably. We work with clients nationwide but are locally based in South Florida and available for in-person meetings.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              How long does it take to see results from a marketplace agency?
-            </div>
-            <div class="q-card-answer">
-              Most brands see measurable ACOS improvement within the first 30 days — from ad restructuring, negative keyword cleanup, and bid optimization. Listing improvements and organic rank gains typically show in 60–90 days. Revenue growth from a full strategy becomes clear by month 3. Agencies promising dramatic results in week 1 are showing you vanity metrics, not real business outcomes.</div>
-          </div>
-
-          <div class="q-card reveal">
-            <div class="q-card-question">
-              <span class="q-card-q-mark">Q</span>
-              What's the difference between a marketplace agency and a freelancer?
-            </div>
-            <div class="q-card-answer">
-              A freelancer typically handles one function — usually PPC or listing copy — on a project basis. An agency provides integrated account management: advertising, listing optimization, brand strategy, account health, and reporting all working together. Freelancers are cheaper upfront but rarely produce the compounding improvements that come from managing the full account. Agencies make more sense for brands at $1M+ where the integrated lift more than covers the fee.</div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CTA ===== -->
-    <section class="q-cta" aria-label="Free audit CTA">
-      <div class="container">
-        <div class="q-cta-inner reveal">
-          <p class="section-tag light" style="margin-bottom:12px;">Still Have Questions?</p>
-          <h2>Ask Us Directly.</h2>
-          <p>We don't do sales scripts. If you have a question about your specific account — ask it. The free audit is an honest conversation about what we see and what we'd do.</p>
-          <a class="btn btn-primary btn-lg" href="/about#contact-form">Get a Free Audit</a>
-          <a class="btn btn-primary" href="https://calendly.com/andrewd3/30min?hide_gdpr_banner=1&amp;utm_source=selltru.com&amp;utm_medium=cta&amp;utm_content=questions" target="_blank" rel="noopener" style="margin-top:12px;margin-left:8px;">Book a free 30-minute strategy call</a>
-        </div>
-      </div>
-    </section>
-
+<main id="st-content" tabindex="-1" class="r-page r-questions">
+<section class="st-hero r-search"><div class="r-width">
+ <span class="st-kicker">Questions and answers</span>
+ <h1>Ask a marketplace <em>specialist.</em></h1>
+ <p>Find answers about hiring an agency, running ads and selling on Amazon and Walmart.</p>
+ <form id="st-search" role="search" action="#matches" data-selltru-tracking="1">
+ <label class="r-searchbox"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+ <input type="search" id="st-query" aria-label="Search questions" placeholder="Try “agency fees”" autocomplete="off"></label>
+ <button type="submit" class="st-action">Search ↓</button>
+ <span role="status"></span></form></div></section><div class="r-width r-directory"><nav id="matches" aria-label="Question categories"><span class="st-kicker">Browse by topic</span><a class="q-nav-tab" href="#marketplace-agencies">Choosing an agency</a><a class="q-nav-tab" href="#amazon-advertising">Amazon ads</a><a class="q-nav-tab" href="#amazon-basics">Selling on Amazon</a><a class="q-nav-tab" href="#walmart">Selling on Walmart</a><a class="q-nav-tab" href="#selltru">Working with SellTru</a><a class="st-go" href="/about#contact-form">Ask our team →</a></nav><div><section class="q-section" id="marketplace-agencies"><h2>Choosing an agency</h2><details class="r-qa q-card"><summary>What is a marketplace agency?</summary><p>A marketplace agency manages your Amazon or Walmart business. Its work can include product pages, ads, inventory planning and account health. Check the <a href="/services">scope of each service</a> before you compare fees.</p></details>
+<details class="r-qa q-card"><summary>What does a marketplace agency actually do day-to-day?</summary><p>The team checks urgent account notices, inventory and ad budgets. It reviews search terms, bids and listing performance regularly, then recommends specific changes and checks whether they worked.</p></details>
+<details class="r-qa q-card"><summary>How much does a marketplace agency cost?</summary><p>Full Amazon management often runs $2,500–$6,000 per month. Advertising spend and some creative projects can cost extra. Use our <a href="/marketplace-agency-pricing">pricing calculator</a> to work out the extra sales needed to cover a fee.</p></details>
+<details class="r-qa q-card"><summary>Is it worth hiring a marketplace agency?</summary><p>Estimate the profit you could add after product costs, fees and advertising. Compare that with the monthly retainer and the cost of doing the work internally. See <a href="/blog/is-marketplace-agency-worth-it">how to assess the return</a>.</p></details>
+<details class="r-qa q-card"><summary>What questions should I ask before hiring a marketplace agency?</summary><p>Ask who will manage your account, how they decide where to move ad spend and what they do when a product goes out of stock. Request a sample report and ask who owns the campaigns. See our <a href="/blog/questions-to-ask-marketplace-agency">full interview guide</a>.</p></details>
+<details class="r-qa q-card"><summary>How do I know if my current marketplace agency is underperforming?</summary><p>Ask for the last three changes, the reason for each and the result. If reports show only traffic and ad sales, request total sales, margin, spend and conversion for the same dates.</p></details>
+<details class="r-qa q-card"><summary>When should I hire in-house?</summary><p>Consider an in-house hire if one specialist can cover the work and your business needs daily coordination. A team can help when you need several specialties at once. Compare <a href="/blog/marketplace-agency-vs-in-house">costs and responsibilities</a>.</p></details>
+<details class="r-qa q-card"><summary>How long does it take to see results from a marketplace agency?</summary><p>Agree on a baseline in the first month. Bid and catalog fixes can show up quickly. For changes in conversion or ranking, compare several weeks of data and account for promotions and seasonality.</p></details>
+<details class="r-qa q-card"><summary>What would a $3,000 retainer need to generate?</summary><p>At a 30% contribution margin after ads, a $3,000 retainer requires $10,000 in additional monthly sales to break even. Deduct any verified cost savings from the fee first.</p></details>
+<details class="r-qa q-card"><summary>What makes agency fees change as my business grows?</summary><p>Some agencies charge a percentage of ad spend or revenue. A percentage can grow when your budget increases, even if profit stays flat. Compare the proposed fee at your current volume and at your next sales target.</p></details>
+<details class="r-qa q-card"><summary>How should I evaluate agency case studies?</summary><p>Ask for a case study in a comparable category. Check the dates, starting point and whether the result includes a promotion. Ask how ad spend, fees and inventory changed during the same period.</p></details></section><section class="q-section" id="amazon-advertising"><h2>Amazon ads</h2><details class="r-qa q-card"><summary>What is ACOS on Amazon?</summary><p>Advertising cost of sales (ACoS) is ad spend divided by sales attributed to those ads. Spending $250 to generate $1,000 in ad sales gives 25% ACoS.</p></details>
+<details class="r-qa q-card"><summary>What is a good ACOS on Amazon?</summary><p>Subtract your target profit margin from the contribution margin before ads. If 35% remains after product costs, shipping and fees, and you want a 10% margin, your target ACoS is 25%.</p></details>
+<details class="r-qa q-card"><summary>What is ROAS on Amazon?</summary><p>Return on ad spend is ad-attributed sales divided by ad spend. A $1,000 return on $250 of ads is 4× ROAS. It measures revenue and excludes product costs and marketplace fees.</p></details>
+<details class="r-qa q-card"><summary>What is Amazon PPC and how does it work?</summary><p>Pay-per-click ads charge you when someone clicks. Compare <a href="/blog/amazon-sponsored-products-vs-sponsored-brands">Sponsored Products and Sponsored Brands</a> before planning a campaign. Our <a href="/blog/amazon-ppc-for-beverage-cpg-brands">food and beverage guide</a> shows why pack sizes matter.</p></details>
+<details class="r-qa q-card"><summary>Why is my Amazon ACOS so high?</summary><p>Review click costs, conversion and average order value separately. A sudden change can come from an expensive placement, a price change or a listing problem. Start with the <a href="/blog/amazon-ppc-account-audit-checklist">PPC audit checklist</a>.</p></details>
+<details class="r-qa q-card"><summary>What is the Amazon Search Term Report and why does it matter?</summary><p>It shows searches that led to ad clicks and orders. Look for high-spend terms with few orders and searches worth testing separately. Check <a href="/blog/amazon-brand-analytics-ppc-keywords">Brand Analytics</a> before adding <a href="/blog/amazon-negative-keywords-guide">negative keywords</a>.</p></details></section><section class="q-section" id="amazon-basics"><h2>Selling on Amazon</h2><details class="r-qa q-card"><summary>What is the Amazon Buy Box?</summary><p>The Buy Box, also called the Featured Offer, is the offer shoppers see by the purchase buttons. Price, availability, delivery speed and seller performance can all affect eligibility.</p></details>
+<details class="r-qa q-card"><summary>What is Amazon Brand Registry?</summary><p>Amazon Brand Registry gives eligible brand owners tools to manage content and report suspected infringement. Check trademark eligibility and prepare images showing your brand on the product or packaging.</p></details>
+<details class="r-qa q-card"><summary>What is A+ Content on Amazon?</summary><p>A+ Content adds images, comparison charts and explanations to eligible product pages. Start with questions shoppers ask repeatedly about size, fit, ingredients or use.</p></details>
+<details class="r-qa q-card"><summary>What is Amazon FBA?</summary><p>With Fulfillment by Amazon, you send inventory to Amazon and pay for services such as storage, picking, packing and shipping. Compare costs by size and weight against shipping orders yourself.</p></details>
+<details class="r-qa q-card"><summary>What is Amazon SPN?</summary><p>The Amazon Service Provider Network is a directory of third-party providers. Check the service category, scope and references for any firm you consider.</p></details>
+<details class="r-qa q-card"><summary>How long does Amazon listing optimization take to show results?</summary><p>Publication and performance are separate checks. Verify that shoppers can see the new copy and images first. Then compare conversion across periods with similar traffic, pricing and stock levels.</p></details></section><section class="q-section" id="walmart"><h2>Selling on Walmart</h2><details class="r-qa q-card"><summary>What is Walmart Marketplace?</summary><p>Walmart Marketplace lets approved third-party sellers list products on Walmart.com. You manage pricing, item content and availability, and choose a fulfillment method.</p></details>
+<details class="r-qa q-card"><summary>Should I sell on Amazon or Walmart.com?</summary><p>Start with the products you can supply reliably at a healthy margin. Compare demand, fees, delivery speed and advertising costs. Our <a href="/blog/how-to-expand-amazon-brand-to-walmart">expansion guide</a> walks through a second-channel launch.</p></details>
+<details class="r-qa q-card"><summary>What is WFS (Walmart Fulfillment Services)?</summary><p>Walmart Fulfillment Services stores inventory and handles fulfillment for eligible orders. Calculate storage and fulfillment costs for your actual package dimensions before deciding what to enroll.</p></details>
+<details class="r-qa q-card"><summary>What is Walmart Connect advertising?</summary><p>Walmart Connect offers sponsored placements and <a href="/blog/walmart-connect-display-ads">display ads</a>. Check item availability before raising bids. Use our <a href="/walmart-connect-calculator">budget calculator</a> to model a campaign.</p></details></section><section class="q-section" id="selltru"><h2>Working with SellTru</h2><details class="r-qa q-card"><summary>What size brands does SellTru work with?</summary><p>We primarily work with brands doing $1M–$20M in annual revenue. The right scope depends on your catalog size, ad budget and which responsibilities your team wants to keep.</p></details>
+<details class="r-qa q-card"><summary>Does SellTru work with Walmart.com?</summary><p>Yes. We help with account setup, listings, Walmart Connect advertising and WFS. We also coordinate stock and budgets for brands selling on both marketplaces.</p></details>
+<details class="r-qa q-card"><summary>Is SellTru an Amazon partner?</summary><p>SellTru is a member of the Amazon Ads Partner Network. Ask our team about relevant experience managing campaigns in your category.</p></details>
+<details class="r-qa q-card"><summary>What kinds of marketing does SellTru manage?</summary><p>Our marketplace team focuses on Amazon and Walmart. Ask about product search, marketplace advertising and catalog strategy. For broader marketing work, clarify what your existing team or partners can cover.</p></details>
+<details class="r-qa q-card"><summary>Does SellTru offer a free audit?</summary><p>Yes. Try the <a href="/#audit">AI listing audit</a> for a public product page or <a href="/about#contact-form">request an account review</a> for a broader look at ads, catalog and account health.</p></details>
+<details class="r-qa q-card"><summary>What does the SellTru onboarding process look like?</summary><p>We agree on goals, request appropriate account permissions and review campaigns, listings and inventory. We then share a prioritized plan, assign owners and set a reporting schedule.</p></details>
+<details class="r-qa q-card"><summary>Is there a marketplace agency in Fort Lauderdale, Florida?</summary><p>SellTru is based in <a href="/marketplace-agency-fort-lauderdale">Fort Lauderdale, Florida</a>. We work with brands across the US on Amazon and Walmart.</p></details>
+<details class="r-qa q-card"><summary>How does SellTru use AI to make ad decisions?</summary><p>AI helps us group search terms and flag spending that isn’t producing orders. Our specialists check margin, available stock and conversion before deciding where to move the budget. <a href="/#ai">See an example</a>.</p></details>
+<details class="r-qa q-card"><summary>What's the difference between a marketplace agency and a freelancer?</summary><p>A freelancer can be a good fit for a focused project such as listing copy. A team helps when ads, inventory and catalog decisions need to happen together.</p></details></section></div></div><section class="r-end"><div class="r-width"><div><span class="st-kicker">Talk to SellTru</span><h2>What’s happening in your account?</h2><p>Bring one product page or a question about your ad spend. Our team will walk through what we’d check first.</p></div>
+ <div><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a free call →</a>
+ <a class="st-go" href="/about#contact-form">Send a question →</a></div></div></section>
   </main>
   <footer class="st-foot">
   <div class="st-grid">
-    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call ↗</a></div>
+    <div><a class="st-logo" href="/" aria-label="SellTru home"><svg aria-hidden="true" viewBox="0 0 41 38"><path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff"/><path d="M11 34L19 13L29 8L19 34Z" fill="#317cff"/><path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7"/></svg>SellTru</a><p>Amazon and Walmart marketplace management from Fort Lauderdale, Florida.</p><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a></div>
     <div><h3>Services</h3>
       <a href="/amazon-marketing">Amazon management</a>
       <a href="/amazon-ppc-management">Amazon PPC</a>
@@ -965,7 +411,6 @@
   <div class="st-bottom"><span>© 2026 SellTru</span><a href="/marketplace-agency-pricing">Pricing</a><a href="/about">About us</a><a href="/">Home</a></div>
   <small>Amazon, Amazon Ads, and all related logos are trademarks of Amazon.com, Inc., or its affiliates.</small>
 </footer>
-
   <script src="/js/main.js" defer></script>
 </body>
 </html>

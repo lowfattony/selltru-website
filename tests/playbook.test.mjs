@@ -25,3 +25,17 @@ test('calendar exports omit contacts, past dates and closed sales, and fold UTF-
   assert.match(file,/DTSTART;VALUE=DATE:20260201/);
   assert.ok(file.replaceAll('\r\n ','').includes('🧭'.repeat(42)+'\\, Inc.'));
 });
+
+test('renewal preparation uses calendar days and excludes ended contracts', () => {
+  const client = {stage:'won', owner:'Lee', renewalDate:'2028-03-30', reviewDate:'2028-03-12'};
+  const today = '2028-02-29';
+  const plan = playbook.renewal(client,today);
+  assert.equal(plan.prep,today);
+  assert.equal(plan.group,'Next 30 days');
+  assert.equal(playbook.renewal({...client, renewalDate:''},today).group,'Missing date');
+  assert.equal(playbook.renewal(client,'2028-03-31').group,'Past due');
+  assert.equal(playbook.renewal(client,'2028-02-28').group,'Later');
+  assert.equal(playbook.renewal(client,'2028-03-20').action,'Catch up on the overdue review');
+  const dates = playbook.dates([client,{...client,stage:'churned'}],today);
+  assert.deepEqual(dates.map(x=>x.name),['Prepare renewal','Monthly review','Renewal']);
+});

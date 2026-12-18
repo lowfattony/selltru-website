@@ -158,6 +158,7 @@
     'Work queue': (d) => !closed(d),
     Opportunities: lead,
     Clients: signed,
+    Renewals: signed,
     Closed: closed,
     Sources: () => true,
   };
@@ -166,6 +167,7 @@
     .join('');
   $('#stageFilter').innerHTML = '<option value="">All stages</option>' + options(stages);
   function filter() {
+    $('#stageFilter').disabled = view === 'Renewals';
     const stage = $('#stageFilter').value,
       owner = $('#owner').value,
       q = $('#q').value.trim().toLowerCase();
@@ -184,6 +186,27 @@
       $('#list').innerHTML = empty(
         rows.length ? 'No matches. Try another filter.' : 'No contacts yet. Add an account to get started.',
       );
+      return;
+    }
+    if (view === 'Renewals') {
+      const accounts = list.map((d) => ({ d, ...window.selltruRenewal(d) }));
+      const bands = ['Past due', 'Next 30 days', 'Missing date', 'Later'];
+      const grouped = bands.map((label) => accounts.filter((item) => item.group === label)
+        .sort((a, b) => a.delta - b.delta || b.d.mrr - a.d.mrr));
+      const summary = grouped.map((items, i) =>
+        '<div><span>' + bands[i] + '</span><b>' + sum(items.map((item) => item.d), 'mrr') +
+        '</b><small>' + items.length + (items.length === 1 ? ' client' : ' clients') + '</small></div>'
+      ).join('');
+      $('#list').innerHTML = '<section class="renewals"><h3>Monthly fees by renewal date</h3>' +
+        '<div class="bands">' + summary + '</div><p>Open a client to update terms, schedule a review or draft a renewal email.</p></section>' +
+        grouped.flat().slice(0, limit).map(({d, action, group, delta}) =>
+          '<button class="renewal" ' + rowButton(d) + '><span><b>' + esc(brand(d)) +
+          '</b><small>' + esc(d.owner || 'Unassigned') + ' · ' + usd(d.mrr) + '/mo</small></span>' +
+          '<span class="' + (delta !== null && delta < 0 ? 'due' : '') + '">' +
+          esc(d.renewalDate ? short(d.renewalDate) : 'No date') + '<small>' + group + '</small></span>' +
+          '<span>' + esc(action) + '<small>' + (d.reviewDate ? 'Review · ' + short(d.reviewDate) : 'No review scheduled') +
+          '</small></span></button>'
+        ).join('');
       return;
     }
     if (view === 'Sources') {

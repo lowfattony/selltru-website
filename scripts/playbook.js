@@ -30,6 +30,21 @@
     }
     return { leads, offers, wins, change };
   }
+  function renewal(d, today = day()) {
+    if (d.stage !== 'won') return null;
+    const delta = d.renewalDate ? (Date.parse(d.renewalDate) - Date.parse(today)) / 86400000 : null;
+    const prep = delta === null ? '' : new Date(Date.parse(d.renewalDate) - 30 * 86400000).toISOString().slice(0, 10);
+    const group = delta === null ? 'Missing date' : delta < 0 ? 'Past due' : delta <= 30 ? 'Next 30 days' : 'Later';
+    const action = !d.owner ? 'Assign an owner'
+      : delta === null ? 'Confirm contract dates'
+      : delta < 0 ? 'Verify renewal outcome'
+      : !d.reviewDate || d.reviewDate > d.renewalDate ? 'Set a review before renewal'
+      : d.reviewDate < today ? 'Catch up on the overdue review'
+      : delta === 0 ? 'Confirm terms today'
+      : delta <= 30 ? 'Confirm next quarter’s scope'
+      : 'Prepare renewal on ' + prep;
+    return { delta, prep, group, action };
+  }
   function dates(rows, today = day()) {
     return rows
       .flatMap((d) =>
@@ -38,6 +53,7 @@
           : [
               ['Follow-up', !d.blocked && d.followUp],
               ['Monthly review', d.stage === 'won' && d.reviewDate],
+              ['Prepare renewal', renewal(d, today)?.prep],
               ['Renewal', d.stage === 'won' && d.renewalDate],
             ]
               .filter(([, date]) => /^\d{4}-\d\d-\d\d$/.test(date) && date >= today)
@@ -113,9 +129,10 @@
     ];
   }
   if (typeof window === 'undefined') {
-    module.exports = { movement, dates, calendar, topic };
+    module.exports = { movement, dates, calendar, topic, renewal };
     return;
   }
+  window.selltruRenewal = renewal;
   const el = (s) => document.querySelector(s);
   const node = (tag, text, cls) => {
     const n = document.createElement(tag);
@@ -224,7 +241,7 @@
       node('h3', 'Team calendar'),
       node(
         'p',
-        'Includes company names and dates from today onward. Import privately. This is a snapshot and sends no invitations.',
+        'Includes company names, upcoming dates and a reminder 30 days before renewal. Import privately. This is a snapshot and sends no invitations.',
       ),
     );
     if (events.length && crypto.subtle)

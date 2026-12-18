@@ -189,3 +189,38 @@ document.addEventListener('click', (event) => {
       event_label: new URL(booking.href).searchParams.get('utm_content'),
     });
 });
+
+// Match the weekly limits in the sample review. No account inputs leave the page.
+const budgetDemo = document.getElementById('budget-test');
+if (budgetDemo) {
+  const get = (id) => budgetDemo.querySelector('#mix-' + id);
+  const margin = get('margin');
+  const days = get('days');
+  const reset = get('reset');
+  function decide() {
+    const lowMargin = margin.valueAsNumber < 17;
+    const lowStock = days.valueAsNumber < 21;
+    const pause = lowMargin || lowStock;
+    const reason = lowMargin && lowStock ? 'margin and stock' : lowMargin ? 'margin' : 'stock';
+    const percent = margin.valueAsNumber.toFixed(1) + '%';
+    const cover = days.value + (days.value === '1' ? ' day' : ' days');
+    get('percent').textContent = percent;
+    get('stock').textContent = cover;
+    margin.setAttribute('aria-valuetext', percent);
+    days.setAttribute('aria-valuetext', cover);
+    get('values').textContent = pause ? '$57K / $14K' : '$56K / $15K';
+    get('fill').style.width = ((pause ? 57 : 56) / 71) * 100 + '%';
+    const action = pause ? 'Hold the budget until ' + reason + (lowStock && lowMargin ? ' recover' : ' recovers')
+      : 'Test $1,000 on Walmart this week';
+    if (get('action').textContent !== action) get('action').textContent = action;
+    budgetDemo.classList.toggle('paused', pause);
+  }
+  margin.oninput = days.oninput = decide;
+  reset.onclick = () => {
+    margin.value = margin.defaultValue;
+    days.value = days.defaultValue;
+    decide();
+  };
+  decide();
+  get('controls').hidden = reset.hidden = false;
+}

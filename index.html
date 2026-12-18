@@ -440,19 +440,30 @@
 <div>
 <span class="label">Inside a monthly review</span>
 <h2>Would you move <em>$4,000</em> to Walmart?</h2>
-<p>In this example, Walmart is growing faster but a key item could sell out. See how our team would test a budget shift while protecting margin and keeping that item out of the campaign.</p>
-<div class="team-links"><a href="/selltru-sample-review.pdf" class="btn" target="_blank" rel="noopener">Read the sample review (PDF) →</a>
-<a href="/growth-plan" class="text">See the 90-day plan <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<p>Our AI compares ad performance with stock across the catalog. In this sample review, Walmart has 39 days of glass sets left and just eight days of replacement lids. We’d advertise the sets and leave the lids out.</p>
+<p>Try a Friday budget review. Change the margin or stock to see whether we’d move the next $1,000 from Amazon to Walmart.</p>
+<div class="team-links"><a href="/free-audit?focus=ad-budget" class="btn">Review my ad spend <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a href="/selltru-sample-review.pdf" class="text" target="_blank" rel="noopener">Read the sample review (PDF) <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div>
-<figure class="mix">
+<figure class="mix" id="budget-test">
 <figcaption>Monthly ad budget <span>Fictional example</span></figcaption>
 <strong>$71,000</strong>
 <div class="mix-key"><span>Amazon</span><span>Walmart</span></div>
 <div class="mix-row">April spend <b>$57K <span>/</span> $14K</b></div>
 <div class="mix-bar" aria-hidden="true"><i style="width:80.28%"></i></div>
-<div class="mix-row">Proposed for May <b>$53K <span>/</span> $18K</b></div>
-<div class="mix-bar" aria-hidden="true"><i style="width:74.65%"></i></div>
-<div class="mix-rule"><b>When to pause</b>Stop the test if Walmart contribution margin falls below 17% or the promoted item has less than 21 days of stock.</div>
+<div class="mix-row">Proposed spend <b id="mix-values">$56K / $15K</b></div>
+<div class="mix-bar" aria-hidden="true"><i id="mix-fill" style="width:78.87%"></i></div>
+<div id="mix-controls" hidden>
+<label class="mix-row" for="mix-margin">Walmart contribution margin <b id="mix-percent">23.6%</b></label>
+<input type="range" id="mix-margin" min="5" max="35" step="0.1" value="23.6" aria-describedby="mix-policy">
+<label class="mix-row" for="mix-days">Glass sets in stock <b id="mix-stock">39 days</b></label>
+<input type="range" id="mix-days" min="0" max="60" value="39" aria-describedby="mix-policy">
+</div>
+<div class="mix-rule">
+<b id="mix-action" role="status">Test $1,000 on Walmart this week</b>
+<span id="mix-policy">Move up to $1,000 a week for four weeks. Pause below 17% contribution margin or 21 days of stock.</span>
+</div>
+<button type="button" id="mix-reset" hidden>Reset example</button>
 </figure>
 </div>
 </section>

@@ -14,11 +14,13 @@
     };
   }
 
+  const budgetReview = new URLSearchParams(location.search).get('focus') === 'ad-budget';
   let submitting = false;
   for (const card of document.querySelectorAll('[data-review]')) {
     const key = card.dataset.review;
     const find = (suffix) => document.getElementById(key + '-' + suffix);
     const form = find('form');
+    if (budgetReview && !form.elements.priority.value) form.elements.priority.value = 'Improve ad profit';
     const steps = [find('step-1'), find('step-2')];
     const submit = find('submit-btn');
     const back = find('back-btn');
@@ -53,7 +55,7 @@
       if (!validate(steps[1])) return;
       const data = Object.fromEntries(new FormData(form));
       if (data._gotcha) return;
-      data.source = 'Free account review';
+      data.source = budgetReview ? 'Homepage ad budget review' : 'Free account review';
       submitting = submit.disabled = back.disabled = true;
       submit.textContent = 'Sending…';
       error.textContent = '';

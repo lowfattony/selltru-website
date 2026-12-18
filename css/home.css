@@ -1799,3 +1799,40 @@ blockquote {
 .mix-rule {color:#3a5373;font-size:15px;padding-top:18px;border-top:1px solid #dce7f5}
 .mix-rule b {display:block;color:#0a2345;margin-bottom:5px}
 @media(max-width:450px){.mix-row{font-size:13px}.mix figcaption{align-items:start;flex-direction:column}.mix strong{display:block;margin-top:10px}#team .team-links .btn {font-size:15px;padding-inline:14px}}
+
+#mix-controls {
+  border-top:1px solid #dce7f5;
+  padding:18px 0 4px;
+}
+#mix-controls b {color:#074dc6}
+#mix-controls input {
+  display:block;
+  width:100%;
+  height:32px;
+  margin:0 0 9px;
+  accent-color:#085aea;
+  cursor:pointer;
+}
+#mix-controls input:focus-visible,#mix-reset:focus-visible {
+  outline:3px solid #0754d8;
+  outline-offset:3px;
+}
+#budget-test .mix-rule {
+  border:0;
+  padding:16px;
+  border-radius:14px;
+  background:#e9f9f5;
+  font-size:14px;
+}
+#mix-action {font-size:16px;color:#075e50}
+#budget-test.paused .mix-rule {background:#fff4df}
+.paused #mix-action {color:#88470b}
+#mix-reset {
+  font:600 14px Inter;
+  color:#074dc6;
+  border:0;
+  background:none;
+  padding:12px 0 4px;
+  cursor:pointer;
+}
+#mix-reset:hover {text-decoration:underline}

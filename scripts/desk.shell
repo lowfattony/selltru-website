@@ -1,0 +1,42 @@
+<section class="wrap desk" aria-label="Workspace files">
+  <div class="desk-actions">
+    <button id="switch-space"></button>
+    <button id="import-csv">Import Formspree CSV</button>
+    <button id="restore">Open backup</button>
+    <button id="backup" class="primary">Save backup</button>
+    <button id="desk-clear" hidden>Clear workspace</button>
+    <input type="file" id="desk-file" hidden />
+  </div>
+  <p role="status" id="desk-state"></p>
+  <p id="desk-message" role="status"></p>
+  <button type="button" id="confirm-download" hidden>Mark backup saved</button>
+</section>
+<dialog id="vault" aria-labelledby="vault-title">
+  <form id="vault-form" autocomplete="off">
+    <h2 id="vault-title"></h2>
+    <p id="vault-info"></p>
+    <label
+      >Backup password<input
+        id="vault-key"
+        type="password"
+        autocomplete="new-password"
+        minlength="12"
+        maxlength="256"
+        required
+    /></label>
+    <label
+      >Repeat password<input
+        id="vault-repeat"
+        type="password"
+        autocomplete="new-password"
+        minlength="12"
+        maxlength="256"
+        required
+    /></label>
+    <p id="vault-error" role="alert"></p>
+    <div class="controls">
+      <button id="vault-cancel" type="button">Cancel</button
+      ><button class="primary" id="vault-action" type="submit"></button>
+    </div>
+  </form>
+</dialog>

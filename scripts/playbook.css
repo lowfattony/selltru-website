@@ -1,0 +1,144 @@
+#queue-tools {
+  margin-top: 18px;
+}
+#account-tools,
+#queue-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+#queue-tools span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+#queue-tools button,
+#account-tools button,
+.pb-top button {
+  font-size: 13px;
+  padding: 9px 13px;
+}
+dialog.pb {
+  width: min(660px, 96vw);
+  max-width: 100vw;
+  padding: 0;
+  max-height: 94dvh;
+  color: var(--ink);
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 24px 96px #07162a40;
+}
+.pb[open] {
+  display: flex;
+  flex-direction: column;
+}
+.pb::backdrop {
+  background: #0c1e3d99;
+}
+.pb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--line);
+  font:
+    700 20px Tight,
+    Arial,
+    sans-serif;
+}
+.pb-top button {
+  font-family: Inter, sans-serif;
+}
+.pb-content {
+  padding: 24px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.pb-content h3 {
+  font:
+    700 18px Tight,
+    Arial,
+    sans-serif;
+  margin: 24px 0 12px;
+}
+.pb-content h3:first-child {
+  margin-top: 0;
+}
+.pb-content p,
+.pb-content small {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.pb-content textarea,
+.pb-content select {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  line-height: 1.5;
+}
+.pb-content textarea {
+  resize: vertical;
+}
+.pb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.pb-grid div {
+  background: #edf4ff;
+  border-radius: 10px;
+  padding: 14px 10px;
+  font-size: 12px;
+}
+.pb-grid strong {
+  display: block;
+  color: var(--blue);
+  font-size: 21px;
+}
+.pb-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 0.7fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+dialog.pb-wide {
+  width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+}
+.pb-wide .pb-content {
+  padding: 0;
+  flex: 1;
+}
+.pb-wide iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 700px) {
+  #queue-tools span {
+    width: 100%;
+    margin-top: 6px;
+  }
+  #account-tools button,
+  #queue-tools button {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .pb-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pb-row {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .pb-content {
+    padding: 16px;
+  }
+}

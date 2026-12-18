@@ -71,7 +71,7 @@ function nextMonth(now) {
   end.setUTCDate(Math.min(end.getUTCDate(), date.getUTCDate()));
   return end.toISOString().slice(0, 10);
 }
-function editable(patch) {
+export function editable(patch) {
   if (!patch || typeof patch !== 'object' || Array.isArray(patch) || !Object.keys(patch).length)
     throw new InputError('Specify at least one field.');
   const fields = {};
@@ -108,7 +108,7 @@ function editable(patch) {
   }
   return fields;
 }
-function updateRecord(old, email, fields, now, source) {
+export function updateRecord(old, email, fields, now, source) {
   const { completeReview, ...changes } = fields;
   const d = { email, source, created: now, ...old, ...changes, updated: now };
   const stage = d.stage ?? 'new';

@@ -162,6 +162,8 @@
   <script src="/js/site.js" defer></script>
   <link rel="stylesheet" href="/css/resources.css">
   <script src="/js/resources.js" defer></script>
+  <link rel="stylesheet" href="/css/economics.css">
+  <script src="/js/economics.js" defer></script>
 </head>
 <body class="resources">
 
@@ -174,18 +176,40 @@
   <button type="button" aria-expanded="false" aria-controls="st-links" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 8H22M2 16H22"/></svg></button>
 </header>
 <main id="st-content" tabindex="-1" class="r-page r-marketplace-agency-pricing">
-<section class="st-hero">
+<section class="st-hero" id="st-price" data-clarity-mask="true">
   <div class="st-layout">
     <div>
       <span class="st-kicker">Marketplace agency pricing</span>
-      <h1>What should you <em>pay an agency?</em></h1>
-      <p>SellTru charges a flat monthly retainer starting at $3,000. Compare what agencies typically include, then use your margin to see what the fee would need to earn back.</p>
-      <div class="st-actions"><a class="st-action" href="https://calendly.com/andrewd3/30min">Book a Free Call →</a><a class="st-alt" href="#fees">Compare fees ↓</a></div>
+      <h1>Will the retainer <em>pay for itself?</em></h1>
+      <p>SellTru’s flat fee starts at $3,000 a month. <a href="#fees">Compare fees ↓</a> or test a monthly scenario with your own numbers.</p>
+      <div class="ec-fields">
+        <label>Agency fee ($)<input id="st-fee" type="number" min="1" max="1000000" value="5000" required></label>
+        <label>Margin before ads (%)<input id="st-margin" type="number" step=".01" min=".01" max="100" value="30" aria-describedby="ec-help" required></label>
+        <label>Ad spend change ($)<input id="ec-ads" type="number" min="-100000000" max="100000000" value="0" aria-describedby="ec-help" required></label>
+        <label>Extra net sales ($)<input id="ec-sales" type="number" min="0" max="100000000" value="20000" required></label>
+      </div>
+      <p id="ec-help">Use margin after product, fulfillment and marketplace costs. Enter only the change in ad spend. Use a negative amount for cuts.</p>
+      <p id="ec-error" role="alert"></p>
+      <div class="ec-tools"><button type="button" id="ec-reset">Reset example</button><span>Calculated in your browser</span></div>
     </div>
-    <div class="st-panel" id="st-price" data-clarity-mask="true"><span class="st-kicker">Break-even calculator</span>
-  <label>Monthly agency fee ($)<input id="st-fee" type="number" min="1" max="1000000" value="3000" required></label>
-  <label>Contribution margin after ads (%)<input id="st-margin" type="number" step="any" min="0.01" max="100" value="30" required></label>
-  <output for="st-fee st-margin" aria-live="polite">$10,000</output><small>Extra monthly sales needed to cover the fee if your margin stays the same. Enter your margin after product costs, marketplace fees, shipping and ads.</small></div>
+    <div class="ec-card">
+      <span class="st-kicker" id="ec-title">Extra monthly sales to break even</span>
+      <output aria-labelledby="ec-title" for="st-fee st-margin ec-ads" aria-live="polite">—</output>
+      <div class="ec-meter" aria-hidden="true"><div></div><i></i></div>
+      <p id="ec-status" aria-live="polite"></p>
+      <dl>
+        <div><dt>Contribution on extra sales</dt><dd id="ec-gross">—</dd></div>
+        <div><dt>After ad spend change</dt><dd id="ec-marketing">—</dd></div>
+        <div><dt>After ads and agency fee</dt><dd id="ec-net">—</dd></div>
+      </dl>
+      <p class="ec-note">Illustration only. Assumes a constant margin, a new agency fee and no other cost changes. Sales targets round up to whole dollars.</p>
+      <noscript>Enable JavaScript for live results or divide the fee plus the ad spend change by your margin as a decimal.</noscript>
+      <div class="st-actions">
+        <a class="st-action" href="https://calendly.com/andrewd3/30min">Review with our team →</a>
+        <button type="button" id="ec-print" disabled>Print / save PDF</button>
+      </div>
+      <p class="ec-paper">SellTru · selltru.com/marketplace-agency-pricing</p>
+    </div>
   </div>
 </section><section class="r-width r-block" id="fees"><div class="r-heading"><span class="st-kicker">Monthly market ranges</span><h2>What does the fee cover?</h2><p>These are examples of agency pricing by scope. Ask for a written quote that separates management, media spend, creative production and one-time setup.</p></div><div class="r-three r-tiers"><article><span>Advertising only</span><h3>$1,500–$2,500</h3><p>For teams that already manage their listings and inventory.</p><ul><li>Campaign setup and targeting</li><li>Bid and budget changes</li><li>Search term reviews</li><li>Monthly reporting</li></ul><a class="st-go" href="/amazon-ppc-management">Amazon PPC management →</a></article><article><span>Full Amazon management</span><h3>$2,500–$6,000</h3><p>For brands that want a single team running the Amazon channel.</p><ul><li>PPC strategy and execution</li><li>Listings and A+ Content</li><li>Account health monitoring</li><li>Sales and inventory reviews</li></ul><a class="st-go" href="/amazon-account-management-services">Amazon account management →</a></article><article><span>Multiple channels</span><h3>$7,000–$15,000+</h3><p>For larger catalogs, multiple brands or expansion to new markets.</p><ul><li>Multi-brand planning</li><li>Amazon DSP and creative</li><li>Walmart channel management</li><li>Cross-market reporting</li></ul><a class="st-go" href="/full-service-marketplace-management">Full-service management →</a></article></div></section>
  <section class="r-soft"><div class="r-width r-spread r-block"><div class="r-heading"><span class="st-kicker">Compare proposals</span><h2>Same brand, three different invoices.</h2><p>Consider a month with $100,000 in sales and $20,000 in ad spend. Each fee below uses an example rate. See what changes when spend rises but sales stay flat.</p></div>

@@ -42,6 +42,7 @@
         </div>
       </div>
       <section class="metrics" aria-label="Summary" id="metrics"></section>
+      <div id="queue-tools"></div>
       <nav id="tabs" aria-label="Views"></nav>
       <div class="filters">
         <label class="search"
@@ -73,8 +74,8 @@
         <aside id="rail"></aside>
       </div>
     </main>
-    <dialog aria-labelledby="record-title">
-      <form id="edit" autocomplete="off">
+    <dialog id="account-editor" aria-labelledby="record-title">
+      <div id="editor-shell">
         <div class="dialog-head">
           <div>
             <small id="record-context"></small>
@@ -82,13 +83,16 @@
           </div>
           <button type="button" id="close" aria-label="Close editor">×</button>
         </div>
-        <div class="scroll" id="fields"></div>
+        <div class="scroll" id="fields">
+          <div id="account-tools"></div>
+          <form id="edit" autocomplete="off"></form>
+        </div>
         <div class="dialog-foot">
           <p role="alert" id="error"></p>
           <button type="button" id="cancel">Cancel</button
-          ><button class="primary" id="save">Save changes</button>
+          ><button class="primary" id="save" form="edit" type="submit">Save changes</button>
         </div>
-      </form>
+      </div>
     </dialog>
   </body>
 </html>

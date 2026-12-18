@@ -72,3 +72,43 @@ test('offline review escapes supplied strings and embeds no raw client JSON or n
   assert.doesNotMatch(out, /avoid this internal note|Fictional data/);
   assert.match(out, /default-src 'none'/);
 });
+
+test('builder embeds the renderer and the example without external dependencies', async () => {
+  const { reviewBuilder } = await import('../scripts/review-builder.mjs');
+  const { Script } = await import('node:vm');
+  const html = reviewBuilder();
+  const $ = load(html);
+  assert.equal($('script').length, 1);
+  const code = $('script').html();
+  assert.doesNotThrow(() => new Script(code));
+  assert.match(code, /window.prefillReview/);
+  assert.match(code, /Sample portfolio/);
+  assert.doesNotMatch(code, /readFileSync|localStorage|sessionStorage|fetch\(/);
+  assert.equal($('[src],link,form[action],iframe[srcdoc]').length, 0);
+  assert.match($('iframe').attr('sandbox'), /allow-modals/);
+  assert.ok(!$('iframe').attr('sandbox').includes('allow-same-origin'));
+  assert.equal($('input[type=file][hidden]').length, 1);
+  assert.match(html, /default-src 'none'/);
+});
+
+test('CLI creates a standalone report and refuses to overwrite it', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { mkdtempSync, unlinkSync, existsSync, rmdirSync } = await import('node:fs');
+  const dir = mkdtempSync(join(tmpdir(), 'client-review-'));
+  const target = join(dir, 'sample.html');
+  const run = () => spawnSync(process.execPath, ['scripts/review.mjs', 'scripts/review.example.json', target], {
+    cwd: new URL('../', import.meta.url),
+    encoding: 'utf8',
+  });
+  try {
+    const result = run();
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(readFileSync(target, 'utf8'), /Sample portfolio/);
+    assert.notEqual(run().status, 0);
+  } finally {
+    if (existsSync(target)) unlinkSync(target);
+    rmdirSync(dir);
+  }
+});

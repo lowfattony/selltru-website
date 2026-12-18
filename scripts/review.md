@@ -2,7 +2,17 @@
 
 Use Node 22 or newer from the repository root. The generator reads one local JSON file and embeds the site's font, CSS and chart controls. It makes no network calls and never sends the report. The sample uses fictional amounts and generic roles.
 
-## Prepare a review
+## Use the offline editor
+
+Open the generated Review-Builder.html in a modern browser. Choose **New review** before entering client information. Editing the example always keeps its fictional label. Fill the five sections, including optional history if available. Enter the most recent prior month first in Trend history. Each additional row inserts an older month.
+
+**Save JSON** downloads an editable file. Incomplete reviews are saved as drafts and can be reopened with **Open JSON**. Completed reviews use the same JSON format as the command-line tool. No state is saved automatically. Closing or refreshing the editor discards unsaved changes. Protect all files, including downloads.
+
+Choose **Preview & print** to review each section. The print control is inside the preview. **Download HTML** produces a self-contained client report. Share only the reviewed output through your approved private channel. Keep the editor and editable JSON with the team.
+
+To generate a new copy of the blank tool with its fictional example, run `node scripts/review-builder.mjs "$HOME/private/Review-Builder.html"`. No server, account, installation or internet access is needed to use that HTML file. When embedded by a trusted local team tool, `window.prefillReview({company, owner})` starts a new private review containing only those two values and the previous reporting month. The function returns false if the user chooses to preserve unsaved changes.
+
+## Prepare a review from the command line
 
 1. Create a private folder outside the repository. Copy `scripts/review.example.json` there. Replace every sample figure and line of commentary. Use `"sample": false` only when the account owner has reviewed the inputs.
 2. Generate a fresh file. Both private input and report must stay outside this public site. Existing reports cannot be overwritten.

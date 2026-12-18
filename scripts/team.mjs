@@ -1,4 +1,6 @@
 // Run on a trusted workstation. Never proxy this loopback-only server.
+import { samples } from './team-samples.mjs';
+import { scripts, styles } from './team-tools.mjs';
 import { createServer } from 'node:http';
 import { homedir } from 'node:os';
 import { join, sep } from 'node:path';
@@ -30,10 +32,23 @@ const files = new Map([
   ['/tight.woff2', ['../fonts/peptide/inter-tight-normal-400800.woff2', 'font/woff2']],
   ['/inter.woff2', ['../fonts/peptide/inter-normal-400700.woff2', 'font/woff2']],
 ]);
+const extra =
+  styles
+    .map((name, i) => {
+      files.set('/tools' + i + '.css', [name, 'text/css; charset=utf-8']);
+      return '<link rel="stylesheet" href="/tools' + i + '.css">';
+    })
+    .join('') +
+  scripts
+    .map((name, i) => {
+      files.set('/tools' + i + '.js', [name, 'text/javascript; charset=utf-8']);
+      return '<script src="/tools' + i + '.js" defer></script>';
+    })
+    .join('');
 const headers = {
   'Cache-Control': 'no-store',
   'Content-Security-Policy':
-    "default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'",
+    "default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'",
   'Referrer-Policy': 'no-referrer',
   'X-Frame-Options': 'DENY',
   'Cross-Origin-Resource-Policy': 'same-origin',
@@ -58,113 +73,7 @@ async function demoData() {
       return { modified: true };
     },
   };
-  const now = Date.now();
-  const date = (days) => {
-    const d = new Date(now);
-    d.setDate(d.getDate() + days);
-    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  };
-  const fixtures = [
-    [
-      'Northline Goods',
-      'proposal',
-      'Revisit the scope with finance',
-      -2,
-      'Andrew',
-      5800,
-      'Growth plan',
-      'Agency transition',
-    ],
-    [
-      'Cedar & Bay',
-      'won',
-      'Approve the launch assortment',
-      4,
-      'Morgan',
-      7500,
-      'Walmart guide',
-      'Walmart expansion',
-    ],
-    [
-      'Vale Nutrition',
-      'booked',
-      'Prepare a SKU margin review',
-      0,
-      'Andrew',
-      0,
-      'Calendly',
-      'Improve ad profit',
-    ],
-    ['Linden Home', 'new', '', -1, '', 0, 'AI audit', 'Amazon listing review'],
-    ['Scout Supply', 'won', 'Review ad pacing', 1, 'Jamie', 5400, 'Growth plan', 'Improve ad profit'],
-    [
-      'Saltwater Labs',
-      'contacted',
-      'Confirm stock coverage',
-      1,
-      'Morgan',
-      0,
-      'AI audit',
-      'Walmart expansion',
-    ],
-    [
-      'Park Avenue Pet',
-      'won',
-      'Confirm access to Seller Central',
-      0,
-      'Jamie',
-      6300,
-      'Account review',
-      'Agency transition',
-    ],
-    ['Outpost Kitchen', 'new', '', -2, '', 0, 'Account review', 'Improve ad profit'],
-    [
-      'Juniper & Ash',
-      'proposal',
-      'Agree on handoff timing',
-      5,
-      'Andrew',
-      6500,
-      'Growth plan',
-      'Agency transition',
-    ],
-    ['Acorn Kids', 'won', 'Check branded spend', 6, 'Morgan', 5100, 'AI audit', 'Improve ad profit'],
-    ['Bloom Workshop', 'lost', '', 2, 'Jamie', 0, 'Calendly', 'Listing review'],
-    ['Springform', 'new', '', 0, '', 0, 'Growth plan', 'Walmart expansion'],
-  ];
-  for (const [i, [company, stage, nextAction, days, owner, amount, source, priority]] of fixtures.entries()) {
-    const email = 'contact' + (i + 1) + '@example.com';
-    const active = stage === 'won';
-    const created = now - (stage === 'new' ? -days * 24 + 3 : active ? 1200 + i : 280 + i) * 3600000;
-    const row = {
-      company,
-      email,
-      created,
-      updated: created,
-      version: 1,
-      stage,
-      nextAction,
-      owner,
-      priority,
-      source,
-      marketplace: priority.includes('Walmart') ? 'Walmart' : 'Amazon',
-      adspend: '$10K – $50K',
-      followUp: nextAction ? date(days) : '',
-      proposal: stage === 'proposal' ? amount : 0,
-      mrr: active ? amount : 0,
-      history: [{ stage: 'new', at: created, mrr: 0 }],
-      reviewHistory: [],
-      onboarding: [],
-    };
-    if (stage !== 'new') row.history.push({ stage, at: created + 86400000, mrr: row.mrr });
-    if (active)
-      Object.assign(row, {
-        reviewDate: date(i === 1 ? 0 : i === 4 ? 4 : 20),
-        renewalDate: date(i === 4 ? 17 : 86),
-        onboarding: i === 6 ? ['kickoff'] : ['kickoff', 'access', 'baseline', 'plan'],
-      });
-    state.set(pipeline(store, secret).keyFor(email), { data: row, etag: 1 });
-  }
+  for (const row of samples()) state.set(pipeline(store, secret).keyFor(row.email), { data: row, etag: 1 });
   return (req) => handle(req, store, { PIPELINE_ADMIN: admin, PIPELINE_SECRET: secret });
 }
 async function privateStore() {
@@ -295,10 +204,35 @@ const server = createServer(async (req, res) => {
   try {
     if (req.headers.host !== host + ':' + port || (req.headers.origin && req.headers.origin !== origin))
       return fail(403);
+    if (req.method === 'GET' && ['/proposal', '/review', '/kickoff'].includes(req.url)) {
+      const html =
+        req.url === '/kickoff'
+          ? await (await import('./kickoff.mjs')).kickoffBuilder()
+          : req.url === '/proposal'
+            ? await (await import('./proposal.mjs')).builder()
+            : await (await import('./review-builder.mjs')).reviewBuilder();
+      res.writeHead(200, {
+        ...headers,
+        'Content-Type': 'text/html; charset=utf-8',
+        'X-Frame-Options': 'SAMEORIGIN',
+        'Content-Security-Policy':
+          "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; frame-src 'self' about: blob:; frame-ancestors 'self'; form-action 'none'; base-uri 'none'",
+      });
+      return res.end(html);
+    }
     if (req.method === 'GET' && files.has(req.url)) {
       const [file, type] = files.get(req.url);
       const asset = await readFile(new URL(file, import.meta.url));
-      return send(200, req.url === '/' ? asset.toString().replace('__MODE__', mode) : asset, type);
+      return send(
+        200,
+        req.url === '/'
+          ? asset
+              .toString()
+              .replace('__MODE__', mode)
+              .replace('<script src="/app.js"', extra + '<script src="/app.js"')
+          : asset,
+        type,
+      );
     }
     if (req.method !== 'POST' || req.url !== '/accounts') return fail(404);
     if (req.headers.origin !== origin || req.headers['content-type'] !== 'application/json') return fail(403);

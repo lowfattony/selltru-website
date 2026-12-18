@@ -2,7 +2,8 @@
   'use strict';
   const $ = (s) => document.querySelector(s);
   const demo = document.body.dataset.mode === 'demo';
-  const local = document.body.dataset.mode === 'local';
+  const standalone = document.body.dataset.mode === 'standalone';
+  const local = standalone || document.body.dataset.mode === 'local';
   const stages = {
     new: 'New',
     contacted: 'Contacted',
@@ -38,7 +39,8 @@
   const closed = (d) => ['lost', 'churned'].includes(d.stage);
   const lead = (d) => !signed(d) && !closed(d);
   const brand = (d) => d.company || d.email;
-  const source = (d) => [d.source, d.inquirySource, d.channel, d.campaign].filter(Boolean).join(' / ') || 'Unattributed';
+  const source = (d) =>
+    [d.source, d.inquirySource, d.channel, d.campaign].filter(Boolean).join(' / ') || 'Unattributed';
   let access = demo ? 'demo' : '',
     rows = [],
     view = 'Work queue',
@@ -79,6 +81,7 @@
   const empty = (t) => '<p class="empty">' + t + '</p>';
 
   function render() {
+    window.dispatchEvent(new CustomEvent('selltru:records', { detail: { rows: structuredClone(rows) } }));
     const active = rows.filter(signed),
       open = rows.filter(lead),
       proposals = rows.filter((d) => d.stage === 'proposal');
@@ -280,7 +283,7 @@
     $('#record-context').textContent = d ? source(d) + ' · ' + fmt(d.created) : 'Manual entry';
     const choices = { ...stages };
     if (!signed(r) && r.stage !== 'churned') delete choices.churned;
-    $('#fields').innerHTML =
+    $('#edit').innerHTML =
       '<div class="grid">' +
       field('company', 'Brand') +
       field('email', 'Email', 'email', d ? 'readonly' : 'required') +
@@ -332,7 +335,9 @@
             )
             .join('') +
           (local
-            ? '<p class="note">Stored on this computer. No email will be sent. Changes here do not affect remote subscriptions.</p>'
+            ? standalone
+              ? '<p class="note">Changes stay in this tab until you download a backup. No email will be sent.</p>'
+              : '<p class="note">Stored on this computer. No email will be sent. Changes here do not affect remote subscriptions.</p>'
             : '<h3>Field notes</h3><p>' +
               (d.blocked
                 ? 'Unsubscribed'
@@ -366,7 +371,9 @@
         if (confirm('Stop field notes permanently? Unsaved account edits will be discarded.'))
           save({ action: 'stop', email: d.email });
       };
-    $('dialog').showModal();
+    $('#account-tools').replaceChildren();
+    $('#account-editor').showModal();
+    window.dispatchEvent(new CustomEvent('selltru:record', { detail: { record: structuredClone(record) } }));
     $('#fields').scrollTop = 0;
     if (!d) f.company.focus();
   }
@@ -393,6 +400,7 @@
   };
   let pending = false;
   async function api(body) {
+    if (standalone) return window.selltruDesk.request(body);
     const token = session;
     const response = await fetch('/accounts', {
       method: 'POST',
@@ -417,7 +425,7 @@
   async function save(payload) {
     if (pending) return;
     pending = true;
-    const buttons = [...$('#edit').querySelectorAll('button')];
+    const buttons = [...$('#editor-shell').querySelectorAll('button')];
     buttons.forEach((b) => (b.disabled = true));
     const token = session;
     try {
@@ -431,7 +439,7 @@
         if (record.email) rows[rows.indexOf(record)] = row;
         else rows.unshift(row);
       }
-      $('dialog').close();
+      $('#account-editor').close();
       $('#status').textContent =
         payload.action === 'stop' ? 'Field notes stopped.' : 'Saved ' + brand(row) + '.';
       render();
@@ -454,7 +462,7 @@
       render();
       $('#status').textContent = '';
       $('main').hidden = false;
-      $('#lock').hidden = demo;
+      $('#lock').hidden = demo || standalone;
       $('#login').hidden = true;
       touch();
     } catch (err) {
@@ -466,13 +474,16 @@
   }
   function lock() {
     session++;
+    window.dispatchEvent(new Event('selltru:lock'));
     access = '';
     rows = [];
     record = null;
-    $('dialog').close();
+    $('#account-editor').close();
     $('main').hidden = $('#lock').hidden = true;
     for (const key of [
-      'fields',
+      'edit',
+      'account-tools',
+      'queue-tools',
       'record-title',
       'record-context',
       'list',
@@ -489,7 +500,7 @@
     view = 'Work queue';
   }
   function touch() {
-    if (demo || !access) return;
+    if (demo || standalone || !access) return;
     clearTimeout(timer);
     timer = setTimeout(lock, 15 * 60 * 1000);
   }
@@ -525,16 +536,28 @@
     const row = e.target.closest('[data-index]');
     if (!pending && row) edit(rows[row.dataset.index]);
   });
-  $('dialog').oncancel = (e) => {
+  $('#account-editor').oncancel = (e) => {
     if (pending) e.preventDefault();
   };
-  $('#close').onclick = $('#cancel').onclick = () => $('dialog').close();
+  $('#close').onclick = $('#cancel').onclick = () => $('#account-editor').close();
   $('#mode').textContent = demo
     ? 'Demo · Fictional data'
     : local
       ? 'Local · This device only'
       : 'Private workspace';
-  if (demo) refresh();
+  if (standalone) {
+    window.selltruDesk.mount(() => {
+      $('#stageFilter').value = $('#q').value = $('#owner').value = '';
+      limit = 50;
+      view = 'Work queue';
+      $('#edit').replaceChildren();
+      $('#account-tools').replaceChildren();
+      $('#record-title').textContent = $('#record-context').textContent = '';
+      record = null;
+      refresh();
+    });
+    refresh();
+  } else if (demo) refresh();
   else {
     $('#login').hidden = false;
     window.addEventListener('pagehide', lock);

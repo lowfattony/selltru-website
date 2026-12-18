@@ -1,0 +1,53 @@
+#refresh {
+  display: none;
+}
+.desk {
+  margin-top: 18px;
+}
+.desk-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.desk button {
+  font-size: 13px;
+  padding: 8px 13px;
+}
+#switch-space {
+  background: #102b52;
+  border-color: #102b52;
+  color: white;
+}
+#desk-state,
+#desk-message {
+  font-size: 13px;
+  margin-top: 8px;
+}
+#desk-state.warn,
+#vault-error {
+  color: #9a3412;
+  font-weight: 650;
+}
+#confirm-download {
+  margin-top: 8px;
+}
+#vault {
+  width: min(450px, 94vw);
+  border: none;
+  color: var(--ink);
+  border-radius: 22px;
+  padding: 28px;
+}
+#vault::backdrop {
+  background: #081c3f85;
+}
+#vault label,
+#vault p {
+  margin: 16px 0;
+}
+#vault input {
+  font-size: 16px;
+}
+#vault button {
+  font-size: 14px;
+}

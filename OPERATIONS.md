@@ -1,5 +1,19 @@
 # SellTru | Sales and account operations
 
+## Portable desk
+
+Open SellTru-Desk.html in a modern desktop browser. It starts in a fictional demo. Open an account and try Call prep & drafts, Proposal, Kickoff or Monthly review. The document examples on the dashboard use sample data.
+
+1. Choose Start my workspace. Add an account or import a Formspree CSV. Check names, permission to contact, stage and ownership against your records. The import cannot verify unsubscribes or deal status. Drafts need human review. Nothing in this file sends email or syncs with another device.
+2. Give each opportunity an owner, next step and date. Open Weekly briefing to review open decisions, missed follow-ups and client renewals. The calendar file includes company names. Import it privately and avoid repeated imports of changed dates.
+3. From an account, use Proposal to set scope and fees. Confirm the market, proof, dates and amounts before printing. After signing, record the signed monthly fee, set a review and renewal, and build the kickoff plan. Share account access through marketplace invitations only.
+4. Export each document before closing its editor. Review every page before sharing. Documents, draft files, CSVs and calendars are separate from the backup and may contain private information. Keep them in protected storage.
+5. Save backup before closing or refreshing the tab. Verify the downloaded .selltru file, store its password in a password manager and use Open backup next time. There is no password recovery. Only saved account records are in this backup. Keep a single working copy and designate one operator to avoid conflicting edits.
+
+## Developer setup
+
+To regenerate the portable file after installing dependencies, run `node scripts/desk.mjs "$HOME/SellTru-Desk.html"` with an unused filename outside this repository.
+
 Use a trusted workstation with Node 24 or Node 22.13+ and run `npm ci` from the project directory. Keep reports, CSV exports, credentials and the local database out of the site folder and out of Git. Never share or proxy the dashboard port. The website deploy does not publish these tools.
 
 ## Choose your workspace

@@ -397,7 +397,7 @@ nav button:focus-visible {
 .sources {
   grid-template-columns: 1.7fr 0.8fr 0.6fr 1fr;
 }
-dialog {
+#account-editor {
   border-radius: 18px;
   padding: 0;
   border: none;
@@ -405,13 +405,13 @@ dialog {
   max-height: 94dvh;
   color: var(--ink);
 }
-dialog::backdrop {
+#account-editor::backdrop {
   background: #081c3f85;
 }
 body:has(dialog[open]) {
   overflow: hidden;
 }
-#edit {
+#editor-shell {
   max-height: 92dvh;
   display: flex;
   flex-direction: column;

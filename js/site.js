@@ -62,24 +62,6 @@
     calculate();
   }
 
-  const price = document.getElementById('st-price');
-  if (price) {
-    const [fee, margin] = price.querySelectorAll('input');
-    const dollars = new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      maximumFractionDigits: 0,
-    });
-    const calculate = () => {
-      price.querySelector('output').value =
-        fee.validity.valid && margin.validity.valid
-          ? dollars.format(Math.ceil((fee.valueAsNumber * 100) / margin.valueAsNumber))
-          : 'Check both values';
-    };
-    price.oninput = calculate;
-    calculate();
-  }
-
   const search = document.getElementById('st-search');
   if (search) {
     const input = search.querySelector('input');

@@ -33,7 +33,7 @@ The importer accepts one email column, skips incomplete and spam-marked entries,
 ## Daily sales review
 
 1. Check the Formspree inbox against the queue. Assign an owner and next action. Respond personally to completed inquiries within one business day. A public audit, clicked link or partial form is not a booked meeting.
-2. Record replies manually as contacted. A signed Calendly invitee.created event marks a matching email booked. Handle no-shows, cancellations, reschedules, meetings using another email and all inbox replies manually. Stage changes away from new stop field notes for that address in live mode.
+2. Record replies manually as contacted. A signed Calendly invitee.created event marks a matching email booked. A signed cancellation of the last tracked invitation moves the opportunity to contacted and flags a review. Check the calendar, set a next step and mark Cancellation reviewed. A replacement booking clears this flag. Verify no-shows, unpaired events, changes of email and inbox replies manually. Stage changes away from new stop field notes for that address in live mode.
 3. Set a proposal amount in monthly agency fees and a follow-up date. A signed deal needs a positive whole-dollar monthly retainer. Exclude media spend, one-time fees and uncollected estimates from signed revenue.
 4. On a win, confirm the kickoff, access, baseline and approved plan. Assign the next monthly review and renewal. Use [the review guide](scripts/review.md) to prepare an offline report from validated financial data. A completed review saves notes and schedules the next review. Mark departed clients churned to remove their monthly fee from current retainers.
 5. Review the Sources tab weekly. It groups first recorded source, channel and campaign. These are current recorded fees, not accounting receipts or proof a marketing channel caused the sale. Inspect booked calls, proposal history and losses alongside wins.
@@ -55,7 +55,7 @@ Do not paste keys into chat, pages or source code. Deploy with `FIELD_NOTES_LIVE
 Use at least 24 characters for each provider key. Verify sending for audits@selltru.com with SPF, DKIM and DMARC. Monitor contact@selltru.com for replies. Configure each subscription below if supported by your provider plan. Require HTTPS. Do not include the Formspree webhook URL in shared logs.
 
 - Formspree form xlgakqbq → `https://selltru.com/.netlify/functions/lifecycle?form=REPLACE_WITH_HOOK_KEY`. Verify a completed JSON submission appears once in live mode. Supported payloads include flat fields, data, submission and submission.data. Verify source and campaign. Existing leads are not backfilled. Reconcile missed webhooks manually.
-- Calendly invitee.created → `https://selltru.com/.netlify/functions/lifecycle?calendly`. Include the team calendars handling these calls. Check the same address enters booked and stops follow-up.
+- Calendly invitee.created and invitee.canceled → `https://selltru.com/.netlify/functions/lifecycle?calendly`. Include the team calendars handling these calls. Check the same address enters booked and stops follow-up.
 - Resend email.bounced, email.complained and email.suppressed → `https://selltru.com/.netlify/functions/lifecycle?feedback`. Check signature verification and suppression. Test the unsubscribe flow and record requests received by phone or reply immediately.
 
 ## Email release checklist

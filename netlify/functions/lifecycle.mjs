@@ -57,7 +57,7 @@ export async function handle(req, store, env, clock = Date.now) {
     if (!signed(body, req.headers.get('calendly-webhook-signature'), env.CALENDLY_SIGNING_KEY))
       return result(403);
     const event = JSON.parse(body);
-    if (event.event === 'invitee.created') await pipe.setStage(event.payload.email, 'booked');
+    await pipe.meeting(event.event, event.payload);
   } else if (q.has('feedback')) {
     if (!resendSigned(body, req.headers, env.RESEND_WEBHOOK_SECRET)) return result(403);
     const event = JSON.parse(body);

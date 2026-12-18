@@ -95,7 +95,8 @@ export function editable(patch) {
       if (!Number.isSafeInteger(value) || value < 0 || value > 99999999)
         throw new InputError('Amounts must be whole dollars from 0 to 99,999,999.');
       fields[name] = value;
-    } else if (name === 'stage' && stages.includes(value)) fields.stage = value;
+    } else if (name === 'resolveCancellation' && value === true) fields.cancellationReview = 0;
+    else if (name === 'stage' && stages.includes(value)) fields.stage = value;
     else if (
       name === 'onboarding' &&
       Array.isArray(value) &&
@@ -116,6 +117,7 @@ export function updateRecord(old, email, fields, now, source) {
     throw new InputError('Only a signed client can be marked churned.');
   if (stage === 'won' && !(d.mrr > 0)) throw new InputError('Enter the signed monthly retainer.');
   d.stage = stage;
+  if (d.cancellationReview && stage !== 'contacted') d.cancellationReview = 0;
   if (stage !== 'won') d.mrr = 0;
   if (stage !== 'new' || d.blocked) d.flow = null;
   // Returning a past contact to the prospect queue must never restart a sequence.
@@ -239,6 +241,38 @@ export function pipeline(store, secret, clock = Date.now) {
       );
     });
   }
+  // Only signed Calendly events enter here. Keep opaque IDs so reordered
+  // cancellations cannot reopen a meeting or cancel a different invitation.
+  function meeting(kind, payload) {
+    const canceled = kind === 'invitee.canceled';
+    if (!canceled && kind !== 'invitee.created') return;
+    const { email, uri } = payload || {};
+    if (typeof uri !== 'string' || !uri.trim())
+      return canceled ? undefined : setStage(email, 'booked');
+    const key = sign('invitee:' + uri);
+    return change(keyFor(email), (old) => {
+      if (old?.stage && !['new', 'contacted', 'booked'].includes(old.stage)) return;
+      const meetings = old?.meetings || [];
+      const existing = meetings.find((m) => m.key === key);
+      if (existing && (existing.canceled || !canceled)) return;
+      const now = clock();
+      const start = Date.parse(payload.scheduled_event?.start_time);
+      const item = { key, canceled, start: Number.isFinite(start) ? start : existing?.start || 0 };
+      const recent = [...meetings.filter((m) => m.key !== key), item].slice(-32);
+      if (canceled && !existing && old?.stage === 'booked')
+        return { ...old, meetings: recent };
+      if (canceled && existing && old.stage !== 'booked')
+        return { ...old, meetings: recent };
+      const another = recent.some((m) => !m.canceled && (!m.start || m.start > now));
+      const rescheduling = payload.rescheduled === true || !!payload.new_invitee;
+      const review = canceled && !another && !rescheduling;
+      const d = updateRecord(old, email.trim().toLowerCase(),
+        { stage: review ? 'contacted' : 'booked' }, now, 'Calendly');
+      d.meetings = recent;
+      d.cancellationReview = review ? now : 0;
+      return d;
+    });
+  }
   function block(id) {
     return change(id, (d) => ({ ...d, blocked: true, flow: null }));
   }
@@ -289,5 +323,5 @@ export function pipeline(store, secret, clock = Date.now) {
       };
     });
   }
-  return { sign, receive, setStage, save, confirm, block, keyFor, deliver };
+  return { sign, receive, setStage, meeting, save, confirm, block, keyFor, deliver };
 }

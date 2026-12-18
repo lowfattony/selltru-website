@@ -54,6 +54,8 @@
   const tasks = (d) => {
     if (closed(d)) return [];
     const dates = [];
+    if (d.cancellationReview)
+      dates.push({ date: iso(new Date(d.cancellationReview)), text: 'Review canceled meeting' });
     if (d.followUp) dates.push({ date: d.followUp, text: d.nextAction || 'Follow up' });
     if (signed(d)) {
       if (d.reviewDate) dates.push({ date: d.reviewDate, text: 'Monthly review' });
@@ -297,6 +299,10 @@
           esc(d.revenue || 'Unspecified') +
           '</p>'
         : '') +
+      (d?.cancellationReview
+        ? '<p class="note">Meeting canceled. Check the calendar and agree on a next step. Field notes remain stopped.</p>' +
+          check('resolveCancellation', 'Cancellation reviewed', false)
+        : '') +
       '<h3>Relationship</h3><div class="grid"><label>Stage<select name="stage">' +
       options(choices, r.stage) +
       '</select></label>' +
@@ -381,6 +387,7 @@
     e.preventDefault();
     const f = e.currentTarget.elements;
     const patch = {};
+    if (f.resolveCancellation?.checked) patch.resolveCancellation = true;
     for (const k of ['company', 'priority', 'marketplace', 'owner', 'stage', 'nextAction', 'followUp'])
       patch[k] = f[k].value.trim();
     patch.proposal = Number(f.proposal.value);

@@ -338,3 +338,49 @@ for (const order of ['booking first', 'form first', 'simultaneous']) {
     assert.deepEqual(await store.get(id), saved);
   });
 }
+
+test('signed cancellation flags a review without losing team edits or restarting email', async () => {
+  const { pipe, id, store, request } = setup();
+  const payload = { email: lead.email, uri: 'https://api.calendly.com/scheduled_events/A/invitees/one' };
+  const data = { event: 'invitee.canceled', payload };
+  const t = Math.floor(Date.now() / 1000);
+  const signature = createHmac('sha256', env.CALENDLY_SIGNING_KEY)
+    .update(t + '.' + JSON.stringify(data)).digest('hex');
+  const cancel = () => request('calendly', data, { 'calendly-webhook-signature': 't=' + t + ',v1=' + signature });
+  await pipe.receive(lead);
+  const booked = await pipe.meeting('invitee.created', payload);
+  await pipe.save(lead.email, booked.version, { owner: 'Andy', nextAction: 'Discuss margins' });
+  assert.equal((await request('calendly', data)).status, 403);
+  assert.equal((await cancel()).status, 200);
+  const row = await store.get(id);
+  assert.equal(row.stage, 'contacted');
+  assert.ok(row.cancellationReview);
+  assert.equal(row.flow, null);
+  assert.equal(row.owner, 'Andy');
+  assert.equal(row.nextAction, 'Discuss margins');
+  assert.equal(JSON.stringify(row).includes(payload.uri), false);
+  await pipe.save(lead.email, row.version, { resolveCancellation: true });
+  await cancel();
+  await pipe.meeting('invitee.created', payload);
+  assert.equal((await store.get(id)).cancellationReview, 0);
+  assert.equal((await store.get(id)).stage, 'contacted');
+});
+
+test('replacement meetings survive rescheduling, out-of-order events and late cancellation after signing', async () => {
+  const { pipe, id, store } = setup();
+  const first = { email: lead.email, uri: 'one' };
+  const second = { email: lead.email, uri: 'two' };
+  await pipe.meeting('invitee.canceled', first);
+  await pipe.meeting('invitee.created', first);
+  assert.equal((await store.get(id)).stage, 'contacted');
+  await pipe.meeting('invitee.created', second);
+  await pipe.meeting('invitee.canceled', { ...second, rescheduled: true });
+  assert.equal((await store.get(id)).cancellationReview, 0);
+  await pipe.meeting('invitee.created', { ...first, uri: 'three' });
+  await pipe.meeting('invitee.created', { ...first, uri: 'four' });
+  await pipe.meeting('invitee.canceled', { ...first, uri: 'three' });
+  assert.equal((await store.get(id)).stage, 'booked');
+  await pipe.setStage(lead.email, 'won', 5000);
+  await pipe.meeting('invitee.canceled', { ...first, uri: 'four' });
+  assert.equal((await store.get(id)).mrr, 5000);
+});

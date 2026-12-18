@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 864" width="1152" height="864">
+<defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2efe9"/><stop offset="1" stop-color="#e3ddd2"/></linearGradient>
+ <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e2d5"/><stop offset="1" stop-color="#ddd4c4"/></linearGradient>
+ <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8cfbf"/><stop offset="1" stop-color="#c7bca9"/></linearGradient>
+ <filter id="blur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="10"/></filter>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .24  0 0 0 .16 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs>
+<rect width="1152" height="864" fill="url(#wall)"/>
+<polygon points="-80,0 260,0 -80,520" fill="#fff" opacity=".55" filter="url(#soft)"/>
+<polygon points="380,0 560,0 120,640 -60,640" fill="#fff" opacity=".35" filter="url(#soft)"/>
+<path d="M0 650 L1152 636 V864 H0 Z" fill="url(#top)"/>
+<path d="M0 650 L1152 636 V864 H0 Z" fill="#fff" filter="url(#grain)"/>
+<path d="M0 776 L1152 766 V864 H0 Z" fill="url(#front)"/>
+<path d="M0 776 L1152 766 V864 H0 Z" fill="#fff" filter="url(#grain)"/>
+<path d="M0 776 L1152 766" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+<ellipse cx="290" cy="700" rx="110" ry="13.2" fill="#3b2f22" opacity=".28" filter="url(#blur)"/><ellipse cx="560" cy="706" rx="130" ry="15.6" fill="#3b2f22" opacity=".28" filter="url(#blur)"/><ellipse cx="860" cy="700" rx="170" ry="20.4" fill="#3b2f22" opacity=".28" filter="url(#blur)"/>
+<g transform="translate(197.0 216.39999999999998) scale(0.62)">
+<defs>
+ <linearGradient id="h1g" x1="0" x2="1"><stop offset="0" stop-color="#3a1904"/><stop offset=".18" stop-color="#7a3c0e"/><stop offset=".34" stop-color="#b36420"/><stop offset=".5" stop-color="#8f4c14"/><stop offset=".82" stop-color="#5e2c08"/><stop offset="1" stop-color="#2e1303"/></linearGradient>
+ <linearGradient id="h1c" x1="0" x2="1"><stop offset="0" stop-color="#0c0c0c"/><stop offset=".3" stop-color="#3a3a3a"/><stop offset=".45" stop-color="#262626"/><stop offset="1" stop-color="#090909"/></linearGradient>
+ <linearGradient id="h1b" x1="0" x2="1"><stop offset="0" stop-color="#101010"/><stop offset=".32" stop-color="#4a4a4a"/><stop offset=".5" stop-color="#2a2a2a"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+ <linearGradient id="h1l" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".14" stop-color="#000" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".35"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+</defs>
+<path d="M118 150 V60 Q118 8 150 8 Q182 8 182 60 V150 Z" fill="url(#h1b)"/>
+<rect x="92" y="148" width="116" height="114" rx="10" fill="url(#h1c)"/>
+<rect x="100" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="109" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="118" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="127" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="136" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="145" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="154" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="163" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="172" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="181" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="190" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="199" y="156" width="3" height="98" fill="#000" opacity=".35"/>
+<rect x="92" y="148" width="116" height="10" rx="5" fill="#4a4a4a" opacity=".6"/>
+<path d="M112 260 H188 V300 Q188 318 214 326 Q262 340 266 382 V738 Q266 770 234 770 H66 Q34 770 34 738 V382 Q38 340 86 326 Q112 318 112 300 Z" fill="url(#h1g)"/>
+<rect x="56" y="350" width="14" height="400" rx="7" fill="#fff" opacity=".22"/>
+<rect x="236" y="370" width="6" height="370" rx="3" fill="#fff" opacity=".08"/>
+<rect x="34" y="418" width="232" height="270" fill="#f5f1e8"/>
+<rect x="34" y="418" width="232" height="270" fill="url(#h1l)"/>
+<g font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" text-anchor="middle" fill="#1c1917">
+ <text x="150" y="466" font-size="17" letter-spacing="3.5">YOUR BRAND</text>
+ <text x="150" y="532" font-size="40" font-weight="600" letter-spacing="1">CBD OIL</text>
+ <text x="150" y="590" font-size="34">500 mg</text>
+ <line x1="96" y1="616" x2="204" y2="616" stroke="#1c1917" stroke-opacity=".3"/>
+ <text x="150" y="650" font-size="12.5" letter-spacing="1.6">BROAD SPECTRUM · 30 mL</text>
+</g></g>
+<g transform="translate(449.0 128.79999999999995) scale(0.74)">
+<defs>
+ <linearGradient id="h2g" x1="0" x2="1"><stop offset="0" stop-color="#3a1904"/><stop offset=".18" stop-color="#7a3c0e"/><stop offset=".34" stop-color="#b36420"/><stop offset=".5" stop-color="#8f4c14"/><stop offset=".82" stop-color="#5e2c08"/><stop offset="1" stop-color="#2e1303"/></linearGradient>
+ <linearGradient id="h2c" x1="0" x2="1"><stop offset="0" stop-color="#0c0c0c"/><stop offset=".3" stop-color="#3a3a3a"/><stop offset=".45" stop-color="#262626"/><stop offset="1" stop-color="#090909"/></linearGradient>
+ <linearGradient id="h2b" x1="0" x2="1"><stop offset="0" stop-color="#101010"/><stop offset=".32" stop-color="#4a4a4a"/><stop offset=".5" stop-color="#2a2a2a"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+ <linearGradient id="h2l" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".14" stop-color="#000" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".35"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+</defs>
+<path d="M118 150 V60 Q118 8 150 8 Q182 8 182 60 V150 Z" fill="url(#h2b)"/>
+<rect x="92" y="148" width="116" height="114" rx="10" fill="url(#h2c)"/>
+<rect x="100" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="109" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="118" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="127" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="136" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="145" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="154" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="163" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="172" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="181" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="190" y="156" width="3" height="98" fill="#000" opacity=".35"/><rect x="199" y="156" width="3" height="98" fill="#000" opacity=".35"/>
+<rect x="92" y="148" width="116" height="10" rx="5" fill="#4a4a4a" opacity=".6"/>
+<path d="M112 260 H188 V300 Q188 318 214 326 Q262 340 266 382 V738 Q266 770 234 770 H66 Q34 770 34 738 V382 Q38 340 86 326 Q112 318 112 300 Z" fill="url(#h2g)"/>
+<rect x="56" y="350" width="14" height="400" rx="7" fill="#fff" opacity=".22"/>
+<rect x="236" y="370" width="6" height="370" rx="3" fill="#fff" opacity=".08"/>
+<rect x="34" y="418" width="232" height="270" fill="#f5f1e8"/>
+<rect x="34" y="418" width="232" height="270" fill="url(#h2l)"/>
+<g font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" text-anchor="middle" fill="#1c1917">
+ <text x="150" y="466" font-size="17" letter-spacing="3.5">YOUR BRAND</text>
+ <text x="150" y="532" font-size="40" font-weight="600" letter-spacing="1">CBD OIL</text>
+ <text x="150" y="590" font-size="34">1000 mg</text>
+ <line x1="96" y1="616" x2="204" y2="616" stroke="#1c1917" stroke-opacity=".3"/>
+ <text x="150" y="650" font-size="12.5" letter-spacing="1.6">BROAD SPECTRUM · 30 mL</text>
+</g></g>
+<g transform="translate(704.6 352.2) scale(0.74)">
+<defs>
+ <linearGradient id="h3j" x1="0" x2="1"><stop offset="0" stop-color="#d9d4ca"/><stop offset=".2" stop-color="#f7f4ee"/><stop offset=".34" stop-color="#ffffff"/><stop offset=".7" stop-color="#ece7de"/><stop offset="1" stop-color="#c9c3b7"/></linearGradient>
+ <linearGradient id="h3k" x1="0" x2="1"><stop offset="0" stop-color="#0c0c0c"/><stop offset=".3" stop-color="#3c3c3c"/><stop offset=".45" stop-color="#262626"/><stop offset="1" stop-color="#090909"/></linearGradient>
+ <linearGradient id="h3l" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".3"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".88" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+</defs>
+<rect x="30" y="4" width="360" height="92" rx="14" fill="url(#h3k)"/>
+<rect x="42" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="52" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="62" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="72" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="82" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="92" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="102" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="112" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="122" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="132" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="142" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="152" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="162" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="172" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="182" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="192" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="202" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="212" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="222" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="232" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="242" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="252" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="262" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="272" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="282" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="292" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="302" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="312" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="322" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="332" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="342" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="352" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="362" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="372" y="12" width="3" height="76" fill="#000" opacity=".35"/><rect x="382" y="12" width="3" height="76" fill="#000" opacity=".35"/>
+<rect x="22" y="90" width="376" height="376" rx="46" fill="url(#h3j)"/>
+<rect x="22" y="150" width="376" height="250" fill="#f5f1e8"/>
+<rect x="22" y="150" width="376" height="250" fill="url(#h3l)"/>
+<g font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" text-anchor="middle" fill="#1c1917">
+ <text x="210" y="200" font-size="17" letter-spacing="3.5">YOUR BRAND</text>
+ <text x="210" y="262" font-size="40" font-weight="600" letter-spacing="1">CBD GUMMIES</text>
+ <text x="210" y="320" font-size="34">750 mg</text>
+ <text x="210" y="368" font-size="12.5" letter-spacing="1.6">30 GUMMIES · 25 mg EACH</text>
+</g></g>
+</svg>

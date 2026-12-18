@@ -62,10 +62,21 @@ document.addEventListener('DOMContentLoaded', () => {
       status.textContent = 'Thank you. Our team will follow up by email.';
       window.gtag?.('event', 'generate_lead', { event_category: 'conversion', event_label: eventLabel });
       window.oaiq?.('measure', 'registration_completed', { type: 'customer_action' });
-      if (redirect) setTimeout(() => location.assign('/audit-thanks'), 800);
-      else form.reset();
+      if (redirect) {
+        const priority = {
+          'Improve ad profit': 'profit',
+          'Expand to Walmart': 'walmart',
+          'Switch agencies': 'transition',
+        }[data.priority];
+        try {
+          if (priority) sessionStorage.setItem('selltru_call_priority', priority);
+          else sessionStorage.removeItem('selltru_call_priority');
+        } catch { /* The standard booking page works without storage. */ }
+        setTimeout(() => location.assign('/audit-thanks'), 800);
+      } else form.reset();
     });
   }
+  connectForm('#plan-form', '90-day strategy review', 'growth_plan_request', true);
   connectForm('#about-contact-form', 'Contact our team', 'audit_request_form', true);
   connectForm('.lm-audit-form', 'Amazon checklist', 'lead_magnet_form', false);
 

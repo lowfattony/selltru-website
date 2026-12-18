@@ -2,9 +2,20 @@
   "name": "selltru-website",
   "private": true,
   "scripts": {
-    "test": "node --test tests/*.test.mjs && node netlify/plugins/indexnow/test.js"
+    "test": "node --test tests/*.test.mjs && node netlify/plugins/indexnow/test.js",
+    "build": "node scripts/build.mjs",
+    "verify:live": "npm run build && node scripts/verify-release.mjs",
+    "team:demo": "node scripts/team.mjs demo",
+    "team:local": "node scripts/team.mjs local",
+    "team:live": "node scripts/team.mjs live",
+    "test:team": "node --test scripts/team.test.mjs"
   },
   "dependencies": {
-    "cheerio": "1.1.2"
+    "@netlify/blobs": "^11.1.14",
+    "cheerio": "1.1.2",
+    "csv-parse": "^6.2.1"
+  },
+  "devDependencies": {
+    "undici": "^7.30.5"
   }
 }

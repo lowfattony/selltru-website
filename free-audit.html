@@ -33,6 +33,7 @@
   <script src="/js/site.js" defer></script>
   <link rel="stylesheet" href="/css/conversion.css">
   <script src="/js/conversion.js" defer></script>
+  <script src="/js/field-notes.js" defer></script>
 </head>
 <body class="cv cv-free-audit">
   <a class="st-skip" href="#st-content">Skip to content</a>
@@ -48,7 +49,7 @@
         <div>
           <span class="st-kicker">Free marketplace audit</span>
           <h1>Where is your ad spend <em>falling short?</em></h1>
-          <p>Bring one Amazon or Walmart product to a free 30-minute review. Our team will help you decide whether to adjust bids, improve the listing or address a stock issue first.</p>
+          <p>Bring a decision about your Amazon or Walmart business. In 30 minutes we’ll work through the numbers behind a budget change, product launch or agency switch.</p>
           <div class="st-actions">
             <a class="st-action" href="#lp-inline-form" data-open-review>Request a review →</a>
             <a class="st-alt" href="/#audit">Try the AI listing audit</a>
@@ -131,15 +132,19 @@
     <section id="lp-inline-form" class="cv-wrap cv-review">
       <div>
         <span class="st-kicker">Get started</span>
-        <h2>Which product should we look at first?</h2>
-        <p>After you send your details, you can select a time to talk. Bring a public listing link. Keep account passwords private.</p>
+        <h2>Which decision is on your desk?</h2>
+        <p>Tell us what you’re weighing so we can prepare for your call. We’ll use the time to pick a next step and agree on how to judge it. You keep control of your accounts.</p>
         <p>Prefer to start with an email? The <a class="cv-help" href="/#audit">AI listing audit</a> reviews your public product copy without a call.</p>
       </div>
+      <noscript>
+        <style>.cv-review [data-review]{display:none!important}</style>
+        <a class="st-action" href="mailto:contact@selltru.com?subject=Marketplace%20review">Request a review by email →</a>
+      </noscript>
       <div class="cv-paper cv-request" data-review="lp">
         <h2 id="lp-title">Request a free review</h2>
         <div class="cv-progress"><span></span></div>
         <p class="cv-note" role="status" id="lp-step-label">Step 1 of 2 · Contact details</p>
-        <form id="lp-form" novalidate data-clarity-mask="true">
+        <form id="lp-form" method="post" action="https://formspree.io/f/xlgakqbq" novalidate data-clarity-mask="true">
           <div class="lp-step-panel active" id="lp-step-1">
             <div class="lp-fields-row">
               <div class="lp-field">
@@ -177,11 +182,21 @@
               </select>
             </div>
             <div class="lp-field">
+              <label for="lp-priority">What’s on your agenda? <span class="cv-optional">(optional)</span></label>
+              <select class="lp-select" id="lp-priority" name="priority">
+                <option value="">I’ll explain on the call</option>
+                <option>Improve ad profit</option>
+                <option>Expand to Walmart</option>
+                <option>Switch agencies</option>
+              </select>
+            </div>
+            <div class="lp-field">
               <label for="lp-revenue">Annual marketplace revenue <span class="req">*</span></label>
               <select class="lp-select" id="lp-revenue" name="revenue" required>
                 <option value="" disabled selected>Select range…</option>
+                <option value="pre-launch">Pre-launch</option>
                 <option value="under-250k">Under $250K</option>
-                  <option value="250k-1m">$250K to $1M</option>
+                <option value="250k-1m">$250K to $1M</option>
                 <option value="1m-5m">$1M to $5M</option>
                 <option value="5m-20m">$5M to $20M</option>
                 <option value="over-20m">Over $20M</option>
@@ -191,6 +206,7 @@
               <label for="lp-adspend">Monthly ad spend <span class="cv-optional">(optional)</span></label>
               <select class="lp-select" id="lp-adspend" name="adspend">
                 <option value="" disabled selected>Select range…</option>
+                <option value="none">Not running ads</option>
                 <option value="under-2k">Under $2K/mo</option>
                 <option value="2k-10k">$2K to $10K/mo</option>
                 <option value="10k-50k">$10K to $50K/mo</option>
@@ -207,8 +223,9 @@
         <p class="cv-note" id="lp-form-note">We use your details to follow up about your review.</p>
         <div id="lp-success" tabindex="-1" hidden>
           <h3>We received your request.</h3>
-          <p>Choose a time for your 30-minute call with our team.</p>
+          <p>Your call still needs a time. Use the same email address when you book so we can match it to your request.</p>
           <a class="st-action" href="/audit-thanks#cv-dock">Schedule the review →</a>
+          <p><a class="cv-help" href="mailto:contact@selltru.com?subject=Marketplace%20review%20availability">Arrange a time by email →</a></p>
         </div>
       </div>
     </section>
@@ -218,7 +235,7 @@
         <h2 id="modal-title">Request a free review</h2>
         <div class="cv-progress"><span></span></div>
         <p class="cv-note" role="status" id="modal-step-label">Step 1 of 2 · Contact details</p>
-        <form id="modal-form" novalidate data-clarity-mask="true">
+        <form id="modal-form" method="post" action="https://formspree.io/f/xlgakqbq" novalidate data-clarity-mask="true">
 
           <!-- Step 1: Contact Info -->
           <div class="modal-step active" id="modal-step-1">
@@ -259,11 +276,21 @@
               </select>
             </div>
             <div class="modal-field">
+              <label for="m-priority">What’s on your agenda? <span class="cv-optional">(optional)</span></label>
+              <select class="modal-select" id="m-priority" name="priority">
+                <option value="">I’ll explain on the call</option>
+                <option>Improve ad profit</option>
+                <option>Expand to Walmart</option>
+                <option>Switch agencies</option>
+              </select>
+            </div>
+            <div class="modal-field">
               <label for="m-revenue">Annual marketplace revenue <span class="req">*</span></label>
               <select class="modal-select" id="m-revenue" name="revenue" required>
                 <option value="" disabled selected>Select range…</option>
+                <option value="pre-launch">Pre-launch</option>
                 <option value="under-250k">Under $250K</option>
-                  <option value="250k-1m">$250K to $1M</option>
+                <option value="250k-1m">$250K to $1M</option>
                 <option value="1m-5m">$1M to $5M</option>
                 <option value="5m-20m">$5M to $20M</option>
                 <option value="over-20m">Over $20M</option>
@@ -273,6 +300,7 @@
               <label for="m-adspend">Monthly ad spend <span class="cv-optional">(optional)</span></label>
               <select class="modal-select" id="m-adspend" name="adspend">
                 <option value="" disabled selected>Select range…</option>
+                <option value="none">Not running ads</option>
                 <option value="under-2k">Under $2K/mo</option>
                 <option value="2k-10k">$2K to $10K/mo</option>
                 <option value="10k-50k">$10K to $50K/mo</option>
@@ -290,8 +318,9 @@
         <p class="cv-note" id="modal-form-note">We use your details to follow up about your review.</p>
         <div id="modal-success" tabindex="-1" hidden>
           <h3>We received your request.</h3>
-          <p>Choose a time for your 30-minute call with our team.</p>
+          <p>Your call still needs a time. Use the same email address when you book so we can match it to your request.</p>
           <a class="st-action" href="/audit-thanks#cv-dock">Schedule the review →</a>
+          <p><a class="cv-help" href="mailto:contact@selltru.com?subject=Marketplace%20review%20availability">Arrange a time by email →</a></p>
         </div>
       </div>
     </dialog>

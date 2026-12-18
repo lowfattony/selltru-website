@@ -1125,34 +1125,6 @@ blockquote {
 #team h2 {
   line-height: 1.05;
 }
-#team ol {
-  padding: 10px 30px;
-  background: white;
-  list-style: none;
-  border-radius: 22px;
-  box-shadow: 0 12px 38px #1158b20c;
-}
-#team li {
-  padding: 21px 0;
-}
-#team li + li {
-  border-top: 1px solid var(--line);
-}
-#team li b {
-  font: 640 21px Tight;
-  letter-spacing: -0.035em;
-  display: block;
-  margin-bottom: 6px;
-}
-#team li p {
-  font-size: 16px;
-}
-#team li span {
-  font: 650 14px Inter;
-  display: inline-block;
-  margin-right: 12px;
-  color: var(--blue);
-}
 .final h2 {
   max-width: 16em;
   margin-inline: auto;
@@ -1257,9 +1229,6 @@ blockquote {
   }
   .client-note {
     margin-top: 32px;
-  }
-  #team ol {
-    padding: 4px 20px;
   }
   .stat b {
     font-size: 11px;
@@ -1796,3 +1765,37 @@ blockquote {
 #team .team-links a{margin:0}
 @media(max-width:960px){#services{grid-template-columns:100%;gap:25px}}
 @media(max-width:600px){.channels{grid-template-columns:100%}.channels>div{padding:24px}.channels a{padding:11px 0}.channels h3{margin-bottom:18px}}
+
+.meeting-note .plan-entry {color:#0646c1;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.meeting-note .plan-entry:hover {color:#071d41}
+
+.mix {
+  margin:0;
+  background:#fff;
+  color:#122f55;
+  border-radius:24px;
+  box-shadow:0 18px 50px #10417c10;
+  border:1px solid #dce7f5;
+  padding:clamp(20px,3vw,44px);
+  font:500 15px/1.5 Inter;
+}
+.mix figcaption,.mix-row,.mix-key {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.mix figcaption {font-weight:620}
+.mix figcaption span {font-size:13px;font-weight:500;color:#4b617e}
+.mix strong {font:760 clamp(44px,4.2vw,64px)/1.2 Tight;letter-spacing:-.055em}
+.mix-key {justify-content:flex-start;gap:20px;color:#425978;font-size:14px;margin:10px 0 22px}
+.mix-key span:before {content:"";display:inline-block;width:10px;height:10px;background:#085aea;border-radius:100%;margin-right:7px}
+.mix-key span+span:before,.mix-bar {background:#51d8c7}
+.mix-row b {font-weight:620;font-variant-numeric:tabular-nums}
+.mix-row b span {color:#798ba3;margin-inline:3px}
+.mix-bar {height:16px;margin:8px 0 20px;overflow:hidden;border-radius:7px}
+.mix-bar i {display:block;height:100%;background:#085aea;border-right:3px solid #fff}
+.mix-rule {color:#3a5373;font-size:15px;padding-top:18px;border-top:1px solid #dce7f5}
+.mix-rule b {display:block;color:#0a2345;margin-bottom:5px}
+@media(max-width:450px){.mix-row{font-size:13px}.mix figcaption{align-items:start;flex-direction:column}.mix strong{display:block;margin-top:10px}#team .team-links .btn {font-size:15px;padding-inline:14px}}

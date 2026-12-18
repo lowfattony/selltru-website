@@ -499,6 +499,8 @@ function initAuditModal() {
       company:      company.value.trim(),
       marketplace:  marketplace.value,
       revenue:      revenue.value,
+      source:       'Marketplace review modal',
+      field_notes:  document.querySelector('#modal-audit-form [name=field_notes]:checked')?.value,
       adspend:      adspend.value
     };
     var phoneVal = phone ? phone.value.trim() : '';
@@ -545,3 +547,9 @@ function initAuditModal() {
 }
 
 if (document.querySelector('[data-modal-trigger="audit"]')) initAuditModal();
+
+if (document.querySelector('#plan-form, #about-contact-form, #listing-form, #modal-audit-form, .lm-audit-form')) {
+  const notes = document.createElement('script');
+  notes.src = '/js/field-notes.js';
+  document.head.appendChild(notes);
+}

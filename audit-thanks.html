@@ -22,8 +22,8 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/peptide/inter-tight-normal-400800.woff2">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Audit Request Received | SellTru</title>
-  <meta name="description" content="Your free marketplace audit request has been received. Choose a time to discuss your Amazon or Walmart account with the SellTru team.">
+  <title>Schedule Your Marketplace Review | SellTru</title>
+  <meta name="description" content="Your marketplace review request has been received. Choose a time to discuss your Amazon or Walmart account with the SellTru team.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://selltru.com/audit-thanks">
   <link rel="stylesheet" href="/css/style.css">
@@ -47,42 +47,85 @@
     <section class="cv-sky cv-confirm">
       <div class="cv-wrap">
         <div>
-          <span class="cv-success"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Audit request received</span>
-          <h1>Let’s pick a time <em>to talk.</em></h1>
-          <p>Your request is in. Choose a time for your free 30-minute review with our Amazon and Walmart team.</p>
+          <span class="cv-success"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Review request received</span>
+          <h1>Set aside 30 minutes <em>for your review.</em></h1>
+          <p id="cv-status">Book with the same email you used for your request. Calendly will send the invitation once you choose a time.</p>
+          <div class="st-actions">
+            <a class="st-action" id="cv-calendar" href="https://calendly.com/andrewd3/30min" target="_blank" rel="noopener" aria-controls="cv-dock" aria-expanded="false">Choose a time →</a>
+            <a class="st-alt" href="#cv-brief">Prepare for the call ↓</a>
+          </div>
           <a class="cv-person" href="/about">
             <img src="/img/andrew-avatar.webp" width="52" height="52" alt="">
             <span><strong>Andrew Deramo &amp; team</strong>SellTru · Fort Lauderdale, FL</span>
           </a>
         </div>
         <div class="cv-schedule">
-          <span class="st-kicker">Your strategy call</span>
+          <span class="st-kicker">Your agenda</span>
           <h2>What we’ll cover</h2>
-          <ul class="cv-list">
-            <li>One product and the goal you have for it</li>
-            <li>Which ads, listings or stock issues could hold it back</li>
-            <li>A first change to test and how to measure it</li>
-          </ul>
-          <a class="st-action" id="cv-calendar" href="https://calendly.com/andrewd3/30min" target="_blank" rel="noopener">Choose a time →</a>
-          <small>No credit card or account login needed.</small>
+          <ol class="cv-agenda">
+            <li><span>5 min</span><div><strong>Set the goal</strong>Choose one decision to make this quarter.</div></li>
+            <li><span>15 min</span><div><strong>Look at the trade-offs</strong>Compare likely upside, cost and constraints.</div></li>
+            <li><span>10 min</span><div><strong>Define the next step</strong>Pick a test, a measure of success and an owner.</div></li>
+          </ol>
+          <small>No login or private account documents required.</small>
         </div>
       </div>
     </section>
     <section class="cv-dock" id="cv-dock" hidden aria-labelledby="cv-book-heading">
       <div class="cv-wrap">
         <h2 id="cv-book-heading" tabindex="-1">Choose a time</h2>
-        <p>Having trouble? <a class="cv-help" href="https://calendly.com/andrewd3/30min" target="_blank" rel="noopener">Open Calendly directly →</a></p>
+        <p id="cv-loading" role="status">Opening the calendar…</p>
+        <p id="cv-backup"><a class="cv-help" href="https://calendly.com/andrewd3/30min" target="_blank" rel="noopener">Open Calendly directly →</a> <a class="cv-help" href="mailto:contact@selltru.com?subject=Marketplace%20review%20availability">Arrange a time by email →</a></p>
         <div id="cv-widget"></div>
       </div>
     </section>
-    <aside class="cv-result">
-      <div class="cv-wrap">
-        <div><span class="st-kicker">Before your call</span>
-          <h2>How one Walmart brand grew from $1K to $150K a month</h2>
+    <section class="cv-wrap cv-brief" id="cv-brief">
+      <div>
+        <span class="st-kicker">Before your call</span>
+        <h2>Bring one decision.</h2>
+        <p>Pick a topic to get a short agenda you can share with your team. Estimates are fine. Keep account credentials and customer data private.</p>
+        <div class="cv-pick" role="group" aria-label="Preparation topic" hidden>
+          <button aria-pressed="true" aria-controls="cv-profit">Improve ad profit</button>
+          <button aria-pressed="false" aria-controls="cv-walmart">Expand to Walmart</button>
+          <button aria-pressed="false" aria-controls="cv-transition">Switch agencies</button>
         </div>
-        <a href="/case-studies#walmart-scale" class="st-alt">Read the case study →</a>
       </div>
-    </aside>
+      <div class="cv-notes">
+        <div aria-live="polite">
+          <article id="cv-profit">
+            <h3>Which campaign earns more budget?</h3>
+            <dl>
+              <div><dt>Bring</dt><dd>Two products, last month’s ad spend and a rough margin per order before ads.</dd></div>
+              <div><dt>Decide</dt><dd>Which campaign could take more spend without running low on stock?</dd></div>
+              <div><dt>Measure</dt><dd>Compare profit after ads with the previous month, allowing for promotions.</dd></div>
+            </dl>
+            <a class="cv-help" href="/growth-plan?priority=profit">Preview the 90-day ad plan →</a>
+          </article>
+          <article id="cv-walmart">
+            <h3>Which products should launch first?</h3>
+            <dl>
+              <div><dt>Bring</dt><dd>Three product links, your target prices and typical shipping costs.</dd></div>
+              <div><dt>Decide</dt><dd>Which items can compete on delivery and still leave room for advertising?</dd></div>
+              <div><dt>Measure</dt><dd>Track profit per order after fees, fulfillment and ads, alongside days of stock.</dd></div>
+            </dl>
+            <a class="cv-help" href="/growth-plan?priority=walmart">Preview the Walmart launch plan →</a>
+          </article>
+          <article id="cv-transition">
+            <h3>How do we protect sales during a handoff?</h3>
+            <dl>
+              <div><dt>Bring</dt><dd>Your target handoff date, key promotions and a list of tools that adjust bids.</dd></div>
+              <div><dt>Decide</dt><dd>Who controls budgets and campaign changes on each side of the switch?</dd></div>
+              <div><dt>Measure</dt><dd>Compare sales, margin and stock to a baseline from before the handoff.</dd></div>
+            </dl>
+            <a class="cv-help" href="/growth-plan?priority=transition">Preview the handoff plan →</a>
+          </article>
+        </div>
+        <div class="cv-copy-row" hidden>
+          <button id="cv-copy" type="button">Copy agenda</button>
+          <span role="status" id="cv-copy-status"></span>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="st-foot">
   <div class="st-grid">

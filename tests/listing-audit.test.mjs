@@ -220,3 +220,21 @@ test('Formspree failures keep the queued email and log no lead details', async (
   assert.equal(warn.mock.callCount(), 3);
   for (const call of warn.mock.calls) assert.ok(!JSON.stringify(call.arguments).includes(email));
 });
+
+test('the optional field notes choice reaches Formspree only after audit delivery',async()=>{
+  const calls=stub(()=>model());
+  const result=await post({url,title,details,field_notes:'notes-v1',utm_campaign:'brand-pilot'});
+  assert.equal(result.status,202);
+  const body=JSON.parse(calls.find(call=>call.url===form).init.body);
+  assert.equal(body.field_notes,'notes-v1');
+  assert.equal(body.utm_campaign,'brand-pilot');
+});
+
+test('homepage mode exposes only capability and requires both provider keys', async()=>{
+  const mode = (await import('../netlify/functions/listing-status.mjs')).default;
+  delete process.env.RESEND_API_KEY;
+  process.env.OPENAI_API_KEY='not-a-real-key';
+  assert.deepEqual(await (await mode()).json(), {automated:false});
+  process.env.RESEND_API_KEY='not-a-real-token';
+  assert.deepEqual(await (await mode()).json(), {automated:true});
+});

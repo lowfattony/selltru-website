@@ -71,6 +71,16 @@
         error.textContent = 'We couldn’t confirm your request. Try again or email contact@selltru.com.';
         return;
       }
+      // Pass a topic, never contact information, to the preparation sheet.
+      const priority =
+        data.priority === 'Switch agencies'
+          ? 'transition'
+          : data.priority === 'Expand to Walmart' || (!data.priority && data.marketplace === 'walmart')
+            ? 'walmart'
+            : 'profit';
+      try {
+        sessionStorage.setItem('selltru_call_priority', priority);
+      } catch {}
       // Both entry points represent the same request. Show one result and prevent duplicate leads.
       for (const panel of document.querySelectorAll('[data-review]')) {
         panel.querySelector('form').hidden = true;
@@ -88,10 +98,57 @@
   // Keep a direct Calendly link available if embedded booking is unavailable.
   const calendar = document.getElementById('cv-calendar');
   if (!calendar) return;
+  const picker = document.querySelector('.cv-pick');
+  const options = [...picker.querySelectorAll('button')];
+  const copy = document.getElementById('cv-copy');
+  const copyStatus = document.getElementById('cv-copy-status');
+  let selection;
+  const choose = (active) => {
+    copyStatus.textContent = '';
+    for (const button of options) {
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      button.setAttribute('aria-pressed', String(active === button));
+      panel.hidden = active !== button;
+      if (active === button) selection = panel;
+    }
+  };
+  let priority;
+  try {
+    priority = sessionStorage.getItem('selltru_call_priority');
+    sessionStorage.removeItem('selltru_call_priority');
+  } catch {}
+  choose(
+    options.find((button) => button.getAttribute('aria-controls') === 'cv-' + priority) || options[0],
+  );
+  options.forEach((button) => button.addEventListener('click', () => choose(button)));
+  picker.hidden = false;
+  copy.parentElement.hidden = !navigator.clipboard?.writeText;
+  copy.onclick = async () => {
+    const panel = selection;
+    const summary = [
+      'SellTru marketplace review · 30 minutes',
+      panel.querySelector('h3').textContent,
+      ...Array.from(
+        panel.querySelectorAll('dt'),
+        (field) => field.textContent + ' — ' + field.nextElementSibling.textContent,
+      ),
+      panel.querySelector('a').href,
+    ].join('\n\n');
+    try {
+      await navigator.clipboard.writeText(summary);
+      if (panel === selection) copyStatus.textContent = 'Copied to clipboard.';
+    } catch {
+      if (panel === selection) copyStatus.textContent = 'Select the agenda text above to copy it.';
+    }
+  };
+
+  const dock = document.getElementById('cv-dock');
+  const heading = document.getElementById('cv-book-heading');
+  const loading = document.getElementById('cv-loading');
+  const widget = document.getElementById('cv-widget');
   calendar.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const dock = document.getElementById('cv-dock');
     if (dock.hidden) {
       const schedule = new URL(calendar.href);
       schedule.searchParams.set('embed_domain', location.hostname);
@@ -99,10 +156,42 @@
       const frame = document.createElement('iframe');
       frame.title = 'Book a 30-minute SellTru review';
       frame.src = schedule.href;
-      document.getElementById('cv-widget').append(frame);
+      const timeout = setTimeout(() => {
+        loading.textContent = 'Calendar still blank? Use either option below.';
+        widget.classList.add('cv-waiting');
+      }, 10000);
+      const onBooking = (event) => {
+        if (event.origin !== schedule.origin || event.source !== frame.contentWindow) return;
+        const type = event.data?.event;
+        if (
+          ![
+            'calendly.event_type_viewed',
+            'calendly.date_and_time_selected',
+            'calendly.event_scheduled',
+          ].includes(type)
+        )
+          return;
+        clearTimeout(timeout);
+        widget.classList.remove('cv-waiting');
+        loading.hidden = true;
+        if (type !== 'calendly.event_scheduled') return;
+        window.removeEventListener('message', onBooking);
+        document.getElementById('cv-backup').hidden = true;
+        document.getElementById('cv-status').textContent =
+          'Your review is booked. Check your email for the invitation and meeting details.';
+        document.querySelector('.cv-success').lastChild.textContent = 'Review booked';
+        document.querySelector('.cv-confirm h1').textContent = 'See you on the call.';
+        calendar.hidden = true;
+        heading.textContent = 'Your review is booked';
+        window.gtag?.('event', 'review_booked', { event_label: 'audit_thanks_inline' });
+      };
+      window.addEventListener('message', onBooking);
+      widget.append(frame);
       dock.hidden = false;
+      calendar.setAttribute('aria-expanded', 'true');
+      window.gtag?.('event', 'review_calendar_opened', { event_label: 'audit_thanks_inline' });
     }
-    document.getElementById('cv-book-heading').focus({ preventScroll: true });
+    heading.focus({ preventScroll: true });
     dock.scrollIntoView({ block: 'start' });
   });
   if (location.hash === '#cv-dock') calendar.click();

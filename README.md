@@ -1,6 +1,8 @@
 # SellTru website
 
-Static site for [selltru.com](https://selltru.com). Netlify publishes the repository root. There is no site build command.
+Static site for [selltru.com](https://selltru.com). Netlify runs `npm run build` and publishes only `dist/`. Run the build from a Git checkout after staging new public files. The build excludes operator scripts, tests, internal documents, the redirected blog template, and unused media. Keep all client data outside this repository.
+
+See [Operations](OPERATIONS.md) for the account dashboard, consent and booking webhooks, and monthly reviews. Run `npm run verify:live` from a clean checkout of the deployed commit to check the release marker, public content, assets and function readiness without submitting forms.
 
 ## Homepage listing audits
 
@@ -12,7 +14,7 @@ To enable a live preview, add `OPENAI_API_KEY` and `RESEND_API_KEY` in Netlify's
 environment settings, scoped to Functions and the relevant deploy context. Keep
 them out of the repository and browser. Deploy the function and site together
 after configuring the key. For local integration use `netlify dev` with the keys
-in the process environment. Static servers only support the sample report.
+in the process environment. On Netlify, missing provider keys switch the visitor experience to an explicitly labeled team review using Formspree. An offline response after an AI request asks the visitor to submit again for human follow-up. Static previews cannot generate audits.
 Check provider billing, project spend alerts and the Netlify rate-limit rules
 before a public launch. The function requests a limit of four calls per minute
 per IP. This is not a global spending cap.

@@ -58,3 +58,17 @@ test('marketplace pages offer the AI audit and booking without video', () => {
     assert.ok(page.booking && page.audit, path);
   }
 });
+
+test('each growth plan pairs its decision with an inquiry option and a case study', () => {
+  const $ = load(readFileSync('growth-plan.html'));
+  const buttons = $('.plan-switch button');
+  assert.equal(buttons.length, 3);
+  assert.equal($('#plan-form [name=priority] option').length, buttons.length);
+  buttons.each((index, button) => {
+    const panel = $('#' + $(button).attr('aria-controls'));
+    assert.equal(panel.find('li').length, 3);
+    assert.equal(panel.attr('data-chart').split('|').length, 3);
+    assert.equal($(button).text().trim(), $('#plan-interest option').eq(index).text().trim());
+    assert.match(panel.find('.plan-proof').attr('href'), /^\/case-studies#/);
+  });
+});

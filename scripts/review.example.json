@@ -1,0 +1,134 @@
+{
+  "sample": true,
+  "brand": "Sample portfolio",
+  "month": "2026-04",
+  "lead": "SellTru team",
+  "overview": "Sales grew by $50,000 while contribution rose by $25,000. The next decision is whether to move $4,000 of ad spend to Walmart before the new stock arrives.",
+  "analysis": "Amazon produced $15,000 of the contribution gain and Walmart added $10,000. Walmart ad spend fell by $1,000 while net sales rose by $16,000. A broader budget increase needs a better read on demand outside the spring promotion.",
+  "history": [
+    {
+      "sales": 472000,
+      "goods": 213500,
+      "fees": 109100,
+      "ads": 69000
+    },
+    {
+      "sales": 565000,
+      "goods": 249600,
+      "fees": 127500,
+      "ads": 84600
+    },
+    {
+      "sales": 433000,
+      "goods": 189100,
+      "fees": 93200,
+      "ads": 60300
+    },
+    {
+      "sales": 482000,
+      "goods": 210000,
+      "fees": 104600,
+      "ads": 62700
+    }
+  ],
+  "channels": [
+    {
+      "name": "Amazon US",
+      "previous": {
+        "sales": 420000,
+        "goods": 184000,
+        "fees": 94000,
+        "ads": 53000
+      },
+      "current": {
+        "sales": 454000,
+        "goods": 197000,
+        "fees": 96000,
+        "ads": 57000
+      },
+      "proposed": 53000,
+      "decision": "Reduce spend on broad storage searches. Keep branded campaigns and top converting terms funded."
+    },
+    {
+      "name": "Walmart US",
+      "previous": {
+        "sales": 90000,
+        "goods": 39000,
+        "fees": 21000,
+        "ads": 15000
+      },
+      "current": {
+        "sales": 106000,
+        "goods": 46000,
+        "fees": 21000,
+        "ads": 14000
+      },
+      "proposed": 18000,
+      "decision": "Test the glass container set in nonbrand search. Keep lid packs out of the test until the shipment is received."
+    }
+  ],
+  "safeguard": "Release $1,000 a week. Stop if Walmart contribution margin falls below 17% or glass sets fall below 21 days of stock. Evaluate each Friday.",
+  "inventory": [
+    {
+      "item": "Walmart · Lid pack",
+      "units": 240,
+      "daily": 30,
+      "nextDays": 14
+    },
+    {
+      "item": "Amazon · Glass set",
+      "units": 900,
+      "daily": 45,
+      "nextDays": 18
+    },
+    {
+      "item": "Walmart · Glass set",
+      "units": 780,
+      "daily": 20,
+      "nextDays": 21
+    }
+  ],
+  "inventoryCall": "A six-day gap puts about 180 lid packs at risk. Check the cost of accelerating one carton before moving stock from Amazon.",
+  "actions": [
+    {
+      "owner": "Brand lead",
+      "due": "2026-05-04",
+      "task": "Approve the $71,000 monthly ceiling and the weekly spending limits."
+    },
+    {
+      "owner": "Operations lead",
+      "due": "2026-05-05",
+      "task": "Confirm the inbound lid pack appointment and price expedited freight."
+    },
+    {
+      "owner": "SellTru team",
+      "due": "2026-05-06",
+      "task": "Move the first $1,000 only after Walmart inventory clears the stock threshold."
+    },
+    {
+      "owner": "SellTru team",
+      "due": "2026-05-13",
+      "task": "Compare the pilot to the prior week and recommend holding, reversing or extending it."
+    }
+  ],
+  "review": "2026-05-04",
+  "agenda": [
+    {
+      "minutes": 5,
+      "topic": "Confirm April costs, including promotional discounts and fulfillment fees."
+    },
+    {
+      "minutes": 10,
+      "topic": "Decide whether the Walmart pilot earns a four-week test."
+    },
+    {
+      "minutes": 10,
+      "topic": "Choose between a split shipment and reducing lid pack traffic."
+    },
+    {
+      "minutes": 5,
+      "topic": "Confirm owners, due dates and the first performance checkpoint."
+    }
+  ],
+  "sources": "Illustrative settlement exports, advertising statements and warehouse counts through April 30. All figures in USD. The brand supplied landed unit costs."
+}

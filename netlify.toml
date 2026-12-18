@@ -1,6 +1,11 @@
-# Static site. This file does not set a build command or publish directory.
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
 # GIT_DEPTH includes the parent commit so the IndexNow plugin can diff it.
 [build.environment]
+  NODE_VERSION = "22"
   GIT_DEPTH = "2"
 
 [[plugins]]

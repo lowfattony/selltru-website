@@ -11,6 +11,45 @@ const firstStep = link.closest('.url-box');
 const confirmation = document.querySelector('#confirmation');
 const notice = document.querySelector('#audit-notice');
 
+let teamReview = false;
+function useTeamReview() {
+  teamReview = true;
+  document.querySelector('#audit .audit-card > .label').textContent = 'Free team review';
+  document.querySelector('#audit-heading + p').textContent =
+    'Send our team a US Amazon or Walmart product link. A specialist will follow up by email about your listing.';
+  document.querySelector('label[for="audit-email"]').textContent = 'Where should our team reach you?';
+  delivery.querySelector('.btn').textContent = 'Request review';
+  if (!delivery.hidden)
+    notice.textContent = 'Share your email and public listing link with SellTru for a personal follow-up.';
+  useManual(false);
+}
+
+if (/^https?:$/.test(location.protocol) && !document.body.hasAttribute('data-preview')) {
+  fetch('/.netlify/functions/listing-status', { signal: AbortSignal.timeout(4000) })
+    .then(async (response) => {
+      if (!response.ok || !delivery.hidden) return;
+      const mode = await response.json();
+      if (!delivery.hidden) return;
+      if (mode.automated === false) useTeamReview();
+      else if (mode.automated === true) {
+        document.querySelector('#audit .audit-card > .label').textContent = 'Free AI listing audit';
+        document.querySelector('#audit-heading + p').textContent =
+          'Paste a US Amazon or Walmart product link. We’ll email you up to three specific ways to improve your listing.';
+      }
+    })
+    .catch(() => {}); // A status failure must never submit an inquiry on the visitor’s behalf.
+}
+
+function publicProduct(input) {
+  const path = input.split(/[?#]/)[0];
+  const asin = path.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([a-z0-9]{10})(?:\/|$)/i);
+  if (asin && /^(?:https?:\/\/)?(?:(?:www|m)\.)?amazon\.com\//i.test(path)) {
+    return { marketplace: 'Amazon', listing: 'https://www.amazon.com/dp/' + asin[1].toUpperCase() };
+  }
+  const item = path.match(/\/ip\/(?:[^/]+\/)?([0-9]{4,18})\/?$/i);
+  if (item) return { marketplace: 'Walmart', listing: 'https://www.walmart.com/ip/' + item[1] };
+}
+
 function emailStep(active) {
   firstStep.hidden = active;
   submit.disabled = active;
@@ -19,9 +58,11 @@ function emailStep(active) {
   email.disabled = !active;
   delivery.querySelector('.btn').disabled = !active;
   notice.textContent = active
-    ? 'OpenAI reviews the listing text. SellTru receives a copy of the audit and your email. No newsletter signup.'
+    ? 'OpenAI reviews the listing text. SellTru receives a copy of the audit and your email. The audit does not require a subscription.'
     : 'Free by email. No call or account login required.';
   if (active) {
+    if (teamReview)
+      notice.textContent = 'Share your email and public listing link with SellTru for a personal follow-up.';
     document.querySelector('#listing-summary').textContent = link.value.trim().split(/[?#]/)[0];
     email.focus();
   } else link.focus();
@@ -48,7 +89,6 @@ const messages = {
   copy: 'Add the product title and at least 60 characters of product features or description.',
   blocked:
     'The store didn’t share enough listing text. Paste the public title and product details above to continue.',
-  offline: 'Live audits are unavailable right now. You can view the sample or book a free call.',
   unavailable: 'We couldn’t verify a report for this listing. Please try again later.',
   limit: 'Too many requests. Please wait a minute before trying again.',
 };
@@ -139,7 +179,7 @@ sample.onclick = () => {
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (form.getAttribute('aria-busy') === 'true') return;
+  if (form.getAttribute('aria-busy') === 'true' || form.elements._gotcha.value) return;
   clearReview();
   if (delivery.hidden) {
     if (
@@ -154,6 +194,10 @@ form.addEventListener('submit', async (event) => {
     return;
   }
   const payload = { url: link.value.trim(), email: email.value.trim() };
+  if (form.querySelector('[name=field_notes]:checked')) payload.field_notes = 'notes-v1';
+  const campaign = window.selltruLeadFields?.('complete');
+  if (campaign?.utm_campaign) payload.utm_campaign = campaign.utm_campaign;
+  if (campaign?.utm_source) payload.utm_source = campaign.utm_source;
   if (!manual.hidden) {
     payload.title = document.querySelector('#listing-title').value.trim();
     payload.details = document.querySelector('#listing-details').value.trim();
@@ -161,6 +205,11 @@ form.addEventListener('submit', async (event) => {
   if (document.body.hasAttribute('data-preview') || !/^https?:$/.test(location.protocol)) {
     status.textContent =
       'This downloaded preview supports the sample audit only. Live reviews require the hosted site.';
+    return;
+  }
+  const product = publicProduct(payload.url);
+  if (!product) {
+    status.textContent = messages.url;
     return;
   }
   const controls = [...form.elements, sample].filter((control) => !control.disabled);
@@ -173,7 +222,36 @@ form.addEventListener('submit', async (event) => {
     ? 'Reading the public listing and checking the copy…'
     : 'Reviewing your product copy…';
   let blocked = false;
+  let offerReview = false;
   try {
+    if (teamReview) {
+      status.textContent = 'Sending your request to our team…';
+      const response = await fetch('https://formspree.io/f/xlgakqbq', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          ...product,
+          email: payload.email,
+          field_notes: payload.field_notes,
+          source: 'Homepage team listing review',
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok || !(await response.json()).ok) throw new Error('Submission unconfirmed');
+      confirmation.querySelector('h3').textContent = 'Our team received your request.';
+      confirmation.querySelector('p').textContent =
+        'A marketplace specialist will follow up by email. You can also choose a time to review the listing together.';
+      confirmation.querySelector('a').textContent = 'Book a strategy call';
+      status.textContent = '';
+      form.hidden = true;
+      confirmation.hidden = false;
+      confirmation.focus();
+      window.gtag?.('event', 'generate_lead', {
+        event_label: 'listing_team_review',
+        marketplace: product.marketplace,
+      });
+      return;
+    }
     const response = await fetch('/.netlify/functions/listing-audit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -183,6 +261,12 @@ form.addEventListener('submit', async (event) => {
     const report = await response.json().catch(() => ({}));
     if (!response.ok || report.queued !== true) {
       blocked = report.code === 'blocked';
+      offerReview = ['offline', 'unavailable'].includes(report.code);
+      if (offerReview) {
+        status.textContent =
+          'The AI audit is unavailable. Select Request review to ask a specialist to follow up instead.';
+        return;
+      }
       status.textContent =
         response.status === 429 ? messages.limit : messages[report.code] || messages.unavailable;
       return;
@@ -194,13 +278,16 @@ form.addEventListener('submit', async (event) => {
     confirmation.focus();
     window.gtag?.('event', 'listing_audit_queued', { marketplace: report.store });
   } catch {
-    status.textContent = messages.unavailable;
+    status.textContent = teamReview
+      ? 'We couldn’t confirm your request. Try again or email contact@selltru.com.'
+      : messages.unavailable;
   } finally {
     controls.forEach((control) => {
       control.disabled = false;
     });
     form.setAttribute('aria-busy', 'false');
 
+    if (offerReview) useTeamReview();
     if (blocked) {
       useManual(true);
       document.querySelector('#listing-title').focus();

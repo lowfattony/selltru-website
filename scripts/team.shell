@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Accounts | SellTru</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body data-mode="__MODE__">
+    <header>
+      <div class="wrap top">
+        <div class="logo">
+          <svg aria-hidden="true" viewBox="0 0 41 38">
+            <path d="M0 34L5 21L14 17L8 34Z" fill="#75b4ff" />
+            <path d="M11 34L19 13L29 8L19 34Z" fill="#317cff" />
+            <path d="M22 34L33 4L41 1L30 34Z" fill="#084ce7" /></svg
+          >SellTru
+        </div>
+        <span class="mode" id="mode"></span>
+        <button id="lock" hidden>Lock</button>
+      </div>
+    </header>
+    <form class="wrap login" hidden id="login" autocomplete="off">
+      <h1>Unlock accounts</h1>
+      <label
+        >Enter the private code printed in your local terminal.
+        <input id="code" type="password" required autocomplete="off"
+      /></label>
+      <button class="primary">Unlock</button>
+    </form>
+    <p role="status" id="status" class="wrap"></p>
+    <main class="wrap" hidden>
+      <div class="title">
+        <div>
+          <h1>Accounts</h1>
+          <p id="asof"></p>
+        </div>
+        <div class="controls">
+          <button id="refresh">Refresh</button><button id="create" class="primary">＋ Add account</button>
+        </div>
+      </div>
+      <section class="metrics" aria-label="Summary" id="metrics"></section>
+      <nav id="tabs" aria-label="Views"></nav>
+      <div class="filters">
+        <label class="search"
+          ><svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15L22 22" /></svg
+          ><input
+            id="q"
+            aria-label="Search accounts"
+            placeholder="Search brand, email or priority"
+            type="search"
+        /></label>
+        <select id="owner" aria-label="Owner"></select>
+        <select id="stageFilter" aria-label="Stage"></select>
+      </div>
+      <div class="workspace">
+        <section class="panel" aria-label="Accounts">
+          <div id="list"></div>
+          <button id="more" hidden>Show more</button>
+        </section>
+        <aside id="rail"></aside>
+      </div>
+    </main>
+    <dialog aria-labelledby="record-title">
+      <form id="edit" autocomplete="off">
+        <div class="dialog-head">
+          <div>
+            <small id="record-context"></small>
+            <h2 id="record-title"></h2>
+          </div>
+          <button type="button" id="close" aria-label="Close editor">×</button>
+        </div>
+        <div class="scroll" id="fields"></div>
+        <div class="dialog-foot">
+          <p role="alert" id="error"></p>
+          <button type="button" id="cancel">Cancel</button
+          ><button class="primary" id="save">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

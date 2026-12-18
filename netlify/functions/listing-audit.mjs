@@ -253,7 +253,7 @@ async function sendAudit(email, item, copy, findings, pasted, token) {
   if (!response.ok || !(await response.json()).id) throw new Error('Delivery not confirmed');
 }
 
-async function saveLead(email, item, title) {
+async function saveLead(email, item, title, data) {
   try {
     const response = await fetch('https://formspree.io/f/xlgakqbq', {
       method: 'POST',
@@ -266,6 +266,9 @@ async function saveLead(email, item, title) {
         marketplace: item.store,
         listing: item.url,
         product: safeCopy(title),
+        field_notes: data.field_notes === 'notes-v1' ? 'notes-v1' : undefined,
+        utm_campaign: typeof data.utm_campaign === 'string' ? data.utm_campaign.slice(0,120) : undefined,
+        utm_source: typeof data.utm_source === 'string' ? data.utm_source.slice(0,120) : undefined,
       }),
     });
     if (!response.ok || (await response.json()).ok !== true) throw new Error('Submission failed');
@@ -323,7 +326,7 @@ export default async function handler(request, context) {
   } catch {
     return error('delivery', 502);
   }
-  const submission = saveLead(email, item, copy.title);
+  const submission = saveLead(email, item, copy.title, data);
   if (context?.waitUntil) context.waitUntil(submission);
   else await submission;
   return json({ queued: true, store: item.store }, 202);

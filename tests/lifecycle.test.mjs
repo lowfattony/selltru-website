@@ -311,3 +311,30 @@ test('returning a past contact to new does not silently re-enroll', async () => 
   await pipe.receive(lead);
   assert.equal((await store.get(id)).flow, null);
 });
+
+for (const order of ['booking first', 'form first', 'simultaneous']) {
+  test('booking stays booked and retains inquiry details with ' + order, async () => {
+    const { pipe, id, store, send, sent } = setup();
+    const intake = () => pipe.receive({
+      ...lead, company: 'Sample brand', adspend: '50k-plus', source: 'Strategy review',
+      utm_source: 'newsletter', utm_campaign: 'spring',
+    });
+    const book = () => pipe.setStage(lead.email, 'booked');
+    if (order === 'booking first') { await book(); await intake(); }
+    if (order === 'form first') { await intake(); await book(); }
+    if (order === 'simultaneous') await Promise.all([book(), intake()]);
+    const row = await store.get(id);
+    assert.equal(row.stage, 'booked');
+    assert.equal(row.inquirySource || row.source, 'Strategy review');
+    assert.equal(row.channel, 'newsletter');
+    assert.equal(row.campaign, 'spring');
+    assert.equal(row.company, 'Sample brand');
+    assert.equal(row.adspend, '50k-plus');
+    assert.equal(row.flow, null);
+    const saved = await pipe.save(lead.email, row.version, {company: 'Corrected name'});
+    await intake();
+    await pipe.deliver(id, send);
+    assert.equal(sent.length, 0);
+    assert.deepEqual(await store.get(id), saved);
+  });
+}

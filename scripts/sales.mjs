@@ -62,7 +62,7 @@ const next = (d) =>
           won: 'Client onboarding',
           lost: 'Closed',
         }[d.stage];
-const first = (d) => [d.source, d.channel, d.campaign].filter(Boolean).join(' / ');
+const first = (d) => [d.source, d.inquirySource, d.channel, d.campaign].filter(Boolean).join(' / ');
 const groups = Map.groupBy(rows, first);
 const metrics = [
   ['New inquiries', rows.filter((d) => d.stage === 'new' && !d.blocked).length],

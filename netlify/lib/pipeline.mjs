@@ -178,7 +178,10 @@ export function pipeline(store, secret, clock = Date.now) {
       return;
     const id = keyFor(data.email);
     return change(id, (old) => {
-      if (old?.blocked || (old && old.stage !== 'new')) return;
+      if (old?.blocked || (old && !['new', 'booked', 'contacted'].includes(old.stage))) return;
+      // Calendly and Formspree can arrive in either order. Fill only missing details,
+      // never undo team edits, and never enroll a booked or contacted person.
+      let changed = !old;
       const now = clock();
       const d = old || {
         email: data.email.trim().toLowerCase(),
@@ -189,13 +192,26 @@ export function pipeline(store, secret, clock = Date.now) {
         campaign: clean(data.utm_campaign),
         channel: clean(data.utm_source),
       };
-      for (const k of ['company', 'adspend', 'revenue', 'priority', 'marketplace'])
-        if (!d[k] && clean(data[k])) d[k] = clean(data[k]);
-      if (!d.flow && d.fieldNotesOpted == null && data.field_notes === 'notes-v1') {
+      const details = ['company', 'adspend', 'revenue', 'priority', 'marketplace'];
+      for (const k of details) {
+        const value = clean(data[k]);
+        if (!d[k] && value) {
+          d[k] = value;
+          changed = true;
+        }
+      }
+      if (old?.source === 'Calendly' && !old.inquirySource) {
+        d.inquirySource = clean(data.source) || 'Account review';
+        d.campaign ||= clean(data.utm_campaign);
+        d.channel ||= clean(data.utm_source);
+        changed = true;
+      }
+      if (d.stage === 'new' && !d.flow && d.fieldNotesOpted == null && data.field_notes === 'notes-v1') {
+        changed = true;
         d.fieldNotesOpted = now;
         d.flow = { track: trackFor(data), opted: now, step: 0, due: now };
       }
-      return d;
+      return changed ? d : null;
     });
   }
   function save(email, version, patch) {

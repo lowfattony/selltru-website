@@ -38,7 +38,7 @@
   const closed = (d) => ['lost', 'churned'].includes(d.stage);
   const lead = (d) => !signed(d) && !closed(d);
   const brand = (d) => d.company || d.email;
-  const source = (d) => [d.source, d.channel, d.campaign].filter(Boolean).join(' / ') || 'Unattributed';
+  const source = (d) => [d.source, d.inquirySource, d.channel, d.campaign].filter(Boolean).join(' / ') || 'Unattributed';
   let access = demo ? 'demo' : '',
     rows = [],
     view = 'Work queue',
